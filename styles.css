@@ -41,6 +41,10 @@
   --sec-23-accent: #A86518;       /* Warm Amber Ochre */
   --sec-23-bg: #FAF3E6;
   --sec-23-border: #A86518;
+
+  --sec-31-accent: #1D6B68;       /* Archival Deep Mineral Teal */
+  --sec-31-bg: #EAF4F3;
+  --sec-31-border: #1D6B68;
   
   /* Assessment Feedback (Color + Icon/Label required) */
   --feedback-correct-ink: #14492E;
@@ -343,6 +347,12 @@ code {
   border-color: var(--sec-23-accent);
   color: var(--sec-23-accent);
   background: var(--sec-23-bg);
+}
+
+.specimen-tag.sec-31 {
+  border-color: var(--sec-31-accent);
+  color: var(--sec-31-accent);
+  background: var(--sec-31-bg);
 }
 
 .specimen-tag.level-hard {
@@ -1133,6 +1143,10 @@ code {
 
 .section-card-23 {
   border-top: 6px solid var(--sec-23-accent);
+}
+
+.section-card-31 {
+  border-top: 6px solid var(--sec-31-accent);
 }
 
 .section-card-header {

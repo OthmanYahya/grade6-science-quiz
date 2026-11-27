@@ -15,6 +15,7 @@ CH1_MD = "Science_L6H_Ch1_Sections_1.2-1.3_Predicted_Questions.md"
 CH2_1_MD = "Grade_6_Science_2.1_Nervous_System_100_Exam_Practice_Questions.md"
 CH2_2_MD = "Grade_6_Science_2.2_Immune_System_100_Exam_Practice_Questions.md"
 CH2_3_MD = "Grade_6_Science_2.3_Excretory_System_100_Exam_Practice_Questions.md"
+CH3_1_MD = "Grade_6_Science_3.1_Atoms_Elements_Molecules_100_Exam_Practice_Questions.md"
 OUTPUT_JSON = "questions.json"
 OUTPUT_JS = "questions-data.js"
 IMAGES_DIR = "images"
@@ -748,12 +749,198 @@ def parse_s23():
 
     return parsed
 
+def parse_s31():
+    if not os.path.exists(CH3_1_MD):
+        print(f"Error: {CH3_1_MD} not found!", file=sys.stderr)
+        sys.exit(1)
+
+    with open(CH3_1_MD, "r", encoding="utf-8") as f:
+        text = f.read()
+
+    raw_blocks = [b for b in re.split(r"\n(?=\*\*\d+\.(?:[^*]*)\*\*)", text) if re.match(r"^\*\*\d+\.(?:[^*]*)\*\*", b.strip())]
+    if len(raw_blocks) != 100:
+        print(f"Warning: expected 100 blocks for Section 3.1, got {len(raw_blocks)}", file=sys.stderr)
+
+    parsed = []
+
+    for b in raw_blocks:
+        m = re.match(r"^\*\*(\d+)\.(?:[^*]*)\*\*", b.strip())
+        qnum = int(m.group(1))
+
+        # Image extraction
+        img_m = re.search(r"!\[(.*?)\]\((.*?)\)", b)
+        image_obj = None
+        if img_m:
+            alt = img_m.group(1).strip()
+            src = img_m.group(2).strip()
+            image_obj = {"src": src, "alt": alt}
+
+        # Extract Hint, If correct, If incorrect
+        hint_m = re.search(r"\*\*Hint:\*\*\s*(.*?)(?=\n\s*\*\*If correct:|\n\s*---|\n\s*#+|$)", b, re.DOTALL)
+        corr_m = re.search(r"\*\*If correct:\*\*\s*(.*?)(?=\n\s*\*\*If incorrect:|\n\s*---|\n\s*#+|$)", b, re.DOTALL)
+        incorr_m = re.search(r"\*\*If incorrect:\*\*\s*(.*?)(?=\n\s*---|\n\s*#+|$)", b, re.DOTALL)
+
+        hint_text = hint_m.group(1).strip() if hint_m else ""
+        if_correct = corr_m.group(1).strip() if corr_m else ""
+        if_incorrect = incorr_m.group(1).strip() if incorr_m else ""
+
+        # LP determination: 5 learning points
+        if qnum in list(range(1, 6)) + list(range(26, 30)) + list(range(46, 53)) + list(range(86, 89)):
+            lp = "LP1"
+        elif qnum in list(range(6, 11)) + list(range(30, 35)) + list(range(53, 61)) + list(range(89, 92)):
+            lp = "LP2"
+        elif qnum in list(range(11, 16)) + list(range(35, 39)) + list(range(61, 68)) + list(range(92, 94)):
+            lp = "LP3"
+        elif qnum in list(range(16, 22)) + list(range(39, 43)) + list(range(68, 78)) + list(range(94, 97)):
+            lp = "LP4"
+        else:
+            lp = "LP5"
+
+        is_hard = (image_obj is not None) or (qnum in [19, 21, 41, 74, 76, 95, 96])
+        level = "Hard" if is_hard else "Medium"
+
+        # Part 1: Written (1–25)
+        if 1 <= qnum <= 25:
+            body = b
+            body = re.sub(r"^\*\*\d+\.(?:[^*]*)\*\*", "", body.strip()).strip()
+            if image_obj:
+                body = re.sub(r"!\[(.*?)\]\((.*?)\)", "", body).strip()
+            body = re.split(r"\*\*Hint:\*\*", body)[0].strip()
+            prompt = body
+
+            parsed.append({
+                "number": qnum,
+                "section": "3.1",
+                "section_title": "Atoms, Elements, and Molecules",
+                "type": "Written",
+                "lp": lp,
+                "level": level,
+                "hint": hint_text,
+                "explanation": if_correct,
+                "image": image_obj,
+                "table_markdown": None,
+                "table_html": None,
+                "prompt": prompt,
+                "model_answer": if_correct
+            })
+
+        # Part 2: Find the Mistake (26–45)
+        elif 26 <= qnum <= 45:
+            quote_m = re.search(r">\s*(.*?)(?=\n\n|\n[A-Z]|\n\*\*|$)", b, re.DOTALL)
+            quote_text = quote_m.group(1).strip() if quote_m else ""
+
+            after_quote = b
+            if quote_m:
+                after_quote = b[quote_m.end():]
+            q_inst_m = re.search(r"([^\n*]+mistake[^\n*]*)", after_quote, re.IGNORECASE)
+            q_inst = q_inst_m.group(1).strip() if q_inst_m else "Identify and correct the mistake."
+
+            parsed.append({
+                "number": qnum,
+                "section": "3.1",
+                "section_title": "Atoms, Elements, and Molecules",
+                "type": "Find the Mistake",
+                "lp": lp,
+                "level": level,
+                "hint": f"Key clue: {hint_text}",
+                "explanation": if_correct,
+                "image": image_obj,
+                "table_markdown": None,
+                "table_html": None,
+                "student_answer": f"\"{quote_text}\"",
+                "student_table_flag": False,
+                "question": q_inst,
+                "mistake": if_incorrect,
+                "correct_answer": if_correct
+            })
+
+        # Part 3: MCQ (46–85)
+        elif 46 <= qnum <= 85:
+            body = b
+            body = re.sub(r"^\*\*\d+\.(?:[^*]*)\*\*", "", body.strip()).strip()
+            if image_obj:
+                body = re.sub(r"!\[(.*?)\]\((.*?)\)", "", body).strip()
+            parts = re.split(r"\n\s*-\s*[A-D]\.", body)
+            prompt_text = parts[0].strip()
+
+            raw_opts = re.findall(r"-\s*([A-D])\.\s*(.*?)(?=\n\s*-\s*[A-D]\.|\n\s*\*\*Hint|\Z)", body, re.DOTALL)
+            options = []
+            for opt_k, opt_v in raw_opts:
+                clean_v = opt_v.strip()
+                options.append({
+                    "key": opt_k,
+                    "text": clean_v,
+                    "html": inline_markdown_to_html(clean_v)
+                })
+
+            ans_letter_m = re.match(r"^([A-D])\s*[—–-]", if_correct)
+            answer_key = ans_letter_m.group(1) if ans_letter_m else "A"
+
+            parsed.append({
+                "number": qnum,
+                "section": "3.1",
+                "section_title": "Atoms, Elements, and Molecules",
+                "type": "MCQ",
+                "lp": lp,
+                "level": level,
+                "hint": f"Key clue: {hint_text}",
+                "explanation": if_correct,
+                "image": image_obj,
+                "table_markdown": None,
+                "table_html": None,
+                "prompt": prompt_text,
+                "options": options,
+                "answer": answer_key
+            })
+
+        # Part 4: True/False (86–100)
+        elif 86 <= qnum <= 100:
+            body = b
+            body = re.sub(r"^\*\*\d+\.(?:[^*]*)\*\*", "", body.strip()).strip()
+            if image_obj:
+                body = re.sub(r"!\[(.*?)\]\((.*?)\)", "", body).strip()
+            stmt = re.split(r"\*\*Hint:\*\*", body)[0].strip()
+
+            is_true = if_correct.strip().lower().startswith("true")
+            corr_m = re.match(r"^False\s*[—–-]\s*(.*)", if_correct, re.DOTALL)
+            correction = corr_m.group(1).strip() if (corr_m and not is_true) else (if_correct if not is_true else None)
+
+            parsed.append({
+                "number": qnum,
+                "section": "3.1",
+                "section_title": "Atoms, Elements, and Molecules",
+                "type": "True/False",
+                "lp": lp,
+                "level": level,
+                "hint": f"Key clue: {hint_text}",
+                "explanation": if_correct,
+                "image": image_obj,
+                "table_markdown": None,
+                "table_html": None,
+                "statement": stmt,
+                "is_true": is_true,
+                "raw_answer": if_correct,
+                "correction": correction
+            })
+
+    # Randomize the arrangement of Section 3.1 questions so types are interleaved
+    import random
+    rng = random.Random(721)
+    rng.shuffle(parsed)
+    for idx, q in enumerate(parsed):
+        q["orig_number"] = q["number"]
+        q["number"] = idx + 1
+        q["id"] = f"s31_q{idx + 1}"
+
+    return parsed
+
 def main():
     q_ch1 = parse_ch1()
     q_s21 = parse_s21()
     q_s22 = parse_s22()
     q_s23 = parse_s23()
-    all_questions = q_ch1 + q_s21 + q_s22 + q_s23
+    q_s31 = parse_s31()
+    all_questions = q_ch1 + q_s21 + q_s22 + q_s23 + q_s31
 
     print("==================================================")
     print("PARSING COMPLETE & VERIFIED SUCCESSFULLY!")
@@ -764,6 +951,7 @@ def main():
     print(f"  - Section 2.1 (The Nervous System): {len([q for q in all_questions if q['section'] == '2.1'])}")
     print(f"  - Section 2.2 (The Immune System): {len([q for q in all_questions if q['section'] == '2.2'])}")
     print(f"  - Section 2.3 (The Excretory System): {len([q for q in all_questions if q['section'] == '2.3'])}")
+    print(f"  - Section 3.1 (Atoms, Elements & Molecules): {len([q for q in all_questions if q['section'] == '3.1'])}")
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(all_questions, f, indent=2, ensure_ascii=False)
