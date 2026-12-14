@@ -10,6 +10,7 @@
   // --- Constants & Storage Keys ---
   const STORAGE_KEY = 'science_notebook_progress_v3';
   const LEGACY_STORAGE_KEY = 'science_notebook_progress_v2';
+  const PRACTICE_SESSION_KEY = 'science_notebook_practice_session_v1';
   const SEC_12_TITLE = 'Classifying Organisms';
   const SEC_13_TITLE = 'Heredity and Inheritance';
   const SEC_21_TITLE = 'The Nervous System';
@@ -117,6 +118,61 @@
       console.warn('Failed to save progress to localStorage:', e);
     }
     updateTopMistakeCount();
+  }
+
+  // --- Practice Session Snapshot (survives reloads / Safari tab reloads) ---
+  function savePracticeSnapshot() {
+    if (!state.practice || !Array.isArray(state.practice.questions)) return;
+    try {
+      sessionStorage.setItem(PRACTICE_SESSION_KEY, JSON.stringify({
+        ids: state.practice.questions.map(q => q.id),
+        currentIndex: state.practice.currentIndex,
+        sessionAnswers: state.practice.sessionAnswers || {},
+        sections: state.practice.sections || [],
+        section: state.practice.section,
+        type: state.practice.type,
+        level: state.practice.level,
+        isRandom: state.practice.isRandom
+      }));
+    } catch (e) {
+      // Storage unavailable (private mode / restricted file://): restore is best-effort.
+    }
+  }
+
+  function clearPracticeSnapshot() {
+    try {
+      sessionStorage.removeItem(PRACTICE_SESSION_KEY);
+    } catch (e) {}
+  }
+
+  function restorePracticeSnapshot() {
+    try {
+      const raw = sessionStorage.getItem(PRACTICE_SESSION_KEY);
+      if (!raw) return false;
+      const snap = JSON.parse(raw);
+      if (!snap || !Array.isArray(snap.ids) || snap.ids.length === 0) return false;
+      const questions = snap.ids.map(id => state.questionsById[id]).filter(Boolean);
+      if (questions.length !== snap.ids.length) {
+        clearPracticeSnapshot();
+        return false;
+      }
+      const idx = Math.min(Math.max(parseInt(snap.currentIndex, 10) || 0, 0), questions.length - 1);
+      const sections = Array.isArray(snap.sections) ? snap.sections : [];
+      state.practice = {
+        questions,
+        currentIndex: idx,
+        sessionAnswers: snap.sessionAnswers && typeof snap.sessionAnswers === 'object' ? snap.sessionAnswers : {},
+        sections,
+        section: snap.section || (sections.length === 1 ? sections[0] : 'multi'),
+        type: snap.type || 'all',
+        level: snap.level || 'all',
+        count: questions.length,
+        isRandom: snap.isRandom !== false
+      };
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function updateTopMistakeCount() {
@@ -235,7 +291,19 @@
   });
 
   // --- Router / Navigation ---
+  function updateRouteHash(hash) {
+    // replaceState keeps the URL accurate without adding history entries, so
+    // Safari's edge-swipe Back cannot silently drop a student onto the home view.
+    try {
+      const url = window.location.pathname + window.location.search + (hash ? '#' + hash : '');
+      window.history.replaceState(null, '', url);
+    } catch (e) {
+      // Restricted history (some file:// contexts): keep routing in-memory only.
+    }
+  }
+
   function setView(viewName) {
+    if (viewName !== 'practice') clearPracticeSnapshot();
     state.currentView = viewName;
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -780,8 +848,8 @@
     }
 
     const secList = typeof sections === 'string'
-      ? (sections === 'all' ? ['1.2', '1.3', '2.1', '2.2', '2.3'] : [sections])
-      : (Array.isArray(sections) && sections.length > 0 ? sections : ['1.2', '1.3', '2.1', '2.2', '2.3']);
+      ? (sections === 'all' ? ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1'] : [sections])
+      : (Array.isArray(sections) && sections.length > 0 ? sections : ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']);
 
     let chosen = [];
     if (customQuestions && Array.isArray(customQuestions)) {
@@ -985,6 +1053,8 @@
         renderPracticeQuestionView();
       });
     });
+
+    savePracticeSnapshot();
   }
 
   // --- Core Question Renderer (Figure, Table, Prompt, Options/Inputs) ---
@@ -2148,7 +2218,7 @@
     const practiceAllBtn = document.getElementById('btn-practice-all-mistakes');
     if (practiceAllBtn) {
       practiceAllBtn.addEventListener('click', () => {
-        startPracticeSession(state.mistakesFilter, 'all', 'all', mistakeQuestions);
+        startPracticeSession(state.mistakesFilter, 'all', 'all', 'all', false, mistakeQuestions);
       });
     }
 
@@ -2173,7 +2243,7 @@
         const qid = btn.getAttribute('data-qid');
         const q = state.questionsById[qid];
         if (q) {
-          startPracticeSession(q.section, 'all', 'all', [q]);
+          startPracticeSession(q.section, 'all', 'all', 'all', false, [q]);
         }
       });
     });
@@ -2223,12 +2293,11 @@
     // 2. Load stored progress
     loadProgress();
 
-    // 3. Bind Top Nav Tabs & Logo
-    document.getElementById('site-logo').addEventListener('click', () => { window.location.hash = ''; setView('home'); });
-    document.getElementById('tab-home').addEventListener('click', () => { window.location.hash = ''; setView('home'); });
-    document.getElementById('tab-practice').addEventListener('click', () => { window.location.hash = 'practice'; setView('practice-setup'); });
-    document.getElementById('tab-mock').addEventListener('click', () => { window.location.hash = 'mock'; setView('mock-setup'); });
-    document.getElementById('tab-mistakes').addEventListener('click', () => { window.location.hash = 'mistakes'; setView('mistakes'); });
+    // 3. Bind Top Nav Tabs
+    document.getElementById('tab-home').addEventListener('click', () => { updateRouteHash(''); setView('home'); });
+    document.getElementById('tab-practice').addEventListener('click', () => { updateRouteHash('practice'); setView('practice-setup'); });
+    document.getElementById('tab-mock').addEventListener('click', () => { updateRouteHash('mock'); setView('mock-setup'); });
+    document.getElementById('tab-mistakes').addEventListener('click', () => { updateRouteHash('mistakes'); setView('mistakes'); });
 
     // Handle initial URL hash or question deep link (e.g. #practice?qid=s12_q15)
     function handleHashRouting() {
@@ -2270,7 +2339,14 @@
     }
 
     window.addEventListener('hashchange', handleHashRouting);
-    handleHashRouting();
+    const initialHash = window.location.hash.replace('#', '');
+    const explicitRoute = initialHash.includes('?') || initialHash === 'mock' || initialHash === 'mistakes';
+    if (!explicitRoute && restorePracticeSnapshot()) {
+      setView('practice');
+    } else {
+      if (explicitRoute && !initialHash.startsWith('practice?')) clearPracticeSnapshot();
+      handleHashRouting();
+    }
   }
 
   // Start app on DOMContentLoaded
