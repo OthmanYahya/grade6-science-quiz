@@ -8,7 +8,8 @@
   'use strict';
 
   // --- Constants & Storage Keys ---
-  const STORAGE_KEY = 'science_notebook_progress_v2';
+  const STORAGE_KEY = 'science_notebook_progress_v3';
+  const LEGACY_STORAGE_KEY = 'science_notebook_progress_v2';
   const SEC_12_TITLE = 'Classifying Organisms';
   const SEC_13_TITLE = 'Heredity and Inheritance';
   const SEC_21_TITLE = 'The Nervous System';
@@ -74,6 +75,26 @@
   function loadProgress() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        // One-time carry-over from v2. Section 3.1 was replaced, so its old
+        // question IDs must be dropped instead of attaching to the new bank.
+        const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacy) {
+          const old = JSON.parse(legacy);
+          const answered = {};
+          Object.keys(old.answered || {}).forEach((qid) => {
+            if (!qid.startsWith('s31_')) answered[qid] = old.answered[qid];
+          });
+          state.userProgress = {
+            answered,
+            mistakes: (Array.isArray(old.mistakes) ? old.mistakes : []).filter((qid) => !qid.startsWith('s31_')),
+            hintsUsed: typeof old.hintsUsed === 'number' ? old.hintsUsed : 0,
+            mockHistory: Array.isArray(old.mockHistory) ? old.mockHistory : []
+          };
+          saveProgress();
+          return;
+        }
+      }
       if (saved) {
         const parsed = JSON.parse(saved);
         state.userProgress = {
@@ -411,7 +432,7 @@
               </div>
               <div>
                 <div class="section-stats-list">
-                  <span>40 MCQ</span> · <span>15 True/False</span> · <span>20 Find Mistake</span> · <span>25 Written</span>
+                  <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
                 <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
                   Practice Section 3.1

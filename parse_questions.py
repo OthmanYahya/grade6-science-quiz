@@ -757,173 +757,201 @@ def parse_s31():
     with open(CH3_1_MD, "r", encoding="utf-8") as f:
         text = f.read()
 
-    raw_blocks = [b for b in re.split(r"\n(?=\*\*\d+\.(?:[^*]*)\*\*)", text) if re.match(r"^\*\*\d+\.(?:[^*]*)\*\*", b.strip())]
+    # New bank format: one "### Qnnn — Type" block per question, with
+    # **Question:** / **Hint:** / **Model answer:** / **If correct:** fields.
+    # The teacher-only appendix also uses "###" headings, so keep only Q blocks.
+    raw_blocks = [b for b in re.split(r"(?m)^###\s+(?=Q\d+)", text)
+                  if re.match(r"^Q\d+", b)]
     if len(raw_blocks) != 100:
         print(f"Warning: expected 100 blocks for Section 3.1, got {len(raw_blocks)}", file=sys.stderr)
+
+    type_map = {
+        "FRQ": "Written",
+        "True/False": "True/False",
+        "Correct the mistake": "Find the Mistake",
+        "MCQ": "MCQ",
+    }
+
+    image_alts = {
+        "IMG-3.1-01": "Foil and sheet samples of pure aluminum",
+        "IMG-3.1-02": "Helium atom with regions X and Y marked",
+        "IMG-3.1-03": "Pompon model with three protons, three neutrons and two electrons",
+        "IMG-3.1-04": "Containers of separate helium atoms and joined hydrogen atoms",
+        "IMG-3.1-05": "Carbon dioxide and water molecular models",
+        "IMG-3.1-06": "Three carbon and five oxygen atom models",
+        "IMG-3.1-07": "Pure gold and pure aluminum ingots",
+        "IMG-3.1-08": "Helium atom with proton P and electron Q marked",
+        "IMG-3.1-09": "Two particle models with different charge balances",
+        "IMG-3.1-10": "Pompon model with two protons, two neutrons and two electrons",
+        "IMG-3.1-11": "Three separate helium atom models",
+        "IMG-3.1-12": "Three water molecular models in different orientations",
+        "IMG-3.1-13": "Water and pure gold samples",
+        "IMG-3.1-14": "Helium atom with the nucleus marked X",
+        "IMG-3.1-15": "Helium atom with a neutron marked X",
+        "IMG-3.1-16": "Pompon model with four protons, four neutrons and three electrons",
+        "IMG-3.1-17": "Two hydrogen molecules and two water molecules",
+        "IMG-3.1-18": "Helium atom and hydrogen molecule models",
+        "IMG-3.1-19": "Water, sugar, toothbrush bristle plastic and pure gold samples",
+        "IMG-3.1-20": "Two particle models: one element and two elements",
+        "IMG-3.1-21": "Four neutral atom nucleus models labeled A to D",
+        "IMG-3.1-22": "Four student particle drawings labeled A to D",
+        "IMG-3.1-23": "Pea in the center of a racetrack",
+        "IMG-3.1-24": "Three nuclei labeled X, Y and Z",
+        "IMG-3.1-25": "Neutral atom with a nucleus of four protons and five neutrons",
+        "IMG-3.1-26": "Four student atom models labeled A to D",
+        "IMG-3.1-27": "Pompon model with two protons, two neutrons and three electrons",
+        "IMG-3.1-28": "Helium atoms, hydrogen molecules, water molecules and separate atoms",
+        "IMG-3.1-29": "Two hydrogen molecules, two water molecules and two helium atoms",
+        "IMG-3.1-30": "Two carbon dioxide molecules and four water molecules",
+    }
+
+    # The source bank gives the false feedback but not a separate corrected
+    # statement. These concise corrections keep the site's True/False UI complete.
+    tf_corrections = {
+        22: "The two samples are pure gold and pure aluminum, so they contain different kinds of atoms even though both are rectangular.",
+        23: "A substance made from more than one element does not have to contain hydrogen; carbon dioxide contains carbon and oxygen only.",
+        26: "The mass of a nucleus depends on both its protons and its neutrons; neutrons have mass even though they have no electric charge.",
+        28: "Model A is neutral because it has equal numbers of protons and electrons. Model B is not neutral because it has four protons but only two electrons.",
+        30: "A proton is closer in size to a neutron than to an electron; protons and neutrons are similar in size, while electrons are much smaller.",
+        31: "Atoms with different numbers of protons belong to different elements, even if their neutron counts match.",
+        33: "A neutral oxygen atom has eight protons, so its electron cloud has a total charge of \u22128.",
+        35: "The image shows three separate helium atoms, not three molecules, because none of the spheres is joined to another.",
+        38: "A group of atoms that are close together but not joined by chemical bonds is not necessarily a molecule; the atoms must be bonded.",
+        40: "A substance made of molecules can contain only one element; hydrogen molecules are an example.",
+    }
 
     parsed = []
 
     for b in raw_blocks:
-        m = re.match(r"^\*\*(\d+)\.(?:[^*]*)\*\*", b.strip())
-        qnum = int(m.group(1))
+        b = b.strip()
+        header = b.split("\n", 1)[0].strip()
+        hm = re.match(r"^Q(\d+)\s+[\u2014\u2013-]\s+(.+)$", header)
+        if not hm:
+            print(f"Warning: skipped unreadable Section 3.1 block: {header}", file=sys.stderr)
+            continue
 
-        # Image extraction
-        img_m = re.search(r"!\[(.*?)\]\((.*?)\)", b)
+        qnum = int(hm.group(1))
+        source_type = hm.group(2).strip()
+        if source_type not in type_map:
+            print(f"Warning: unknown Section 3.1 type for Q{qnum}: {source_type}", file=sys.stderr)
+            continue
+        qtype = type_map[source_type]
+        body = b[len(header):].strip()
+
+        def field(label):
+            m = re.search(
+                r"\*\*" + re.escape(label) + r":\*\*\s*(.*?)(?=\n\s*\n\*\*|\n\s*---|\Z)",
+                body, re.DOTALL
+            )
+            return m.group(1).strip() if m else ""
+
+        question = field("Question")
+        hint = field("Hint")
+        model_answer = field("Model answer")
+        lp_field = field("Learning points")
+
+        ic_m = re.search(
+            r"\*\*If correct(?: \(selected (?:True|False)\))?:\*\*\s*(.*?)(?=\n\s*\n\*\*|\n\s*---|\Z)",
+            body, re.DOTALL
+        )
+        ii_m = re.search(
+            r"\*\*If incorrect(?: \(selected (?:True|False)\))?:\*\*\s*(.*?)(?=\n\s*\n\*\*|\n\s*---|\Z)",
+            body, re.DOTALL
+        )
+        if_correct = ic_m.group(1).strip() if ic_m else ""
+        if_incorrect = ii_m.group(1).strip() if ii_m else ""
+
+        if not question or not hint or not model_answer:
+            print(f"Warning: incomplete fields in Section 3.1 Q{qnum}", file=sys.stderr)
+
+        # Keep a single, established LP tag (LP1-LP5). Six questions are also
+        # tagged M (modeling); prefer the numbered learning point when present.
+        lps = [x.strip() for x in lp_field.split(",") if x.strip()]
+        primary_lp = next((x for x in lps if x.startswith("LP")), lps[0] if lps else "LP1")
+
         image_obj = None
+        img_m = re.search(
+            r"\*\*Image required:\*\*\s*`(IMG-3\.1-\d+)`\s*(?:\(`([^`]+)`\))?",
+            body
+        )
         if img_m:
-            alt = img_m.group(1).strip()
-            src = img_m.group(2).strip()
-            image_obj = {"src": src, "alt": alt}
+            image_id = img_m.group(1)
+            filename = img_m.group(2) or f"{image_id}.png"
+            image_obj = {
+                "src": f"images/{filename}",
+                "alt": image_alts.get(image_id, "Science diagram"),
+            }
+            if not os.path.exists(os.path.join(IMAGES_DIR, filename)):
+                print(f"Warning: missing image for Q{qnum}: {filename}", file=sys.stderr)
 
-        # Extract Hint, If correct, If incorrect
-        hint_m = re.search(r"\*\*Hint:\*\*\s*(.*?)(?=\n\s*\*\*If correct:|\n\s*---|\n\s*#+|$)", b, re.DOTALL)
-        corr_m = re.search(r"\*\*If correct:\*\*\s*(.*?)(?=\n\s*\*\*If incorrect:|\n\s*---|\n\s*#+|$)", b, re.DOTALL)
-        incorr_m = re.search(r"\*\*If incorrect:\*\*\s*(.*?)(?=\n\s*---|\n\s*#+|$)", b, re.DOTALL)
+        level = "Hard" if image_obj else "Medium"
+        hint_text = hint if qtype == "Written" else f"Key clue: {hint}"
 
-        hint_text = hint_m.group(1).strip() if hint_m else ""
-        if_correct = corr_m.group(1).strip() if corr_m else ""
-        if_incorrect = incorr_m.group(1).strip() if incorr_m else ""
+        item = {
+            "number": qnum,
+            "section": "3.1",
+            "section_title": "Atoms, Elements, and Molecules",
+            "type": qtype,
+            "lp": primary_lp,
+            "level": level,
+            "hint": hint_text,
+            "explanation": if_correct,
+            "image": image_obj,
+            "table_markdown": None,
+            "table_html": None,
+        }
 
-        # LP determination: 5 learning points
-        if qnum in list(range(1, 6)) + list(range(26, 30)) + list(range(46, 53)) + list(range(86, 89)):
-            lp = "LP1"
-        elif qnum in list(range(6, 11)) + list(range(30, 35)) + list(range(53, 61)) + list(range(89, 92)):
-            lp = "LP2"
-        elif qnum in list(range(11, 16)) + list(range(35, 39)) + list(range(61, 68)) + list(range(92, 94)):
-            lp = "LP3"
-        elif qnum in list(range(16, 22)) + list(range(39, 43)) + list(range(68, 78)) + list(range(94, 97)):
-            lp = "LP4"
-        else:
-            lp = "LP5"
-
-        is_hard = (image_obj is not None) or (qnum in [19, 21, 41, 74, 76, 95, 96])
-        level = "Hard" if is_hard else "Medium"
-
-        # Part 1: Written (1–25)
-        if 1 <= qnum <= 25:
-            body = b
-            body = re.sub(r"^\*\*\d+\.(?:[^*]*)\*\*", "", body.strip()).strip()
-            if image_obj:
-                body = re.sub(r"!\[(.*?)\]\((.*?)\)", "", body).strip()
-            body = re.split(r"\*\*Hint:\*\*", body)[0].strip()
-            prompt = body
-
-            parsed.append({
-                "number": qnum,
-                "section": "3.1",
-                "section_title": "Atoms, Elements, and Molecules",
-                "type": "Written",
-                "lp": lp,
-                "level": level,
-                "hint": hint_text,
-                "explanation": if_correct,
-                "image": image_obj,
-                "table_markdown": None,
-                "table_html": None,
-                "prompt": prompt,
-                "model_answer": if_correct
+        if qtype == "Written":
+            item.update({
+                "prompt": question,
+                "model_answer": model_answer,
             })
 
-        # Part 2: Find the Mistake (26–45)
-        elif 26 <= qnum <= 45:
-            quote_m = re.search(r">\s*(.*?)(?=\n\n|\n[A-Z]|\n\*\*|$)", b, re.DOTALL)
-            quote_text = quote_m.group(1).strip() if quote_m else ""
+        elif qtype == "True/False":
+            is_true = model_answer.lower().startswith("true")
+            correction = None if is_true else tf_corrections.get(qnum, if_incorrect)
+            item.update({
+                "statement": question,
+                "is_true": is_true,
+                "raw_answer": (f"{model_answer} \u2014 {correction}"
+                               if (not is_true and correction) else model_answer),
+                "correction": correction,
+            })
 
-            after_quote = b
-            if quote_m:
-                after_quote = b[quote_m.end():]
-            q_inst_m = re.search(r"([^\n*]+mistake[^\n*]*)", after_quote, re.IGNORECASE)
-            q_inst = q_inst_m.group(1).strip() if q_inst_m else "Identify and correct the mistake."
-
-            parsed.append({
-                "number": qnum,
-                "section": "3.1",
-                "section_title": "Atoms, Elements, and Molecules",
-                "type": "Find the Mistake",
-                "lp": lp,
-                "level": level,
-                "hint": f"Key clue: {hint_text}",
-                "explanation": if_correct,
-                "image": image_obj,
-                "table_markdown": None,
-                "table_html": None,
-                "student_answer": f"\"{quote_text}\"",
+        elif qtype == "Find the Mistake":
+            item.update({
+                "student_answer": question,
                 "student_table_flag": False,
-                "question": q_inst,
+                "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
                 "mistake": if_incorrect,
-                "correct_answer": if_correct
+                "correct_answer": model_answer,
             })
 
-        # Part 3: MCQ (46–85)
-        elif 46 <= qnum <= 85:
-            body = b
-            body = re.sub(r"^\*\*\d+\.(?:[^*]*)\*\*", "", body.strip()).strip()
-            if image_obj:
-                body = re.sub(r"!\[(.*?)\]\((.*?)\)", "", body).strip()
-            parts = re.split(r"\n\s*-\s*[A-D]\.", body)
-            prompt_text = parts[0].strip()
-
-            raw_opts = re.findall(r"-\s*([A-D])\.\s*(.*?)(?=\n\s*-\s*[A-D]\.|\n\s*\*\*Hint|\Z)", body, re.DOTALL)
+        elif qtype == "MCQ":
             options = []
-            for opt_k, opt_v in raw_opts:
+            for opt_k, opt_v in re.findall(r"(?m)^-\s*([A-D])\.\s*(.+?)\s*$", body):
                 clean_v = opt_v.strip()
                 options.append({
                     "key": opt_k,
                     "text": clean_v,
-                    "html": inline_markdown_to_html(clean_v)
+                    "html": inline_markdown_to_html(clean_v),
                 })
-
-            ans_letter_m = re.match(r"^([A-D])\s*[—–-]", if_correct)
-            answer_key = ans_letter_m.group(1) if ans_letter_m else "A"
-
-            parsed.append({
-                "number": qnum,
-                "section": "3.1",
-                "section_title": "Atoms, Elements, and Molecules",
-                "type": "MCQ",
-                "lp": lp,
-                "level": level,
-                "hint": f"Key clue: {hint_text}",
-                "explanation": if_correct,
-                "image": image_obj,
-                "table_markdown": None,
-                "table_html": None,
-                "prompt": prompt_text,
+            answer_m = re.match(r"^([A-D])\b", model_answer)
+            answer_key = answer_m.group(1) if answer_m else "A"
+            if len(options) != 4:
+                print(f"Warning: expected 4 options for Section 3.1 Q{qnum}, got {len(options)}", file=sys.stderr)
+            if answer_key not in [o["key"] for o in options]:
+                print(f"Warning: answer {answer_key} not among options for Section 3.1 Q{qnum}", file=sys.stderr)
+            item.update({
+                "prompt": question,
                 "options": options,
-                "answer": answer_key
+                "answer": answer_key,
             })
 
-        # Part 4: True/False (86–100)
-        elif 86 <= qnum <= 100:
-            body = b
-            body = re.sub(r"^\*\*\d+\.(?:[^*]*)\*\*", "", body.strip()).strip()
-            if image_obj:
-                body = re.sub(r"!\[(.*?)\]\((.*?)\)", "", body).strip()
-            stmt = re.split(r"\*\*Hint:\*\*", body)[0].strip()
+        parsed.append(item)
 
-            is_true = if_correct.strip().lower().startswith("true")
-            corr_m = re.match(r"^False\s*[—–-]\s*(.*)", if_correct, re.DOTALL)
-            correction = corr_m.group(1).strip() if (corr_m and not is_true) else (if_correct if not is_true else None)
-
-            parsed.append({
-                "number": qnum,
-                "section": "3.1",
-                "section_title": "Atoms, Elements, and Molecules",
-                "type": "True/False",
-                "lp": lp,
-                "level": level,
-                "hint": f"Key clue: {hint_text}",
-                "explanation": if_correct,
-                "image": image_obj,
-                "table_markdown": None,
-                "table_html": None,
-                "statement": stmt,
-                "is_true": is_true,
-                "raw_answer": if_correct,
-                "correction": correction
-            })
-
-    # Randomize the arrangement of Section 3.1 questions so types are interleaved
+    # Randomize the arrangement of Section 3.1 questions so types are interleaved.
+    # Seed 721 is kept from the previous 3.1 bank, so only the new questions move.
     import random
     rng = random.Random(721)
     rng.shuffle(parsed)
