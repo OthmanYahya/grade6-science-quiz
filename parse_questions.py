@@ -846,6 +846,10 @@ def parse_s31():
             return m.group(1).strip() if m else ""
 
         question = field("Question")
+        # MCQ fields are followed by the option list before the next **Hint**
+        # field. Keep only the prompt; options are parsed separately below.
+        if qtype == "MCQ":
+            question = re.split(r"(?m)^\s*-\s*[A-D]\.", question)[0].strip()
         hint = field("Hint")
         model_answer = field("Model answer")
         lp_field = field("Learning points")

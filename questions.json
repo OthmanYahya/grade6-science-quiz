@@ -12237,7 +12237,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A student knows that a sample has mass but has not yet considered whether it is matter. What additional information is needed to apply the definition of matter?\n\n- A. Whether its particles are joined into molecules\n- B. Whether it is made of only one element\n- C. Whether it takes up space\n- D. Whether it can be seen",
+    "prompt": "A student knows that a sample has mass but has not yet considered whether it is matter. What additional information is needed to apply the definition of matter?",
     "options": [
       {
         "key": "A",
@@ -12279,7 +12279,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which labeled sample in the picture contains the greatest number of different elements according to Section 3.1?\n\n- A. Sample B\n- B. Sample C\n- C. Sample A\n- D. Sample D",
+    "prompt": "Which labeled sample in the picture contains the greatest number of different elements according to Section 3.1?",
     "options": [
       {
         "key": "A",
@@ -12341,7 +12341,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which of the models in the image has an overall charge of +1?\n\n- A. Model A\n- B. Model B\n- C. Model C\n- D. Model D",
+    "prompt": "Which of the models in the image has an overall charge of +1?",
     "options": [
       {
         "key": "A",
@@ -12380,7 +12380,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which statement best distinguishes a molecule from a single atom?\n\n- A. A molecule must contain two different kinds of elements.\n- B. A molecule contains at least two atoms joined by chemical bonds.\n- C. A molecule contains only protons and neutrons.\n- D. A molecule is always made up of exactly three atoms.",
+    "prompt": "Which statement best distinguishes a molecule from a single atom?",
     "options": [
       {
         "key": "A",
@@ -12455,7 +12455,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A model with six protons, five neutrons and six electrons represents a neutral atom. Another model has six protons, six neutrons and six electrons. What can be said about their overall charges?\n\n- A. Both models have an overall charge of zero.\n- B. The first has a charge of −1, and the second is neutral.\n- C. The second has a charge of +1, and the first is neutral.\n- D. Both models have a charge of +6.",
+    "prompt": "A model with six protons, five neutrons and six electrons represents a neutral atom. Another model has six protons, six neutrons and six electrons. What can be said about their overall charges?",
     "options": [
       {
         "key": "A",
@@ -12592,7 +12592,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which description gives the defining property of an element?\n\n- A. It is made of particles with zero overall charge.\n- B. It cannot be broken down into simpler substances.\n- C. It has mass and takes up space.\n- D. It contains atoms too small to see.",
+    "prompt": "Which description gives the defining property of an element?",
     "options": [
       {
         "key": "A",
@@ -12631,7 +12631,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which statement about air, pure gold and water best matches Section 3.1?\n\n- A. Only pure gold and water are matter because both are visible.\n- B. Water is an element because it looks like a single substance.\n- C. All three are matter, but they do not all contain just one element.\n- D. All three are elements because all three are matter.",
+    "prompt": "Which statement about air, pure gold and water best matches Section 3.1?",
     "options": [
       {
         "key": "A",
@@ -12771,7 +12771,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which pair differs in both charge and location but has charges of equal size?\n\n- A. Proton and electron\n- B. Proton and neutron\n- C. Two protons\n- D. Neutron and electron",
+    "prompt": "Which pair differs in both charge and location but has charges of equal size?",
     "options": [
       {
         "key": "A",
@@ -12836,7 +12836,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "The image shows two magnified particle models. Each sphere represents one atom; colors indicate different elements. Which conclusion is supported?\n\n- A. Both boxes contain one element because each has six spheres.\n- B. X has more element types because its atoms are the same color.\n- C. Only Y contains matter because it has more than one element.\n- D. Both boxes contain matter, but only X represents a substance made of one element.",
+    "prompt": "The image shows two magnified particle models. Each sphere represents one atom; colors indicate different elements. Which conclusion is supported?",
     "options": [
       {
         "key": "A",
@@ -12984,7 +12984,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which of the four neutral atom models in the image represents helium?\n\n- A. Model C\n- B. Model B\n- C. Model A\n- D. Model D",
+    "prompt": "Which of the four neutral atom models in the image represents helium?",
     "options": [
       {
         "key": "A",
@@ -13043,7 +13043,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "The plastic in the toothbrush bristles contains carbon, nitrogen, oxygen and hydrogen. Which of these is present in the plastic but is not one of the elements in sugar?\n\n- A. Carbon\n- B. Hydrogen\n- C. Nitrogen\n- D. Oxygen",
+    "prompt": "The plastic in the toothbrush bristles contains carbon, nitrogen, oxygen and hydrogen. Which of these is present in the plastic but is not one of the elements in sugar?",
     "options": [
       {
         "key": "A",
@@ -13085,7 +13085,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which two nuclei in the image have the same positive charge even though they contain different total numbers of nuclear particles?\n\n- A. X and Z\n- B. All three nuclei\n- C. Y and Z\n- D. X and Y",
+    "prompt": "Which two nuclei in the image have the same positive charge even though they contain different total numbers of nuclear particles?",
     "options": [
       {
         "key": "A",
@@ -13143,7 +13143,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A student wants to build two carbon dioxide molecules. Which set of atom models contains exactly what is needed?\n\n- A. Four carbon and two oxygen atoms\n- B. Six oxygen atoms\n- C. Two carbon and four oxygen atoms\n- D. Two carbon and two oxygen atoms",
+    "prompt": "A student wants to build two carbon dioxide molecules. Which set of atom models contains exactly what is needed?",
     "options": [
       {
         "key": "A",
@@ -13219,7 +13219,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A student makes four hydrogen molecules using separate hydrogen atom models. How many hydrogen atom models are needed?\n\n- A. 8\n- B. 12\n- C. 6\n- D. 4",
+    "prompt": "A student makes four hydrogen molecules using separate hydrogen atom models. How many hydrogen atom models are needed?",
     "options": [
       {
         "key": "A",
@@ -13258,7 +13258,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A student wants to explain neutrality without describing neutrons. Which explanation is complete for that purpose?\n\n- A. Electrons move around the nucleus very quickly.\n- B. Protons have a positive charge and electrons are smaller than protons.\n- C. Each proton has a +1 charge and each electron has a −1 charge; their numbers are equal.\n- D. The nucleus occupies a tiny part of the atom.",
+    "prompt": "A student wants to explain neutrality without describing neutrons. Which explanation is complete for that purpose?",
     "options": [
       {
         "key": "A",
@@ -13316,7 +13316,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Why did scientists need a model to describe the internal structure of an atom?\n\n- A. Atoms have no parts that can be represented.\n- B. Scientists wanted to make atoms physically larger.\n- C. All atoms have exactly the same internal particle counts.\n- D. Atoms are extremely small, so a model helps represent their structure.",
+    "prompt": "Why did scientists need a model to describe the internal structure of an atom?",
     "options": [
       {
         "key": "A",
@@ -13355,7 +13355,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A nucleus has three protons and three neutrons. Which statement correctly describes its charge and mass?\n\n- A. Its charge is zero; only neutrons contribute to its mass.\n- B. Its charge comes from three protons; both particle types contribute to its mass.\n- C. Its charge comes from three neutrons; both particle types contribute to its mass.\n- D. Its charge comes from six particles; only protons contribute to its mass.",
+    "prompt": "A nucleus has three protons and three neutrons. Which statement correctly describes its charge and mass?",
     "options": [
       {
         "key": "A",
@@ -13394,7 +13394,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which statement explains why an atom's electron cloud contains much less mass than its nucleus?\n\n- A. The nucleus contains empty space only.\n- B. Protons have much less mass than electrons.\n- C. Electrons have no mass because they are negatively charged.\n- D. Electrons have much less mass than protons and neutrons.",
+    "prompt": "Which statement explains why an atom's electron cloud contains much less mass than its nucleus?",
     "options": [
       {
         "key": "A",
@@ -13433,7 +13433,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A model contains two hydrogen atoms and one oxygen atom, all separated from each other. Which change makes the model represent a water molecule?\n\n- A. Move the atoms close together without joining them.\n- B. Join only the two hydrogen atoms.\n- C. Replace one hydrogen atom with an oxygen atom.\n- D. Join both hydrogen atoms to the oxygen atom.",
+    "prompt": "A model contains two hydrogen atoms and one oxygen atom, all separated from each other. Which change makes the model represent a water molecule?",
     "options": [
       {
         "key": "A",
@@ -13472,7 +13472,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which description gives the correct arrangement of the two regions in the electron cloud model?\n\n- A. A central nucleus surrounded by an electron cloud\n- B. Two electron clouds with a nucleus between them\n- C. A nucleus and a cloud located side by side\n- D. A central electron cloud surrounded by a nucleus",
+    "prompt": "Which description gives the correct arrangement of the two regions in the electron cloud model?",
     "options": [
       {
         "key": "A",
@@ -13514,7 +13514,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Look at the collection of molecular models. Which type of atom occurs the same number of times in panel A and panel B?\n\n- A. None of the element types\n- B. Carbon\n- C. Hydrogen\n- D. Oxygen",
+    "prompt": "Look at the collection of molecular models. Which type of atom occurs the same number of times in panel A and panel B?",
     "options": [
       {
         "key": "A",
@@ -13553,7 +13553,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which reasoning best explains why a gold atom and an aluminum atom are not the same kind of atom?\n\n- A. Only an aluminum atom has electrons.\n- B. They must have different overall charges.\n- C. They belong to different elements.\n- D. Only a gold atom has a nucleus.",
+    "prompt": "Which reasoning best explains why a gold atom and an aluminum atom are not the same kind of atom?",
     "options": [
       {
         "key": "A",
@@ -13671,7 +13671,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "An atom has a total charge of zero. Which conclusion about its charged particles must be true?\n\n- A. Each proton has a charge of zero.\n- B. Its electrons must be inside the nucleus.\n- C. All its particles must have no charge.\n- D. Its positive and negative charges balance.",
+    "prompt": "An atom has a total charge of zero. Which conclusion about its charged particles must be true?",
     "options": [
       {
         "key": "A",
@@ -13710,7 +13710,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Two atoms each have eight protons. What conclusion follows directly from the material in Section 3.1?\n\n- A. The atoms have a positive overall charge.\n- B. They form a molecule merely because there are two of them.\n- C. Each nucleus contains eight neutrons.\n- D. They are atoms of the same element, oxygen.",
+    "prompt": "Two atoms each have eight protons. What conclusion follows directly from the material in Section 3.1?",
     "options": [
       {
         "key": "A",
@@ -13749,7 +13749,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A sample contains only hydrogen molecules. Which description correctly connects the terms matter, element, atom and molecule?\n\n- A. The sample is not matter because the particles cannot be seen.\n- B. The sample is matter made of one element; each molecule consists of two joined hydrogen atoms.\n- C. The sample contains single atoms only because it has one element.\n- D. The sample contains two elements because each molecule has two atoms.",
+    "prompt": "A sample contains only hydrogen molecules. Which description correctly connects the terms matter, element, atom and molecule?",
     "options": [
       {
         "key": "A",
@@ -13788,7 +13788,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which pair contains the same number of hydrogen atoms?\n\n- A. One hydrogen atom and one water molecule\n- B. One hydrogen molecule and one water molecule\n- C. One carbon dioxide molecule and one water molecule\n- D. Two hydrogen molecules and one water molecule",
+    "prompt": "Which pair contains the same number of hydrogen atoms?",
     "options": [
       {
         "key": "A",
@@ -13827,7 +13827,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A student has five hydrogen atom models and two oxygen atom models. The student wants to use as many as possible to make complete water molecules. Which outcome is correct?\n\n- A. Two water molecules and one unused hydrogen atom\n- B. Three water molecules and no unused atoms\n- C. Two water molecules and one unused oxygen atom\n- D. One water molecule and no unused atoms",
+    "prompt": "A student has five hydrogen atom models and two oxygen atom models. The student wants to use as many as possible to make complete water molecules. Which outcome is correct?",
     "options": [
       {
         "key": "A",
@@ -13959,7 +13959,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A student says the composition of a water molecule can change as long as it always has three atoms. Which explanation best corrects the student?\n\n- A. Every water molecule has two hydrogen atoms and one oxygen atom.\n- B. A water molecule has three atoms of the same element.\n- C. A water molecule must have three different elements.\n- D. Every water molecule can have any three atoms.",
+    "prompt": "A student says the composition of a water molecule can change as long as it always has three atoms. Which explanation best corrects the student?",
     "options": [
       {
         "key": "A",
@@ -13998,7 +13998,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A picture uses a blue shaded region to show the electron cloud but does not draw individual electrons. What is the most reasonable interpretation?\n\n- A. Electrons are located in the central nucleus instead.\n- B. The shading means the atom has no electrons.\n- C. The shading represents the region where electrons move.\n- D. The shaded region is a solid layer made of blue matter.",
+    "prompt": "A picture uses a blue shaded region to show the electron cloud but does not draw individual electrons. What is the most reasonable interpretation?",
     "options": [
       {
         "key": "A",
@@ -14040,7 +14040,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "The diagram shows a student's proposed model of a neutral atom. Which change would correct its charge balance without changing its nucleus?\n\n- A. Remove one electron from the outer part of the plate.\n- B. Move one electron to the center.\n- C. Remove one neutron from the center.\n- D. Add one electron to the outer part of the plate.",
+    "prompt": "The diagram shows a student's proposed model of a neutral atom. Which change would correct its charge balance without changing its nucleus?",
     "options": [
       {
         "key": "A",
@@ -14230,7 +14230,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "The image shows the nucleus of a neutral atom. What is the total charge of its electron cloud?\n\n- A. −9\n- B. −4\n- C. 0\n- D. +4",
+    "prompt": "The image shows the nucleus of a neutral atom. What is the total charge of its electron cloud?",
     "options": [
       {
         "key": "A",
@@ -14289,7 +14289,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A model shows six protons and eight electrons. Which statement is correct?\n\n- A. The overall charge is 0.\n- B. The overall charge is −2.\n- C. The overall charge is +2.\n- D. The overall charge is +14.",
+    "prompt": "A model shows six protons and eight electrons. Which statement is correct?",
     "options": [
       {
         "key": "A",
@@ -14348,7 +14348,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which panel in the image shows molecules made of a single element?\n\n- A. Panel C\n- B. Panel D\n- C. Panel A\n- D. Panel B",
+    "prompt": "Which panel in the image shows molecules made of a single element?",
     "options": [
       {
         "key": "A",
@@ -14387,7 +14387,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which comparison of protons and neutrons is accurate?\n\n- A. They have similar masses and sizes but different charges.\n- B. They have opposite charges and identical locations.\n- C. They have the same charge but very different sizes.\n- D. They occupy different regions and have similar masses.",
+    "prompt": "Which comparison of protons and neutrons is accurate?",
     "options": [
       {
         "key": "A",
@@ -14429,7 +14429,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which of the drawings in the image correctly represents the particle locations for the given neutral atom with two protons, two neutrons and two electrons?\n\n- A. Drawing A\n- B. Drawing D\n- C. Drawing C\n- D. Drawing B",
+    "prompt": "Which of the drawings in the image correctly represents the particle locations for the given neutral atom with two protons, two neutrons and two electrons?",
     "options": [
       {
         "key": "A",
@@ -14648,7 +14648,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "In the analogy shown, what part of an atom does the tiny object marked X represent, and what can we say about that part's share of the atom's mass?\n\n- A. The electron cloud; it contains most of the atom's mass.\n- B. An electron; it contains most of the atom's mass.\n- C. The nucleus; it contains most of the atom's mass.\n- D. The nucleus; it contains almost none of the atom's mass.",
+    "prompt": "In the analogy shown, what part of an atom does the tiny object marked X represent, and what can we say about that part's share of the atom's mass?",
     "options": [
       {
         "key": "A",
@@ -14707,7 +14707,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A neutral atom has seven electrons. Which statement must be correct?\n\n- A. It has seven protons.\n- B. It has fourteen neutrons.\n- C. It has seven neutrons.\n- D. Its nucleus has no charge.",
+    "prompt": "A neutral atom has seven electrons. Which statement must be correct?",
     "options": [
       {
         "key": "A",
@@ -14746,7 +14746,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which pair of substances from Section 3.1 contains exactly the same number of element types, but not exactly the same kinds of elements?\n\n- A. Sugar and the plastic in toothbrush bristles\n- B. Pure gold and water\n- C. Water and carbon dioxide\n- D. Water and sugar",
+    "prompt": "Which pair of substances from Section 3.1 contains exactly the same number of element types, but not exactly the same kinds of elements?",
     "options": [
       {
         "key": "A",
@@ -14808,7 +14808,7 @@
     "image": null,
     "table_markdown": null,
     "table_html": null,
-    "prompt": "A model of a carbon dioxide molecule is missing one of its two oxygen atoms. What must the student do to restore the correct composition?\n\n- A. Join one hydrogen atom to the carbon atom in the model.\n- B. Join one oxygen atom to the carbon atom in the model.\n- C. Remove the remaining oxygen atom from the model.\n- D. Join one carbon atom to the oxygen atom in the model.",
+    "prompt": "A model of a carbon dioxide molecule is missing one of its two oxygen atoms. What must the student do to restore the correct composition?",
     "options": [
       {
         "key": "A",
@@ -14889,7 +14889,7 @@
     },
     "table_markdown": null,
     "table_html": null,
-    "prompt": "Which statement accurately describes all the particles in the image?\n\n- A. There are four molecules and no individual atoms.\n- B. There are four molecules and two individual atoms.\n- C. There are six molecules and no individual atoms.\n- D. There are two molecules and four individual atoms.",
+    "prompt": "Which statement accurately describes all the particles in the image?",
     "options": [
       {
         "key": "A",
