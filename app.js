@@ -993,10 +993,13 @@
 
     // 1. Archival Figure / Diagram (if question contains an image)
     if (q.image) {
+      const imageDims = q.image.width && q.image.height
+        ? ` width="${q.image.width}" height="${q.image.height}"`
+        : '';
       html += `
         <figure class="archival-figure-frame">
           <div class="archival-figure-interactive" data-src="${q.image.src}" data-alt="${q.image.alt}">
-            <img src="${q.image.src}" alt="${q.image.alt}" class="archival-figure-img" loading="lazy">
+            <img src="${q.image.src}" alt="${q.image.alt}" class="archival-figure-img" loading="lazy" decoding="async"${imageDims}>
             <span class="figure-inspect-hint">Tap to enlarge</span>
           </div>
           <figcaption class="figure-plate-caption">

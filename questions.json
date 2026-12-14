@@ -239,7 +239,9 @@
     "explanation": "1b (no backbone) → Step 3. 3b (no shell) → Step 4. 4a (six legs) → Ant.",
     "image": {
       "alt": "Dichotomous key for animals",
-      "src": "images/s12_key_animals.png"
+      "src": "images/s12_key_animals.png",
+      "width": 900,
+      "height": 670
     },
     "table_markdown": null,
     "table_html": null,
@@ -280,7 +282,9 @@
     "explanation": "Spider: Step 1 (1b) → Step 3 (3b) → Step 4 (4b). That is 3 steps. (Step 2 is skipped.)",
     "image": {
       "alt": "Dichotomous key for animals",
-      "src": "images/s12_key_animals.png"
+      "src": "images/s12_key_animals.png",
+      "width": 900,
+      "height": 670
     },
     "table_markdown": null,
     "table_html": null,
@@ -321,7 +325,9 @@
     "explanation": "Step 2 only has \"thick, moist skin\" and \"dry, scaly skin\". A key works only for the organisms it was made for.",
     "image": {
       "alt": "Dichotomous key for animals",
-      "src": "images/s12_key_animals.png"
+      "src": "images/s12_key_animals.png",
+      "width": 900,
+      "height": 670
     },
     "table_markdown": null,
     "table_html": null,
@@ -362,7 +368,9 @@
     "explanation": "In Step 2, spores lead to Fern and seeds lead to Step 3 (pine tree or sunflower). Both are vascular plants (they have tubes).",
     "image": {
       "alt": "Dichotomous key for plants",
-      "src": "images/s12_key_plants.png"
+      "src": "images/s12_key_plants.png",
+      "width": 900,
+      "height": 520
     },
     "table_markdown": null,
     "table_html": null,
@@ -403,7 +411,9 @@
     "explanation": "Bundles → Step 2. Not five → Step 3. Two needles, under 5 cm → Jack pine tree.",
     "image": {
       "alt": "Dichotomous key for evergreen trees",
-      "src": "images/s12_key_trees.png"
+      "src": "images/s12_key_trees.png",
+      "width": 900,
+      "height": 520
     },
     "table_markdown": null,
     "table_html": null,
@@ -444,7 +454,9 @@
     "explanation": "Three needles pass Step 1 and Step 2, but Step 3 only describes bundles of TWO. The key is not complete for this tree.",
     "image": {
       "alt": "Dichotomous key for evergreen trees",
-      "src": "images/s12_key_trees.png"
+      "src": "images/s12_key_trees.png",
+      "width": 900,
+      "height": 520
     },
     "table_markdown": null,
     "table_html": null,
@@ -941,7 +953,9 @@
     "explanation": "X is the embryo. Y is the food supply and Z is the seed coat that protects the seed.",
     "image": {
       "alt": "Parts of a seed",
-      "src": "images/s12_seed_parts.png"
+      "src": "images/s12_seed_parts.png",
+      "width": 640,
+      "height": 360
     },
     "table_markdown": null,
     "table_html": null,
@@ -982,7 +996,9 @@
     "explanation": "A seed (P) has a coat, an embryo and a food supply. A spore (Q) has a protective coating but no embryo and no stored food.",
     "image": {
       "alt": "Seed and spore",
-      "src": "images/s12_seed_spore.png"
+      "src": "images/s12_seed_spore.png",
+      "width": 760,
+      "height": 330
     },
     "table_markdown": null,
     "table_html": null,
@@ -1289,7 +1305,9 @@
     "explanation": "X has six legs and two antennae, so it is an insect. Y has eight legs (spider). Z has pincers and a hard carapace (crab).",
     "image": {
       "alt": "Three invertebrates X, Y and Z",
-      "src": "images/s12_legs.png"
+      "src": "images/s12_legs.png",
+      "width": 900,
+      "height": 300
     },
     "table_markdown": null,
     "table_html": null,
@@ -1330,7 +1348,9 @@
     "explanation": "All three are invertebrates. Invertebrates have no backbone and use hard coverings or shells for support.",
     "image": {
       "alt": "Three invertebrates X, Y and Z",
-      "src": "images/s12_legs.png"
+      "src": "images/s12_legs.png",
+      "width": 900,
+      "height": 300
     },
     "table_markdown": null,
     "table_html": null,
@@ -1371,7 +1391,9 @@
     "explanation": "A is the backbone, part of the internal skeleton. An animal with a backbone is a vertebrate.\n\n---\n## Part B – True or False (Q37–Q60)\n*(If the statement is false, correct it.)*",
     "image": {
       "alt": "Fish skeleton",
-      "src": "images/s12_fish_skeleton.png"
+      "src": "images/s12_fish_skeleton.png",
+      "width": 720,
+      "height": 300
     },
     "table_markdown": null,
     "table_html": null,
@@ -1882,7 +1904,9 @@
     "explanation": "The correct order is Kingdom, Phylum, Class, Order, Family, Genus, Species.",
     "image": {
       "alt": "Levels ladder",
-      "src": "images/s12_level_ladder.png"
+      "src": "images/s12_level_ladder.png",
+      "width": 560,
+      "height": 640
     },
     "table_markdown": null,
     "table_html": null,
@@ -1942,7 +1966,9 @@
     "explanation": "Plants make food using sunlight but stay in one place. Animals eat other organisms and can move. Both are multicellular.",
     "image": {
       "alt": "Venn diagram plants and animals",
-      "src": "images/s12_venn_plants_animals.png"
+      "src": "images/s12_venn_plants_animals.png",
+      "width": 819,
+      "height": 440
     },
     "table_markdown": null,
     "table_html": null,
@@ -2135,7 +2161,9 @@
     "explanation": "Step 3 separates the two trees by needle length.",
     "image": {
       "alt": "Dichotomous key for evergreen trees",
-      "src": "images/s12_key_trees.png"
+      "src": "images/s12_key_trees.png",
+      "width": 900,
+      "height": 520
     },
     "table_markdown": null,
     "table_html": null,
@@ -2157,7 +2185,9 @@
     "explanation": "3a leads to Snail, because it has a hard shell. An ant has no shell.",
     "image": {
       "alt": "Dichotomous key for animals",
-      "src": "images/s12_key_animals.png"
+      "src": "images/s12_key_animals.png",
+      "width": 900,
+      "height": 670
     },
     "table_markdown": null,
     "table_html": null,
@@ -2179,7 +2209,9 @@
     "explanation": "The pyramid goes from the largest group (kingdom) to the smallest (species). The second level is the phylum.",
     "image": {
       "alt": "Classification pyramid of the gray wolf",
-      "src": "images/s12_pyramid_wolf.png"
+      "src": "images/s12_pyramid_wolf.png",
+      "width": 760,
+      "height": 520
     },
     "table_markdown": null,
     "table_html": null,
@@ -2220,7 +2252,9 @@
     "explanation": "The seed coat is the outside layer, the food supply is inside it, and the embryo is the small developing plant.\n\n---\n\n## Part D – Written Questions (Q81–Q100)",
     "image": {
       "alt": "Parts of a seed",
-      "src": "images/s12_seed_parts.png"
+      "src": "images/s12_seed_parts.png",
+      "width": 640,
+      "height": 360
     },
     "table_markdown": null,
     "table_html": null,
@@ -2450,7 +2484,9 @@
     "explanation": "Follow the arrows and choose the statement that matches.",
     "image": {
       "alt": "Dichotomous key for plants",
-      "src": "images/s12_key_plants.png"
+      "src": "images/s12_key_plants.png",
+      "width": 900,
+      "height": 520
     },
     "table_markdown": null,
     "table_html": null,
@@ -2469,7 +2505,9 @@
     "explanation": "This shows how a key is built. Many correct answers are possible.",
     "image": {
       "alt": "Dichotomous key for animals",
-      "src": "images/s12_key_animals.png"
+      "src": "images/s12_key_animals.png",
+      "width": 900,
+      "height": 670
     },
     "table_markdown": null,
     "table_html": null,
@@ -2834,7 +2872,9 @@
     "explanation": "The wind bent the tree, so the shape is acquired from the environment. Acquired physical traits are not passed to offspring.",
     "image": {
       "alt": "Tree P bent by wind and plant Q bending toward window",
-      "src": "images/s13_bending.png"
+      "src": "images/s13_bending.png",
+      "width": 900,
+      "height": 420
     },
     "table_markdown": null,
     "table_html": null,
@@ -2989,7 +3029,9 @@
     "explanation": "Moth P has almost the same color as the bark, so it blends in. Moth Q is bright orange, so it is easy to see.",
     "image": {
       "alt": "Two moths on tree bark",
-      "src": "images/s13_moths.png"
+      "src": "images/s13_moths.png",
+      "width": 800,
+      "height": 340
     },
     "table_markdown": null,
     "table_html": null,
@@ -3030,7 +3072,9 @@
     "explanation": "This is natural selection. The less adapted organisms are caught more often and leave fewer offspring.",
     "image": {
       "alt": "Two moths on tree bark",
-      "src": "images/s13_moths.png"
+      "src": "images/s13_moths.png",
+      "width": 800,
+      "height": 340
     },
     "table_markdown": null,
     "table_html": null,
@@ -3147,7 +3191,9 @@
     "explanation": "A barrel cactus has a thick, fleshy stem that stores water for dry times.",
     "image": {
       "alt": "Plant 1 and plant 2",
-      "src": "images/s13_two_plants.png"
+      "src": "images/s13_two_plants.png",
+      "width": 900,
+      "height": 380
     },
     "table_markdown": null,
     "table_html": null,
@@ -3188,7 +3234,9 @@
     "explanation": "Plants living in dim places have large leaves to capture more sunlight.",
     "image": {
       "alt": "Plant 1 and plant 2",
-      "src": "images/s13_two_plants.png"
+      "src": "images/s13_two_plants.png",
+      "width": 900,
+      "height": 380
     },
     "table_markdown": null,
     "table_html": null,
@@ -3229,7 +3277,9 @@
     "explanation": "The parachute-like structure lets the wind carry the seed over long distances to reach new areas.",
     "image": {
       "alt": "Dandelion seed",
-      "src": "images/s13_dandelion.png"
+      "src": "images/s13_dandelion.png",
+      "width": 520,
+      "height": 420
     },
     "table_markdown": null,
     "table_html": null,
@@ -3384,7 +3434,9 @@
     "explanation": "Bird 2's long, thin beak can reach into narrow holes. The beak shape is adapted to the food source.",
     "image": {
       "alt": "Three finch beaks and three foods",
-      "src": "images/s13_beaks.png"
+      "src": "images/s13_beaks.png",
+      "width": 900,
+      "height": 380
     },
     "table_markdown": null,
     "table_html": null,
@@ -3425,7 +3477,9 @@
     "explanation": "A thick, strong beak can crack big, hard seeds.",
     "image": {
       "alt": "Three finch beaks and three foods",
-      "src": "images/s13_beaks.png"
+      "src": "images/s13_beaks.png",
+      "width": 900,
+      "height": 380
     },
     "table_markdown": null,
     "table_html": null,
@@ -3466,7 +3520,9 @@
     "explanation": "The brown bars go down from 60 to 5. Finches that are less adapted to the new food do not survive and reproduce.",
     "image": {
       "alt": "Finch graph",
-      "src": "images/s13_finch_chart.png"
+      "src": "images/s13_finch_chart.png",
+      "width": 720,
+      "height": 459
     },
     "table_markdown": null,
     "table_html": null,
@@ -3507,7 +3563,9 @@
     "explanation": "The finches best adapted to the new food (thin beaks) survive and reproduce. The thick-beaked finches are not yet extinct, since some are still alive.",
     "image": {
       "alt": "Finch graph",
-      "src": "images/s13_finch_chart.png"
+      "src": "images/s13_finch_chart.png",
+      "width": 720,
+      "height": 459
     },
     "table_markdown": null,
     "table_html": null,
@@ -3738,7 +3796,9 @@
     "explanation": "Species B stays steady and then drops suddenly. Species A goes down slowly over thousands of years, like during an ice age.",
     "image": {
       "alt": "Two graphs, Species A and Species B",
-      "src": "images/s13_extinction_graphs.png"
+      "src": "images/s13_extinction_graphs.png",
+      "width": 900,
+      "height": 380
     },
     "table_markdown": null,
     "table_html": null,
@@ -3855,7 +3915,9 @@
     "explanation": "A fossil with sharp teeth shows that the dinosaur ate meat. (Fossil Y has flat teeth, which suggests a different diet.)",
     "image": {
       "alt": "Jaws of two dinosaurs, X and Y",
-      "src": "images/s13_teeth.png"
+      "src": "images/s13_teeth.png",
+      "width": 860,
+      "height": 300
     },
     "table_markdown": null,
     "table_html": null,
@@ -3896,7 +3958,9 @@
     "explanation": "Fossils give clues about Earth's history. A fish lived in water, so the place was once under the sea.",
     "image": {
       "alt": "Fish fossil found on a mountain",
-      "src": "images/s13_mountain_fossil.png"
+      "src": "images/s13_mountain_fossil.png",
+      "width": 819,
+      "height": 440
     },
     "table_markdown": null,
     "table_html": null,
@@ -4521,7 +4585,9 @@
     "explanation": "Bending from the wind is an acquired trait. It is not inherited.",
     "image": {
       "alt": "Tree P bent by wind and plant Q bending toward window",
-      "src": "images/s13_bending.png"
+      "src": "images/s13_bending.png",
+      "width": 900,
+      "height": 420
     },
     "table_markdown": null,
     "table_html": null,
@@ -4600,7 +4666,9 @@
     "explanation": "Fossils give clues about Earth's history.",
     "image": {
       "alt": "Fish fossil found on a mountain",
-      "src": "images/s13_mountain_fossil.png"
+      "src": "images/s13_mountain_fossil.png",
+      "width": 819,
+      "height": 440
     },
     "table_markdown": null,
     "table_html": null,
@@ -4622,7 +4690,9 @@
     "explanation": "The bars for thick-beaked finches go down.",
     "image": {
       "alt": "Finch graph",
-      "src": "images/s13_finch_chart.png"
+      "src": "images/s13_finch_chart.png",
+      "width": 720,
+      "height": 459
     },
     "table_markdown": null,
     "table_html": null,
@@ -4739,7 +4809,9 @@
     "explanation": "Camouflaged moths survive and reproduce more. This is natural selection.",
     "image": {
       "alt": "Two moths on tree bark",
-      "src": "images/s13_moths.png"
+      "src": "images/s13_moths.png",
+      "width": 800,
+      "height": 340
     },
     "table_markdown": null,
     "table_html": null,
@@ -4761,7 +4833,9 @@
     "explanation": "Environmental changes can be slow or rapid.",
     "image": {
       "alt": "Two graphs, Species A and Species B",
-      "src": "images/s13_extinction_graphs.png"
+      "src": "images/s13_extinction_graphs.png",
+      "width": 900,
+      "height": 380
     },
     "table_markdown": null,
     "table_html": null,
@@ -4850,7 +4924,9 @@
     "explanation": "Adaptations help the organism survive and reproduce. The wind's effect on the tree does not help it.",
     "image": {
       "alt": "Tree P bent by wind and plant Q bending toward window",
-      "src": "images/s13_bending.png"
+      "src": "images/s13_bending.png",
+      "width": 900,
+      "height": 420
     },
     "table_markdown": null,
     "table_html": null,
@@ -4869,7 +4945,9 @@
     "explanation": "Physical adaptations are body parts; behavioral adaptations are actions. Both kinds are adaptations because they help organisms survive and reproduce.",
     "image": {
       "alt": "Empty Venn diagram",
-      "src": "images/s13_venn_adapt.png"
+      "src": "images/s13_venn_adapt.png",
+      "width": 800,
+      "height": 420
     },
     "table_markdown": null,
     "table_html": null,
@@ -4920,7 +4998,9 @@
     "explanation": "Each environment needs a different adaptation.",
     "image": {
       "alt": "Plant 1 and plant 2",
-      "src": "images/s13_two_plants.png"
+      "src": "images/s13_two_plants.png",
+      "width": 900,
+      "height": 380
     },
     "table_markdown": null,
     "table_html": null,
@@ -4939,7 +5019,9 @@
     "explanation": "The best-adapted organisms survive and reproduce.",
     "image": {
       "alt": "Finch graph",
-      "src": "images/s13_finch_chart.png"
+      "src": "images/s13_finch_chart.png",
+      "width": 720,
+      "height": 459
     },
     "table_markdown": null,
     "table_html": null,
@@ -5022,7 +5104,9 @@
     "explanation": "Fossils give clues about how extinct organisms lived.",
     "image": {
       "alt": "Jaws of two dinosaurs, X and Y",
-      "src": "images/s13_teeth.png"
+      "src": "images/s13_teeth.png",
+      "width": 860,
+      "height": 300
     },
     "table_markdown": null,
     "table_html": null,
@@ -5041,7 +5125,9 @@
     "explanation": "Fossils help scientists learn how Earth has changed over time.",
     "image": {
       "alt": "Fish fossil found on a mountain",
-      "src": "images/s13_mountain_fossil.png"
+      "src": "images/s13_mountain_fossil.png",
+      "width": 819,
+      "height": 440
     },
     "table_markdown": null,
     "table_html": null,
@@ -12174,7 +12260,9 @@
     "explanation": "The protons and neutrons are grouped at the center, while the electrons are placed in the outer part of the plate.",
     "image": {
       "src": "images/IMG-3.1-10.png",
-      "alt": "Pompon model with two protons, two neutrons and two electrons"
+      "alt": "Pompon model with two protons, two neutrons and two electrons",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12275,7 +12363,9 @@
     "explanation": "The plastic in toothbrush bristles contains four elements: carbon, nitrogen, oxygen and hydrogen.",
     "image": {
       "src": "images/IMG-3.1-19.png",
-      "alt": "Water, sugar, toothbrush bristle plastic and pure gold samples"
+      "alt": "Water, sugar, toothbrush bristle plastic and pure gold samples",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12317,7 +12407,9 @@
     "explanation": "You used composition to distinguish two molecules with equal total atom counts.",
     "image": {
       "src": "images/IMG-3.1-05.png",
-      "alt": "Carbon dioxide and water molecular models"
+      "alt": "Carbon dioxide and water molecular models",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12337,7 +12429,9 @@
     "explanation": "C has three protons and two electrons: +3 − 2 = +1.",
     "image": {
       "src": "images/IMG-3.1-26.png",
-      "alt": "Four student atom models labeled A to D"
+      "alt": "Four student atom models labeled A to D",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12493,7 +12587,9 @@
     "explanation": "You kept the nucleus unchanged and corrected the number and location of electrons.",
     "image": {
       "src": "images/IMG-3.1-03.png",
-      "alt": "Pompon model with three protons, three neutrons and two electrons"
+      "alt": "Pompon model with three protons, three neutrons and two electrons",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12530,7 +12626,9 @@
     "explanation": "Each sphere represents one separate helium atom. None is joined to another, so there are no molecules shown.",
     "image": {
       "src": "images/IMG-3.1-11.png",
-      "alt": "Three separate helium atom models"
+      "alt": "Three separate helium atom models",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12571,7 +12669,9 @@
     "explanation": "You correctly distinguished particle grouping from the number of elements.",
     "image": {
       "src": "images/IMG-3.1-04.png",
-      "alt": "Containers of separate helium atoms and joined hydrogen atoms"
+      "alt": "Containers of separate helium atoms and joined hydrogen atoms",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12669,7 +12769,9 @@
     "explanation": "You counted each connected group as one molecule rather than counting individual spheres.",
     "image": {
       "src": "images/IMG-3.1-17.png",
-      "alt": "Two hydrogen molecules and two water molecules"
+      "alt": "Two hydrogen molecules and two water molecules",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12711,7 +12813,9 @@
     "explanation": "You corrected the reason for neutrality and calculated the charge of the model.",
     "image": {
       "src": "images/IMG-3.1-16.png",
-      "alt": "Pompon model with four protons, four neutrons and three electrons"
+      "alt": "Pompon model with four protons, four neutrons and three electrons",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12809,7 +12913,9 @@
     "explanation": "You distinguished subatomic particles inside one atom from whole atoms joined in a molecule.",
     "image": {
       "src": "images/IMG-3.1-18.png",
-      "alt": "Helium atom and hydrogen molecule models"
+      "alt": "Helium atom and hydrogen molecule models",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12832,7 +12938,9 @@
     "explanation": "Box X contains one kind of atom, while Y contains two. Both represent matter.",
     "image": {
       "src": "images/IMG-3.1-20.png",
-      "alt": "Two particle models: one element and two elements"
+      "alt": "Two particle models: one element and two elements",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12893,7 +13001,9 @@
     "explanation": "You identified the uncharged nuclear particle correctly.",
     "image": {
       "src": "images/IMG-3.1-15.png",
-      "alt": "Helium atom with a neutron marked X"
+      "alt": "Helium atom with a neutron marked X",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12936,7 +13046,9 @@
     "explanation": "A has three protons and three electrons, so it is neutral. B has four protons and two electrons, giving +2. Both show nine particles, but only A is neutral.",
     "image": {
       "src": "images/IMG-3.1-09.png",
-      "alt": "Two particle models with different charge balances"
+      "alt": "Two particle models with different charge balances",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12958,7 +13070,9 @@
     "explanation": "The materials are pure gold and pure aluminum, so they contain different kinds of atoms despite their matching shapes.",
     "image": {
       "src": "images/IMG-3.1-07.png",
-      "alt": "Pure gold and pure aluminum ingots"
+      "alt": "Pure gold and pure aluminum ingots",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -12980,7 +13094,9 @@
     "explanation": "D has two protons, the proton count of helium.",
     "image": {
       "src": "images/IMG-3.1-21.png",
-      "alt": "Four neutral atom nucleus models labeled A to D"
+      "alt": "Four neutral atom nucleus models labeled A to D",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -13081,7 +13197,9 @@
     "explanation": "X and Z each have three protons; neutrons do not add charge.",
     "image": {
       "src": "images/IMG-3.1-24.png",
-      "alt": "Three nuclei labeled X, Y and Z"
+      "alt": "Three nuclei labeled X, Y and Z",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -13510,7 +13628,9 @@
     "explanation": "A shows two carbon dioxide molecules with four oxygen atoms in total. B shows four water molecules with four oxygen atoms in total.",
     "image": {
       "src": "images/IMG-3.1-30.png",
-      "alt": "Two carbon dioxide molecules and four water molecules"
+      "alt": "Two carbon dioxide molecules and four water molecules",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -13591,7 +13711,9 @@
     "explanation": "You correctly connected each region to its particles and distinguished mass from size.",
     "image": {
       "src": "images/IMG-3.1-02.png",
-      "alt": "Helium atom with regions X and Y marked"
+      "alt": "Helium atom with regions X and Y marked",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -13611,7 +13733,9 @@
     "explanation": "All three groups have two white hydrogen atoms and one red oxygen atom, so each has the composition of water.",
     "image": {
       "src": "images/IMG-3.1-12.png",
-      "alt": "Three water molecular models in different orientations"
+      "alt": "Three water molecular models in different orientations",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -13918,7 +14042,9 @@
     "explanation": "You used the material labels rather than the shape to identify the atoms.",
     "image": {
       "src": "images/IMG-3.1-01.png",
-      "alt": "Foil and sheet samples of pure aluminum"
+      "alt": "Foil and sheet samples of pure aluminum",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14036,7 +14162,9 @@
     "explanation": "The model has two protons and three electrons. Removing one outer electron leaves two of each charged particle.",
     "image": {
       "src": "images/IMG-3.1-27.png",
-      "alt": "Pompon model with two protons, two neutrons and three electrons"
+      "alt": "Pompon model with two protons, two neutrons and three electrons",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14203,7 +14331,9 @@
     "explanation": "You distinguished the composition of water from the composition of pure gold.",
     "image": {
       "src": "images/IMG-3.1-13.png",
-      "alt": "Water and pure gold samples"
+      "alt": "Water and pure gold samples",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14226,7 +14356,9 @@
     "explanation": "Four protons contribute +4, so four electrons must contribute −4 to make the whole atom neutral.",
     "image": {
       "src": "images/IMG-3.1-25.png",
-      "alt": "Neutral atom with a nucleus of four protons and five neutrons"
+      "alt": "Neutral atom with a nucleus of four protons and five neutrons",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14344,7 +14476,9 @@
     "explanation": "B has pairs of joined hydrogen atoms, so its particles are molecules of one element.",
     "image": {
       "src": "images/IMG-3.1-28.png",
-      "alt": "Helium atoms, hydrogen molecules, water molecules and separate atoms"
+      "alt": "Helium atoms, hydrogen molecules, water molecules and separate atoms",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14425,7 +14559,9 @@
     "explanation": "B places two protons and two neutrons in the center and two electrons in the surrounding cloud.",
     "image": {
       "src": "images/IMG-3.1-22.png",
-      "alt": "Four student particle drawings labeled A to D"
+      "alt": "Four student particle drawings labeled A to D",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14507,7 +14643,9 @@
     "explanation": "P points to a proton (+1) and Q points to an electron (−1). The charges are equal in size and opposite in sign.",
     "image": {
       "src": "images/IMG-3.1-08.png",
-      "alt": "Helium atom with proton P and electron Q marked"
+      "alt": "Helium atom with proton P and electron Q marked",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14604,7 +14742,9 @@
     "explanation": "You used the correct ratio and accounted for both kinds of leftover atoms.",
     "image": {
       "src": "images/IMG-3.1-06.png",
-      "alt": "Three carbon and five oxygen atom models"
+      "alt": "Three carbon and five oxygen atom models",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14644,7 +14784,9 @@
     "explanation": "The tiny pea at the center of the racetrack represents the nucleus. It illustrates the nucleus's tiny size, not a tiny share of mass.",
     "image": {
       "src": "images/IMG-3.1-23.png",
-      "alt": "Pea in the center of a racetrack"
+      "alt": "Pea in the center of a racetrack",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14784,7 +14926,9 @@
     "explanation": "You followed the pointer to the central region rather than the surrounding cloud.",
     "image": {
       "src": "images/IMG-3.1-14.png",
-      "alt": "Helium atom with the nucleus marked X"
+      "alt": "Helium atom with the nucleus marked X",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
@@ -14885,7 +15029,9 @@
     "explanation": "The two hydrogen pairs and two water groups make four molecules. The two unconnected helium spheres are individual atoms.",
     "image": {
       "src": "images/IMG-3.1-29.png",
-      "alt": "Two hydrogen molecules, two water molecules and two helium atoms"
+      "alt": "Two hydrogen molecules, two water molecules and two helium atoms",
+      "width": 1024,
+      "height": 683
     },
     "table_markdown": null,
     "table_html": null,
