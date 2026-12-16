@@ -209,6 +209,28 @@
     return out;
   }
 
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Makes a clickable card/div behave like a native button for keyboard users.
+  function bindCardActivation(el, handler) {
+    if (!el) return;
+    el.addEventListener('click', handler);
+    el.addEventListener('keydown', (e) => {
+      if (e.target !== el) return;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        handler(e);
+      }
+    });
+  }
+
   function shuffle(array) {
     const arr = [...array];
     for (let i = arr.length - 1; i > 0; i--) {
@@ -304,6 +326,12 @@
 
   function setView(viewName) {
     if (viewName !== 'practice') clearPracticeSnapshot();
+    // Leaving an in-progress mock exam must stop its countdown; otherwise the
+    // timer keeps ticking and can fire alert()/submitMockExam() from another view.
+    if (state.currentView === 'mock' && viewName !== 'mock' && state.mock && state.mock.timerInterval) {
+      clearInterval(state.mock.timerInterval);
+      state.mock.timerInterval = null;
+    }
     state.currentView = viewName;
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -568,7 +596,7 @@
           </div>
           <div class="ledger-grid">
             <div class="ledger-cell">
-              <div class="ledger-cell-num">${totalAnswered} / 300</div>
+              <div class="ledger-cell-num">${totalAnswered} / ${state.allQuestions.length}</div>
               <div class="ledger-cell-label">Questions Attempted</div>
             </div>
             <div class="ledger-cell">
@@ -588,34 +616,16 @@
       </div>
     `;
 
-    // Event listeners
-    document.getElementById('card-sec-12').addEventListener('click', () => {
-      startPracticeSession('1.2', 'all', 'all');
-    });
-    document.getElementById('card-sec-13').addEventListener('click', () => {
-      startPracticeSession('1.3', 'all', 'all');
-    });
-    document.getElementById('card-sec-21').addEventListener('click', () => {
-      startPracticeSession('2.1', 'all', 'all');
-    });
-    document.getElementById('card-sec-22').addEventListener('click', () => {
-      startPracticeSession('2.2', 'all', 'all');
-    });
-    document.getElementById('card-sec-23').addEventListener('click', () => {
-      startPracticeSession('2.3', 'all', 'all');
-    });
-    document.getElementById('card-sec-31').addEventListener('click', () => {
-      startPracticeSession('3.1', 'all', 'all');
-    });
-    document.getElementById('card-mode-practice').addEventListener('click', () => {
-      setView('practice-setup');
-    });
-    document.getElementById('card-mode-mock').addEventListener('click', () => {
-      setView('mock-setup');
-    });
-    document.getElementById('card-mode-mistakes').addEventListener('click', () => {
-      setView('mistakes');
-    });
+    // Event listeners (click + Enter/Space for keyboard users)
+    bindCardActivation(document.getElementById('card-sec-12'), () => startPracticeSession('1.2', 'all', 'all'));
+    bindCardActivation(document.getElementById('card-sec-13'), () => startPracticeSession('1.3', 'all', 'all'));
+    bindCardActivation(document.getElementById('card-sec-21'), () => startPracticeSession('2.1', 'all', 'all'));
+    bindCardActivation(document.getElementById('card-sec-22'), () => startPracticeSession('2.2', 'all', 'all'));
+    bindCardActivation(document.getElementById('card-sec-23'), () => startPracticeSession('2.3', 'all', 'all'));
+    bindCardActivation(document.getElementById('card-sec-31'), () => startPracticeSession('3.1', 'all', 'all'));
+    bindCardActivation(document.getElementById('card-mode-practice'), () => setView('practice-setup'));
+    bindCardActivation(document.getElementById('card-mode-mock'), () => setView('mock-setup'));
+    bindCardActivation(document.getElementById('card-mode-mistakes'), () => setView('mistakes'));
 
     const resetBtn = document.getElementById('btn-reset-progress');
     if (resetBtn) {
@@ -1019,6 +1029,23 @@
       }
     }
 
+    // Keep typed answers in state so opening a hint, switching questions, or
+    // reloading the tab does not discard the student's draft.
+    const practiceMistakeInput = document.getElementById(`mistake-input-${q.id}`);
+    if (practiceMistakeInput) {
+      practiceMistakeInput.addEventListener('input', (e) => {
+        ansState.studentText = e.target.value;
+        savePracticeSnapshot();
+      });
+    }
+    const practiceWrittenInput = document.getElementById(`written-input-${q.id}`);
+    if (practiceWrittenInput) {
+      practiceWrittenInput.addEventListener('input', (e) => {
+        ansState.studentText = e.target.value;
+        savePracticeSnapshot();
+      });
+    }
+
     // Bind question interactions
     bindQuestionInteractions(q, ansState, 'practice');
 
@@ -1180,7 +1207,7 @@
 
         <div class="student-input-container">
           <label class="form-label" for="mistake-input-${q.id}">Your Correction (Identify the mistake and write what is correct):</label>
-          <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Type what was wrong and how to fix it...">${ansState.studentText || ''}</textarea>
+          <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Type what was wrong and how to fix it...">${escapeHtml(ansState.studentText || '')}</textarea>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
@@ -1198,7 +1225,7 @@
 
         <div class="student-input-container">
           <label class="form-label" for="written-input-${q.id}">Your Written Answer:</label>
-          <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your full explanation here before checking the model answer...">${ansState.studentText || ''}</textarea>
+          <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your full explanation here before checking the model answer...">${escapeHtml(ansState.studentText || '')}</textarea>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
@@ -1963,6 +1990,7 @@
         if (selfGrade === 'got_it') {
           breakdown[type].correct++;
           secBreakdown[q.section].correct += 1;
+          removeMistake(q.id);
         } else if (selfGrade === 'partly') {
           breakdown[type].partly = (breakdown[type].partly || 0) + 1;
           secBreakdown[q.section].correct += 0.5;
@@ -1988,6 +2016,10 @@
     else if (percentage < 75) assessmentBand = 'Good Foundation - Practice Mistakes';
     else if (percentage < 90) assessmentBand = 'Very Strong Performance';
 
+    const subjectiveList = qList
+      .map((q, i) => ({ q, i }))
+      .filter(({ q }) => q.type === 'Find the Mistake' || q.type === 'Written');
+
     appRoot.innerHTML = `
       <div class="results-card">
         <span class="specimen-tag">OFFICIAL MOCK EXAM SCORE REPORT</span>
@@ -1995,7 +2027,7 @@
           Assessment Summary
         </h2>
         <p style="color:var(--ink-secondary); font-size:0.95rem;">
-          Grade 6 Science · ${state.mock.section === 'all' ? 'Comprehensive Exam (All 5 Sections)' : `Section ${state.mock.section} Review`}
+          Grade 6 Science · ${state.mock.section === 'all' ? 'Comprehensive Exam (All 6 Sections)' : `Section ${state.mock.section} Review`}
         </p>
 
         <!-- Big Score Hero -->
@@ -2075,6 +2107,60 @@
           </tbody>
         </table>
 
+        ${subjectiveList.length > 0 ? `
+          <!-- Self-Check for Written & Find the Mistake questions -->
+          <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin-top:24px;">
+            Self-Check: Written &amp; Find the Mistake
+          </h3>
+          <p style="color:var(--ink-secondary); font-size:0.92rem; margin-top:4px;">
+            Current total: <strong>${totalPoints} / ${qList.length} points (${percentage}%)</strong>. Compare your responses with the answer key and rate each one. Ungraded responses count as "Not yet"; your score updates immediately.
+          </p>
+          ${subjectiveList.map(({ q, i }) => {
+            const ans = state.mock.sessionAnswers[q.id] || {};
+            const grade = ans.selfGrade || null;
+            const studentText = (ans.studentText || '').trim();
+            let contextHtml = '';
+            if (q.type === 'Find the Mistake') {
+              contextHtml = `
+                ${q.table_html || ''}
+                ${q.student_answer ? `<p style="margin:6px 0;"><strong>Student's Work:</strong> ${renderMarkdown(q.student_answer)}</p>` : ''}
+                ${q.question ? `<p style="margin:6px 0;">${renderMarkdown(q.question)}</p>` : ''}
+              `;
+            } else {
+              contextHtml = `
+                ${q.table_html || ''}
+                <p style="margin:6px 0;">${renderMarkdown(q.prompt)}</p>
+              `;
+            }
+            const keyHtml = q.type === 'Find the Mistake'
+              ? `
+                <p style="margin:6px 0;"><strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}</p>
+                <p style="margin:6px 0;"><strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}</p>
+              `
+              : `<p style="margin:6px 0;"><strong>Model Answer:</strong> ${renderMarkdown(q.model_answer)}</p>`;
+            return `
+              <div class="solution-reveal-plate mock-selfcheck-item" data-qid="${q.id}" style="margin-top:14px;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                  <span class="specimen-tag">Q${i + 1}</span>
+                  <span class="specimen-tag">${q.type.toUpperCase()}</span>
+                  <span class="specimen-tag">SEC ${q.section}</span>
+                  <span class="specimen-tag">ITEM #${q.number}</span>
+                </div>
+                ${contextHtml}
+                <div style="margin:8px 0; padding:8px 10px; background:#FFFFFF; border:1px solid var(--ink-border);">
+                  <strong>Your Answer:</strong>
+                  ${studentText
+                    ? `<span style="white-space:pre-wrap;">${escapeHtml(studentText)}</span>`
+                    : '<em style="color:var(--ink-muted);">No answer written.</em>'}
+                </div>
+                ${keyHtml}
+                <p class="solution-explanation-text"><strong>Explanation:</strong> ${renderMarkdown(q.explanation)}</p>
+                ${renderSelfCheckButtons(q, { status: grade })}
+              </div>
+            `;
+          }).join('')}
+        ` : ''}
+
         <div style="margin-top:28px; display:flex; flex-direction:column; gap:10px;">
           <button type="button" id="btn-review-exam-mistakes" class="btn-action btn-primary" style="width:100%;">
             Practice Missed Questions in "My Mistakes" →
@@ -2085,6 +2171,23 @@
         </div>
       </div>
     `;
+
+    document.querySelectorAll('.mock-selfcheck-item .self-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.mock-selfcheck-item');
+        const qid = item ? item.getAttribute('data-qid') : null;
+        const grade = btn.getAttribute('data-grade');
+        if (!qid) return;
+        if (!state.mock.sessionAnswers[qid]) {
+          state.mock.sessionAnswers[qid] = { answered: false, selected: null, studentText: '', selfGrade: null };
+        }
+        state.mock.sessionAnswers[qid].selfGrade = grade;
+        const scrollY = window.scrollY;
+        renderMockResultsView();
+        window.scrollTo(0, scrollY);
+        announce(`Self-check saved for ${qid}: ${grade.replace('_', ' ')}.`);
+      });
+    });
 
     document.getElementById('btn-review-exam-mistakes').addEventListener('click', () => {
       setView('mistakes');
@@ -2188,7 +2291,7 @@
                       <span class="specimen-tag">${q.type}</span>
                     </div>
                     <div style="font-size:0.95rem; font-weight:700; color:var(--ink-primary);">
-                      ${renderMarkdown(q.prompt || q.statement || q.question || 'Inspect question')}
+                      ${renderMarkdown(q.prompt || q.statement || q.question || q.student_answer || 'Inspect question')}
                     </div>
                   </div>
                   <div style="display:flex; gap:8px; flex-shrink:0;">
