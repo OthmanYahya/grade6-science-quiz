@@ -56,6 +56,9 @@
     mistakesFilter: 'all'
   };
 
+  // Section preselected when opening practice setup from a home section card
+  let pendingPracticeSections = null;
+
   // --- DOM Elements ---
   const appRoot = document.getElementById('app-root');
   const srAnnouncer = document.getElementById('sr-announcer');
@@ -240,10 +243,10 @@
     return arr;
   }
 
-  // Balanced random sampling across selected sections
-  function sampleBalanced(pool, sections, count) {
+  // Balanced sampling across selected sections (random or sequential)
+  function sampleBalanced(pool, sections, count, isRandom = true) {
     if (!count || count === 'all' || count >= pool.length) {
-      return shuffle(pool);
+      return isRandom ? shuffle(pool) : [...pool];
     }
 
     const secList = (Array.isArray(sections) && sections.length > 0)
@@ -252,7 +255,8 @@
 
     const secMap = {};
     secList.forEach(sec => {
-      secMap[sec] = shuffle(pool.filter(q => q.section === sec));
+      const secPool = pool.filter(q => q.section === sec);
+      secMap[sec] = isRandom ? shuffle(secPool) : secPool;
     });
 
     const chosen = [];
@@ -262,7 +266,7 @@
       for (const sec of secList) {
         if (chosen.length >= count) break;
         if (secMap[sec] && secMap[sec].length > 0) {
-          chosen.push(secMap[sec].pop());
+          chosen.push(secMap[sec].shift());
           added = true;
         }
       }
@@ -270,14 +274,15 @@
 
     if (chosen.length < count) {
       const chosenIds = new Set(chosen.map(q => q.id));
-      const remaining = shuffle(pool.filter(q => !chosenIds.has(q.id)));
+      const remainingPool = pool.filter(q => !chosenIds.has(q.id));
+      const remaining = isRandom ? shuffle(remainingPool) : remainingPool;
       for (const q of remaining) {
         if (chosen.length >= count) break;
         chosen.push(q);
       }
     }
 
-    return shuffle(chosen);
+    return isRandom ? shuffle(chosen) : chosen;
   }
 
   // --- Modal Lightbox ---
@@ -617,12 +622,12 @@
     `;
 
     // Event listeners (click + Enter/Space for keyboard users)
-    bindCardActivation(document.getElementById('card-sec-12'), () => startPracticeSession('1.2', 'all', 'all'));
-    bindCardActivation(document.getElementById('card-sec-13'), () => startPracticeSession('1.3', 'all', 'all'));
-    bindCardActivation(document.getElementById('card-sec-21'), () => startPracticeSession('2.1', 'all', 'all'));
-    bindCardActivation(document.getElementById('card-sec-22'), () => startPracticeSession('2.2', 'all', 'all'));
-    bindCardActivation(document.getElementById('card-sec-23'), () => startPracticeSession('2.3', 'all', 'all'));
-    bindCardActivation(document.getElementById('card-sec-31'), () => startPracticeSession('3.1', 'all', 'all'));
+    bindCardActivation(document.getElementById('card-sec-12'), () => openPracticeSetup('1.2'));
+    bindCardActivation(document.getElementById('card-sec-13'), () => openPracticeSetup('1.3'));
+    bindCardActivation(document.getElementById('card-sec-21'), () => openPracticeSetup('2.1'));
+    bindCardActivation(document.getElementById('card-sec-22'), () => openPracticeSetup('2.2'));
+    bindCardActivation(document.getElementById('card-sec-23'), () => openPracticeSetup('2.3'));
+    bindCardActivation(document.getElementById('card-sec-31'), () => openPracticeSetup('3.1'));
     bindCardActivation(document.getElementById('card-mode-practice'), () => setView('practice-setup'));
     bindCardActivation(document.getElementById('card-mode-mock'), () => setView('mock-setup'));
     bindCardActivation(document.getElementById('card-mode-mistakes'), () => setView('mistakes'));
@@ -643,9 +648,17 @@
   // =========================================================================
   // VIEW: PRACTICE SETUP
   // =========================================================================
+  function openPracticeSetup(sec) {
+    pendingPracticeSections = sec ? [sec] : null;
+    updateRouteHash('practice');
+    setView('practice-setup');
+  }
+
   function renderPracticeSetupView() {
-    let selSections = ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']; // all 6 initially selected
-    let selCount = 20; // 20 | 40 | 60 | 100 | 'all'
+    const preselect = pendingPracticeSections;
+    pendingPracticeSections = null;
+    let selSections = preselect || ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']; // all 6 initially selected
+    let selCount = preselect ? 'all' : 20; // 20 | 40 | 60 | 100 | 'all'
     let selType = 'all';
     let selLevel = 'all';
     let selOrder = 'random'; // 'random' | 'sequential'
@@ -778,6 +791,13 @@
       if (selSections.length > 0 && secError) {
         secError.style.display = 'none';
       }
+    }
+
+    updateSectionPillUI();
+    if (selCount === 'all') {
+      document.querySelectorAll('#practice-group-count .pill-option').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-val') === 'all');
+      });
     }
 
     secButtons.forEach(btn => {
@@ -1523,6 +1543,7 @@
     let selSection = 'all';
     let selCount = 20;
     let selTimerMode = 'standard'; // 'standard' | 'none'
+    let selOrder = 'random'; // 'random' | 'sequential'
 
     function getRecommendedMinutes(count) {
       if (count === 20) return 15;
@@ -1585,6 +1606,15 @@
           </div>
         </div>
 
+        <!-- Question Order -->
+        <div class="form-group">
+          <label class="form-label">4. Question Order</label>
+          <div class="option-pill-group" id="mock-group-order">
+            <button type="button" class="pill-option active" data-val="random">Randomized Shuffle (Recommended)</button>
+            <button type="button" class="pill-option" data-val="sequential">Sequential (Topic Order)</button>
+          </div>
+        </div>
+
         <div style="margin-top:30px; display:flex; gap:12px;">
           <button type="button" id="btn-start-mock" class="btn-action btn-primary" style="flex:1;">
             Begin Mock Exam →
@@ -1619,22 +1649,23 @@
     setupPillGroup('mock-group-timer', val => {
       selTimerMode = val;
     });
+    setupPillGroup('mock-group-order', val => {
+      selOrder = val;
+    });
 
     document.getElementById('btn-cancel-mock').addEventListener('click', () => setView('home'));
     document.getElementById('btn-start-mock').addEventListener('click', () => {
       const timerMinutes = selTimerMode === 'none' ? 0 : getRecommendedMinutes(selCount);
-      startMockExam(selSection, selCount, timerMinutes);
+      startMockExam(selSection, selCount, timerMinutes, selOrder === 'random');
     });
   }
 
-  function startMockExam(section, count, timerMinutes) {
-    let chosen = [];
-    if (section === 'all') {
-      chosen = sampleBalanced(state.allQuestions, ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1'], count);
-    } else {
-      const pool = state.allQuestions.filter(q => q.section === section);
-      chosen = shuffle(pool).slice(0, Math.min(count, pool.length));
-    }
+  function startMockExam(section, count, timerMinutes, isRandom = true) {
+    const secList = section === 'all'
+      ? ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']
+      : [section];
+    const pool = state.allQuestions.filter(q => secList.includes(q.section));
+    const chosen = sampleBalanced(pool, secList, count, isRandom);
 
     // Clear previous timer
     if (state.mock.timerInterval) {
