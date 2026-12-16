@@ -17,6 +17,8 @@
   const SEC_22_TITLE = 'The Immune System';
   const SEC_23_TITLE = 'The Excretory System';
   const SEC_31_TITLE = 'Atoms, Elements, and Molecules';
+  const SEC_32_TITLE = 'The Periodic Table';
+  const SECTION_IDS = ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1', '3.2'];
 
   // --- App State ---
   const state = {
@@ -251,7 +253,7 @@
 
     const secList = (Array.isArray(sections) && sections.length > 0)
       ? sections
-      : ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1'];
+      : SECTION_IDS;
 
     const secMap = {};
     secList.forEach(sec => {
@@ -397,7 +399,7 @@
         <section aria-labelledby="sections-heading">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; padding-bottom:8px; border-bottom:1px dashed var(--ink-border);">
             <h2 id="sections-heading" style="font-family:var(--font-serif); font-size:1.15rem; color:var(--ink-secondary); margin:0;">
-              Exam Curriculum: 6 Sections (600 Questions Total)
+              Exam Curriculum: ${SECTION_IDS.length} Sections (${state.allQuestions.length} Questions Total)
             </h2>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
               <span class="specimen-tag sec-12">1.2 Classifying</span>
@@ -406,6 +408,7 @@
               <span class="specimen-tag sec-22">2.2 Immune</span>
               <span class="specimen-tag sec-23">2.3 Excretory</span>
               <span class="specimen-tag sec-31">3.1 Matter &amp; Atoms</span>
+              <span class="specimen-tag sec-32">3.2 Periodic Table</span>
             </div>
           </div>
           <div class="section-choice-row">
@@ -540,6 +543,28 @@
                 </button>
               </div>
             </div>
+
+            <!-- Section 3.2 -->
+            <div class="section-choice-card section-card-32" id="card-sec-32" tabindex="0" role="button">
+              <div>
+                <div class="section-card-header">
+                  <span class="specimen-tag sec-32">SECTION 3.2</span>
+                  <span class="specimen-tag">100 QUESTIONS</span>
+                </div>
+                <h3 class="section-card-title">${SEC_32_TITLE}</h3>
+                <p class="section-card-desc">
+                  Chemical Symbols &amp; Atomic Numbers, Groups &amp; Periods, Metals, Nonmetals &amp; Semimetals, and Periodic Table Patterns.
+                </p>
+              </div>
+              <div>
+                <div class="section-stats-list">
+                  <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
+                </div>
+                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                  Practice Section 3.2
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -628,6 +653,7 @@
     bindCardActivation(document.getElementById('card-sec-22'), () => openPracticeSetup('2.2'));
     bindCardActivation(document.getElementById('card-sec-23'), () => openPracticeSetup('2.3'));
     bindCardActivation(document.getElementById('card-sec-31'), () => openPracticeSetup('3.1'));
+    bindCardActivation(document.getElementById('card-sec-32'), () => openPracticeSetup('3.2'));
     bindCardActivation(document.getElementById('card-mode-practice'), () => setView('practice-setup'));
     bindCardActivation(document.getElementById('card-mode-mock'), () => setView('mock-setup'));
     bindCardActivation(document.getElementById('card-mode-mistakes'), () => setView('mistakes'));
@@ -657,7 +683,7 @@
   function renderPracticeSetupView() {
     const preselect = pendingPracticeSections;
     pendingPracticeSections = null;
-    let selSections = preselect || ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']; // all 6 initially selected
+    let selSections = preselect || [...SECTION_IDS]; // all 7 initially selected
     let selCount = preselect ? 'all' : 20; // 20 | 40 | 60 | 100 | 'all'
     let selType = 'all';
     let selLevel = 'all';
@@ -706,6 +732,9 @@
             </button>
             <button type="button" class="pill-option active" data-sec="3.1">
               <span class="pill-check">✓</span> 3.1 Atoms &amp; Molecules (100)
+            </button>
+            <button type="button" class="pill-option active" data-sec="3.2">
+              <span class="pill-check">✓</span> 3.2 Periodic Table (100)
             </button>
           </div>
           <div id="practice-sec-error" style="color:var(--feedback-wrong-ink); font-size:0.85rem; margin-top:6px; display:none; font-weight:700;">
@@ -814,7 +843,7 @@
     });
 
     document.getElementById('practice-select-all-secs').addEventListener('click', () => {
-      selSections = ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1'];
+      selSections = [...SECTION_IDS];
       updateSectionPillUI();
     });
 
@@ -861,8 +890,8 @@
       filtered = customQuestions;
     } else {
       const secList = typeof sections === 'string'
-        ? (sections === 'all' ? ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1'] : [sections])
-        : (Array.isArray(sections) && sections.length > 0 ? sections : ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']);
+        ? (sections === 'all' ? SECTION_IDS : [sections])
+        : (Array.isArray(sections) && sections.length > 0 ? sections : SECTION_IDS);
 
       filtered = state.allQuestions.filter((q) => {
         if (!secList.includes(q.section)) return false;
@@ -878,8 +907,8 @@
     }
 
     const secList = typeof sections === 'string'
-      ? (sections === 'all' ? ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1'] : [sections])
-      : (Array.isArray(sections) && sections.length > 0 ? sections : ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']);
+      ? (sections === 'all' ? SECTION_IDS : [sections])
+      : (Array.isArray(sections) && sections.length > 0 ? sections : SECTION_IDS);
 
     let chosen = [];
     if (customQuestions && Array.isArray(customQuestions)) {
@@ -1581,6 +1610,7 @@
             <button type="button" class="pill-option" data-val="2.2">2.2 Immune System Only</button>
             <button type="button" class="pill-option" data-val="2.3">2.3 Excretory System Only</button>
             <button type="button" class="pill-option" data-val="3.1">3.1 Atoms &amp; Molecules Only</button>
+            <button type="button" class="pill-option" data-val="3.2">3.2 Periodic Table Only</button>
           </div>
         </div>
 
@@ -1662,7 +1692,7 @@
 
   function startMockExam(section, count, timerMinutes, isRandom = true) {
     const secList = section === 'all'
-      ? ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1']
+      ? SECTION_IDS
       : [section];
     const pool = state.allQuestions.filter(q => secList.includes(q.section));
     const chosen = sampleBalanced(pool, secList, count, isRandom);
@@ -1983,7 +2013,8 @@
       '2.1': { correct: 0, total: 0 },
       '2.2': { correct: 0, total: 0 },
       '2.3': { correct: 0, total: 0 },
-      '3.1': { correct: 0, total: 0 }
+      '3.1': { correct: 0, total: 0 },
+      '3.2': { correct: 0, total: 0 }
     };
 
     // Grade objective questions automatically, gather self-checks for subjective
@@ -2058,7 +2089,7 @@
           Assessment Summary
         </h2>
         <p style="color:var(--ink-secondary); font-size:0.95rem;">
-          Grade 6 Science · ${state.mock.section === 'all' ? 'Comprehensive Exam (All 6 Sections)' : `Section ${state.mock.section} Review`}
+          Grade 6 Science · ${state.mock.section === 'all' ? `Comprehensive Exam (All ${SECTION_IDS.length} Sections)` : `Section ${state.mock.section} Review`}
         </p>
 
         <!-- Big Score Hero -->
@@ -2125,7 +2156,8 @@
               { id: '2.1', title: SEC_21_TITLE },
               { id: '2.2', title: SEC_22_TITLE },
               { id: '2.3', title: SEC_23_TITLE },
-              { id: '3.1', title: SEC_31_TITLE }
+              { id: '3.1', title: SEC_31_TITLE },
+              { id: '3.2', title: SEC_32_TITLE }
             ]
               .filter(sec => secBreakdown[sec.id].total > 0)
               .map(sec => `
@@ -2284,6 +2316,9 @@
           </button>
           <button type="button" class="pill-option ${filter === '3.1' ? 'active' : ''}" data-filter="3.1">
             Section 3.1 (${mistakeIds.filter(id => id.startsWith('s31')).length})
+          </button>
+          <button type="button" class="pill-option ${filter === '3.2' ? 'active' : ''}" data-filter="3.2">
+            Section 3.2 (${mistakeIds.filter(id => id.startsWith('s32')).length})
           </button>
         </div>
 
@@ -2445,7 +2480,7 @@
       const qid = params.get('qid');
       const sec = params.get('sec');
 
-      if (sec && ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1'].includes(sec)) {
+      if (sec && SECTION_IDS.includes(sec)) {
         startPracticeSession(sec, 'all', 'all');
         return;
       }

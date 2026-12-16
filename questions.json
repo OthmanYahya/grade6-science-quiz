@@ -15078,5 +15078,2835 @@
     "model_answer": "Elements are made of atoms of one kind. Molecules are groups of two or more atoms joined by chemical bonds. Helium in a helium balloon exists as individual helium atoms; water molecules contain joined hydrogen and oxygen atoms.",
     "orig_number": 20,
     "id": "s31_q100"
+  },
+  {
+    "number": 1,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Compare what is shared with what differs.",
+    "explanation": "You separated the shared conductive property from a property that varies among metals.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "In the metal activity, copper wire, aluminum foil and an iron paper clip all light the bulb. Only the paper clip is attracted to a magnet. What general conclusion can be drawn about conductivity and magnet attraction in these samples?",
+    "model_answer": "All three tested metals conduct electricity, but only the iron paper clip is pulled by the magnet. Magnet attraction is not a requirement for being a metal.",
+    "orig_number": 11,
+    "id": "s32_q1"
+  },
+  {
+    "number": 2,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Recall the metal that is liquid at ordinary room temperature.",
+    "explanation": "You used mercury as a valid counterexample to the student's claim.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student says a liquid element in a sealed container is definitely a nonmetal because it is liquid at room temperature. Explain why state alone is not enough and provide a named counterexample from the section.",
+    "model_answer": "Mercury is a metal that is liquid at ordinary room temperature. Nonmetals can also occur as liquids, so the state of a sample alone does not establish its classification.",
+    "orig_number": 14,
+    "id": "s32_q2"
+  },
+  {
+    "number": 3,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Check whether the noble gases form a group or a period.",
+    "explanation": "You corrected the position and the reason for the classification.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Krypton is in the last row of the periodic table, which explains why it is a noble gas.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "The noble gases are in a vertical column, not a horizontal row.",
+    "correct_answer": "Krypton is in the last column (group 18), the noble-gas group.",
+    "orig_number": 57,
+    "id": "s32_q3"
+  },
+  {
+    "number": 4,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Recall the property that allows a sheet to be formed.",
+    "explanation": "Malleability describes the ability to be shaped, such as forming thin sheets, without breaking.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "A metal's ability to be bent or pressed into a different shape without breaking is called malleability.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 33,
+    "id": "s32_q4"
+  },
+  {
+    "number": 5,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Consider what the section says about elements across a row.",
+    "explanation": "A period can include both metals and nonmetals; sodium and sulfur differ in classification.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Why is the comparison \"sodium and sulfur are in the same period, so they must have similar properties\" unreliable?",
+    "options": [
+      {
+        "key": "A",
+        "text": "The same period may contain elements with very different properties.",
+        "html": "The same period may contain elements with very different properties."
+      },
+      {
+        "key": "B",
+        "text": "Sodium and sulfur are both noble gases.",
+        "html": "Sodium and sulfur are both noble gases."
+      },
+      {
+        "key": "C",
+        "text": "Only elements with the same symbol belong to a period.",
+        "html": "Only elements with the same symbol belong to a period."
+      },
+      {
+        "key": "D",
+        "text": "The atomic number is constant across a period.",
+        "html": "The atomic number is constant across a period."
+      }
+    ],
+    "answer": "A",
+    "orig_number": 73,
+    "id": "s32_q5"
+  },
+  {
+    "number": 6,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Compare the two counts: periods and groups.",
+    "explanation": "There are seven periods (rows) and 18 groups (columns), so the counts are different.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The periodic table contains the same number of groups as periods.",
+    "is_true": false,
+    "raw_answer": "False — There are seven periods (rows) and 18 groups (columns), so the counts are different.",
+    "correction": "There are seven periods (rows) and 18 groups (columns), so the counts are different.",
+    "orig_number": 30,
+    "id": "s32_q6"
+  },
+  {
+    "number": 7,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Think about what location and cell information can tell you.",
+    "explanation": "The table combines element-identifying information, increasing atomic-number order, and groups and regions associated with properties.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which statement best explains why the periodic table is more useful than a simple list of element names?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It identifies elements by name, symbol and atomic number and helps compare their likely properties.",
+        "html": "It identifies elements by name, symbol and atomic number and helps compare their likely properties."
+      },
+      {
+        "key": "B",
+        "text": "It classifies elements based only on whether a magnet attracts them.",
+        "html": "It classifies elements based only on whether a magnet attracts them."
+      },
+      {
+        "key": "C",
+        "text": "It uses alphabetical order to identify elements that look alike.",
+        "html": "It uses alphabetical order to identify elements that look alike."
+      },
+      {
+        "key": "D",
+        "text": "It proves every element in the same period has identical properties.",
+        "html": "It proves every element in the same period has identical properties."
+      }
+    ],
+    "answer": "A",
+    "orig_number": 100,
+    "id": "s32_q7"
+  },
+  {
+    "number": 8,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Notice the difference between a common property and an absolute rule.",
+    "explanation": "Rarely combining is a characteristic of the group, while never combining is a stronger and incorrect absolute statement.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Why is it more accurate to say that noble gases rarely combine rather than that they are unable to combine in every situation?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Noble gases are metals that react strongly with magnets.",
+        "html": "Noble gases are metals that react strongly with magnets."
+      },
+      {
+        "key": "B",
+        "text": "The phrase 'rarely combine' describes the number of rows they occupy.",
+        "html": "The phrase 'rarely combine' describes the number of rows they occupy."
+      },
+      {
+        "key": "C",
+        "text": "All noble gases must combine readily at room temperature.",
+        "html": "All noble gases must combine readily at room temperature."
+      },
+      {
+        "key": "D",
+        "text": "The section describes their usual behavior, not a claim of zero possible combinations.",
+        "html": "The section describes their usual behavior, not a claim of zero possible combinations."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 88,
+    "id": "s32_q8"
+  },
+  {
+    "number": 9,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: Recall the stair-step boundary between the main categories.",
+    "explanation": "Semimetals occupy the region between metals and nonmetals, not beyond the right-hand nonmetals.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The semimetal region lies entirely to the far right of the nonmetal region.",
+    "is_true": false,
+    "raw_answer": "False — Semimetals occupy the region between metals and nonmetals, not beyond the right-hand nonmetals.",
+    "correction": "Semimetals occupy the region between metals and nonmetals, not beyond the right-hand nonmetals.",
+    "orig_number": 40,
+    "id": "s32_q9"
+  },
+  {
+    "number": 10,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP2",
+    "level": "Hard",
+    "hint": "Key clue: Compare all three fields in each record; one field alone is not enough.",
+    "explanation": "Record C correctly gives 14, Si and silicon.",
+    "image": {
+      "src": "images/IMG-3.2-20.png",
+      "alt": "Four record cards A to D with incorrect atomic number and symbol pairs",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which of the displayed records has the chemical symbol, element name and atomic number correctly matched?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Record B",
+        "html": "Record B"
+      },
+      {
+        "key": "B",
+        "text": "Record C",
+        "html": "Record C"
+      },
+      {
+        "key": "C",
+        "text": "Record D",
+        "html": "Record D"
+      },
+      {
+        "key": "D",
+        "text": "Record A",
+        "html": "Record A"
+      }
+    ],
+    "answer": "B",
+    "orig_number": 66,
+    "id": "s32_q10"
+  },
+  {
+    "number": 11,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Key clue: Check each named element against the categories taught in the section.",
+    "explanation": "Silicon belongs with semimetals. Copper and aluminum are metals, sulfur is a nonmetal, and boron is a semimetal.",
+    "image": {
+      "src": "images/IMG-3.2-30.png",
+      "alt": "Chart placing copper, aluminum and silicon as metals, boron as a semimetal, and sulfur and chlorine as nonmetals",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A classmate sorts elements using the pictured chart. Which suggested correction makes the classification accurate?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Move sulfur from Nonmetals to Metals.",
+        "html": "Move sulfur from Nonmetals to Metals."
+      },
+      {
+        "key": "B",
+        "text": "Move boron from Semimetals to Nonmetals.",
+        "html": "Move boron from Semimetals to Nonmetals."
+      },
+      {
+        "key": "C",
+        "text": "Move silicon from Metals to Semimetals.",
+        "html": "Move silicon from Metals to Semimetals."
+      },
+      {
+        "key": "D",
+        "text": "Move copper from Metals to Nonmetals.",
+        "html": "Move copper from Metals to Nonmetals."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 98,
+    "id": "s32_q11"
+  },
+  {
+    "number": 12,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Think of sulfur's tendency to break and its usual conductivity.",
+    "explanation": "Solid nonmetals are generally brittle and poor conductors, unlike typical metals.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which property combination is most typical of a solid nonmetal such as sulfur, compared with an ordinary metal sample?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Brittle and a poor conductor",
+        "html": "Brittle and a poor conductor"
+      },
+      {
+        "key": "B",
+        "text": "Liquid and strongly attracted to every magnet",
+        "html": "Liquid and strongly attracted to every magnet"
+      },
+      {
+        "key": "C",
+        "text": "Easily drawn into wire and a good conductor",
+        "html": "Easily drawn into wire and a good conductor"
+      },
+      {
+        "key": "D",
+        "text": "Malleable and a good conductor",
+        "html": "Malleable and a good conductor"
+      }
+    ],
+    "answer": "A",
+    "orig_number": 91,
+    "id": "s32_q12"
+  },
+  {
+    "number": 13,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Think about the different properties measured by the two tests.",
+    "explanation": "The magnet test and the bulb test measure different properties. Copper and aluminum can conduct electricity without being pulled by the magnet.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student proposes replacing the bulb in the classroom conductivity test with a magnet. Why would this change prevent the student from making the same conclusion?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A magnet measures whether a sample can be bent into a sheet.",
+        "html": "A magnet measures whether a sample can be bent into a sheet."
+      },
+      {
+        "key": "B",
+        "text": "A magnet and a bulb always give the same test result for a metal.",
+        "html": "A magnet and a bulb always give the same test result for a metal."
+      },
+      {
+        "key": "C",
+        "text": "A magnet can show conductivity, but only in copper wire.",
+        "html": "A magnet can show conductivity, but only in copper wire."
+      },
+      {
+        "key": "D",
+        "text": "A magnet measures magnetic attraction, not whether a sample conducts electricity.",
+        "html": "A magnet measures magnetic attraction, not whether a sample conducts electricity."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 77,
+    "id": "s32_q13"
+  },
+  {
+    "number": 14,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Different atomic numbers do not prevent elements from sharing a column.",
+    "explanation": "You corrected the group while keeping the true information about atomic numbers.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Helium, neon and argon are found in three different groups because their atomic numbers differ.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Distinct elements have distinct atomic numbers, yet they can share the same vertical column.",
+    "correct_answer": "Helium, neon and argon have different atomic numbers but belong to the same group, group 18.",
+    "orig_number": 49,
+    "id": "s32_q14"
+  },
+  {
+    "number": 15,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP2",
+    "level": "Medium",
+    "hint": "Separate the order of elements from the purpose of the chart.",
+    "explanation": "You described both the organizing rule and the usefulness of the table.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student makes a chart of elements in alphabetical order. Why would this not be arranged in the same way as the modern periodic table? Name the rule used in the modern table and one benefit of grouping elements by their properties.",
+    "model_answer": "The modern table puts elements in increasing atomic number, not alphabetical order. It arranges elements so that those in the same group often share properties, helping scientists compare and predict them.",
+    "orig_number": 4,
+    "id": "s32_q15"
+  },
+  {
+    "number": 16,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Remember which direction a group and a period run.",
+    "explanation": "A group is a column and a period is a row.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which statement uses both words correctly?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A period is a single cell, and a group is the entire table.",
+        "html": "A period is a single cell, and a group is the entire table."
+      },
+      {
+        "key": "B",
+        "text": "Both a group and a period are vertical.",
+        "html": "Both a group and a period are vertical."
+      },
+      {
+        "key": "C",
+        "text": "A group is vertical; a period is horizontal.",
+        "html": "A group is vertical; a period is horizontal."
+      },
+      {
+        "key": "D",
+        "text": "A group is horizontal; a period is vertical.",
+        "html": "A group is horizontal; a period is vertical."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 70,
+    "id": "s32_q16"
+  },
+  {
+    "number": 17,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP2",
+    "level": "Medium",
+    "hint": "Key clue: Consider what happens as you move from a lower-numbered element to the next element.",
+    "explanation": "You corrected the direction of the ordering rule.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The modern periodic table places elements in order of decreasing atomic number.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Elements are listed from smaller to larger atomic numbers, not larger to smaller.",
+    "correct_answer": "The modern periodic table places elements in order of increasing atomic number.",
+    "orig_number": 44,
+    "id": "s32_q17"
+  },
+  {
+    "number": 18,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Think of the important exception to the usual solid state of metals.",
+    "explanation": "Mercury is a metal, even though it is liquid at ordinary room temperature.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "Mercury is excluded from the metal category because it is liquid at ordinary room temperature.",
+    "is_true": false,
+    "raw_answer": "False — Mercury is a metal, even though it is liquid at ordinary room temperature.",
+    "correction": "Mercury is a metal, even though it is liquid at ordinary room temperature.",
+    "orig_number": 34,
+    "id": "s32_q18"
+  },
+  {
+    "number": 19,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Think about sulfur and oxygen.",
+    "explanation": "Nonmetals may be solids, liquids or gases; sulfur is solid and oxygen is a gas.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "Nonmetals may be found in more than one state of matter at room temperature.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 36,
+    "id": "s32_q19"
+  },
+  {
+    "number": 20,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP2",
+    "level": "Medium",
+    "hint": "Compare the historical method with the modern rule.",
+    "explanation": "You distinguished the historical arrangement from the modern one.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Mendeleev grouped known elements using the masses of their atoms. A student concludes that the modern periodic table must still be ordered by mass. Explain why the conclusion does not follow.",
+    "model_answer": "Mendeleev's historical arrangement used atomic mass. The modern periodic table is arranged by increasing atomic number (proton count), and it includes 118 elements.",
+    "orig_number": 5,
+    "id": "s32_q20"
+  },
+  {
+    "number": 21,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Compare row and column positions.",
+    "explanation": "A period is a row and a group is a column. Two distinct elements in the same row are in different groups.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "If two elements are in the same period, they must belong to the same group.",
+    "is_true": false,
+    "raw_answer": "False — A period is a row and a group is a column, so two elements in the same period are in different groups.",
+    "correction": "A period is a row and a group is a column, so two elements in the same period are in different groups.",
+    "orig_number": 27,
+    "id": "s32_q21"
+  },
+  {
+    "number": 22,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: Recall silicon's appearance and tendency to break.",
+    "explanation": "Semimetals share some properties with metals and nonmetals. Silicon can be shiny but breaks easily.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "A semimetal may look shiny but still be brittle, so two apparently different class properties can occur in one element.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 38,
+    "id": "s32_q22"
+  },
+  {
+    "number": 23,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Key clue: Compare the results of the two known materials with those of sample X.",
+    "explanation": "X matches the electrical and magnetic observations for both copper and aluminum. Additional evidence is needed to identify it.",
+    "image": {
+      "src": "images/IMG-3.2-25.png",
+      "alt": "Observed results table for copper, aluminum, iron and an unknown sample",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "The test chart includes an unknown sample and three familiar metals. A student claims that sample X must be copper rather than aluminum. What is the strongest evaluation of this claim?",
+    "options": [
+      {
+        "key": "A",
+        "text": "X must be copper because the bulb lights.",
+        "html": "X must be copper because the bulb lights."
+      },
+      {
+        "key": "B",
+        "text": "X must be aluminum because the magnet does not pull it.",
+        "html": "X must be aluminum because the magnet does not pull it."
+      },
+      {
+        "key": "C",
+        "text": "X must be iron because all three metals conduct electricity.",
+        "html": "X must be iron because all three metals conduct electricity."
+      },
+      {
+        "key": "D",
+        "text": "These tests cannot distinguish X as copper rather than aluminum because both have the same results.",
+        "html": "These tests cannot distinguish X as copper rather than aluminum because both have the same results."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 81,
+    "id": "s32_q23"
+  },
+  {
+    "number": 24,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Recall sulfur and silicon.",
+    "explanation": "You used correct examples to challenge both overgeneralizations.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student says that all nonmetals must be gases and all semimetals must look dull. Use one named example from each class to refute the statements.",
+    "model_answer": "Sulfur is a solid nonmetal; silicon is a semimetal that can be shiny. Nonmetals occur in different states, and semimetals can share metal-like appearance.",
+    "orig_number": 18,
+    "id": "s32_q24"
+  },
+  {
+    "number": 25,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Which other class may break easily?",
+    "explanation": "You treated brittleness as a useful clue, not an absolute classification rule.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student classifies every solid that breaks easily as a nonmetal. Explain why brittleness is a useful clue when identifying solid nonmetals, but is not enough by itself to prove the classification.",
+    "model_answer": "Solid nonmetals tend to be brittle and not easily shaped, but semimetals such as silicon can also be brittle. More evidence or the element's position in the table is needed.",
+    "orig_number": 15,
+    "id": "s32_q25"
+  },
+  {
+    "number": 26,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Distinguish sodium's symbol from sulfur's.",
+    "explanation": "You corrected the symbol and avoided confusing two elements.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The chemical symbol for sodium is S because S is the first letter of sodium.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "A symbol must identify the correct element. S identifies sulfur, while Na identifies sodium.",
+    "correct_answer": "Sodium's chemical symbol is Na, from its Latin name natrium; S is sulfur.",
+    "orig_number": 41,
+    "id": "s32_q26"
+  },
+  {
+    "number": 27,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP2",
+    "level": "Hard",
+    "hint": "Key clue: The cell aligns with a group and lies between the two neighboring cells in the same period.",
+    "explanation": "The cell is in period 3, group 14, between aluminum (13) and phosphorus (15), so it must be silicon (14).",
+    "image": {
+      "src": "images/IMG-3.2-21.png",
+      "alt": "Periodic table extract with cell X missing between aluminum and phosphorus",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which missing cell belongs in the position marked X in the pictured extract?",
+    "options": [
+      {
+        "key": "A",
+        "text": "14 / Si / Silicon",
+        "html": "14 / Si / Silicon"
+      },
+      {
+        "key": "B",
+        "text": "15 / P / Phosphorus",
+        "html": "15 / P / Phosphorus"
+      },
+      {
+        "key": "C",
+        "text": "13 / Al / Aluminum",
+        "html": "13 / Al / Aluminum"
+      },
+      {
+        "key": "D",
+        "text": "6 / C / Carbon",
+        "html": "6 / C / Carbon"
+      }
+    ],
+    "answer": "A",
+    "orig_number": 69,
+    "id": "s32_q27"
+  },
+  {
+    "number": 28,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: The rule about similarity is general, not absolute.",
+    "explanation": "Elements in a group usually have similar properties but are different elements with different atomic numbers.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Two different elements are found in one group. What conclusion is reasonable without further information?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Their atomic numbers must be equal.",
+        "html": "Their atomic numbers must be equal."
+      },
+      {
+        "key": "B",
+        "text": "Their properties are likely to be similar.",
+        "html": "Their properties are likely to be similar."
+      },
+      {
+        "key": "C",
+        "text": "They must have identical properties in every situation.",
+        "html": "They must have identical properties in every situation."
+      },
+      {
+        "key": "D",
+        "text": "They must be located in the same period.",
+        "html": "They must be located in the same period."
+      }
+    ],
+    "answer": "B",
+    "orig_number": 71,
+    "id": "s32_q28"
+  },
+  {
+    "number": 29,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Think about the shape of the table and the spaces in its rows.",
+    "explanation": "You recognized that the periodic table is not a completely filled rectangle.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Explain why 18 groups and seven periods does not mean that the periodic table contains 126 elements.",
+    "model_answer": "The table has 18 column positions and seven periods, but not every row fills every column position. The shorter periods have gaps, and some elements of periods 6 and 7 are displayed below the main table. The complete table contains 118 elements.",
+    "orig_number": 7,
+    "id": "s32_q29"
+  },
+  {
+    "number": 30,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Key clue: Check their colors using the key.",
+    "explanation": "Hydrogen is a nonmetal, whereas lithium is a metal. They are both in group 1 but hydrogen is the exception to the mostly metallic left side.",
+    "image": {
+      "src": "images/IMG-3.2-11.png",
+      "alt": "Group 1 extract showing hydrogen and lithium with a metal and nonmetal key",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "Both of the highlighted cells in the image must be metals because they are in group 1.",
+    "is_true": false,
+    "raw_answer": "False — Hydrogen is a nonmetal, whereas lithium is a metal; both are in group 1, but hydrogen is the exception on the mostly metallic left side.",
+    "correction": "Hydrogen is a nonmetal, whereas lithium is a metal; both are in group 1, but hydrogen is the exception on the mostly metallic left side.",
+    "orig_number": 35,
+    "id": "s32_q30"
+  },
+  {
+    "number": 31,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Look for a familiar name with a symbol from a different historical name.",
+    "explanation": "Sodium's chemical symbol is Na, based on natrium, not the English name.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which pair best demonstrates why it is unreliable to guess a symbol using the first letter of the English element name?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sodium and Na",
+        "html": "Sodium and Na"
+      },
+      {
+        "key": "B",
+        "text": "Oxygen and O",
+        "html": "Oxygen and O"
+      },
+      {
+        "key": "C",
+        "text": "Helium and He",
+        "html": "Helium and He"
+      },
+      {
+        "key": "D",
+        "text": "Zinc and Zn",
+        "html": "Zinc and Zn"
+      }
+    ],
+    "answer": "A",
+    "orig_number": 61,
+    "id": "s32_q31"
+  },
+  {
+    "number": 32,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Recall the difference between properties in a group and a period.",
+    "explanation": "You gave evidence against the claim and connected it to the meaning of a period.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Sodium, silicon and chlorine occupy the same period. A student predicts that all three should have the same properties. Use their described properties to explain why a row does not guarantee similarity.",
+    "model_answer": "Sodium is a soft solid metal, silicon is a hard shiny semimetal, and chlorine is a gas. They are all in period 3, but a period may contain elements with very different properties.",
+    "orig_number": 8,
+    "id": "s32_q32"
+  },
+  {
+    "number": 33,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP3",
+    "level": "Hard",
+    "hint": "Key clue: Compare vertical alignment, not how close the symbols look.",
+    "explanation": "Phosphorus and arsenic are in group 15 and different periods.",
+    "image": {
+      "src": "images/IMG-3.2-22.png",
+      "alt": "Groups 14 to 16 extract showing periods 3 and 4: Si, P, S, Ge, As, Se",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which pair of cells is in the same group, based on the displayed table extract?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Si and Se",
+        "html": "Si and Se"
+      },
+      {
+        "key": "B",
+        "text": "P and As",
+        "html": "P and As"
+      },
+      {
+        "key": "C",
+        "text": "P and S",
+        "html": "P and S"
+      },
+      {
+        "key": "D",
+        "text": "Si and P",
+        "html": "Si and P"
+      }
+    ],
+    "answer": "B",
+    "orig_number": 72,
+    "id": "s32_q33"
+  },
+  {
+    "number": 34,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP6",
+    "level": "Hard",
+    "hint": "Key clue: Compare the results shown for the two conditions.",
+    "explanation": "The bulb is off in condition 1 and on in condition 2. The evidence shows different conduction results under different conditions.",
+    "image": {
+      "src": "images/IMG-3.2-12.png",
+      "alt": "Two conductivity tester panels: bulb off in Condition 1 and on in Condition 2",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The image's observations support the idea that this material conducts electricity under certain conditions rather than under all tested conditions.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 39,
+    "id": "s32_q34"
+  },
+  {
+    "number": 35,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP5",
+    "level": "Hard",
+    "hint": "Key clue: Read both the names and the states of matter shown.",
+    "explanation": "Sulfur is solid, whereas oxygen and nitrogen are gases. All three are nonmetals.",
+    "image": {
+      "src": "images/IMG-3.2-28.png",
+      "alt": "Three sample cards: solid sulfur, oxygen gas and nitrogen gas",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Look at the three sample descriptions in the picture. Which statement describes the nonmetal examples shown?",
+    "options": [
+      {
+        "key": "A",
+        "text": "They are semimetals because their appearance differs.",
+        "html": "They are semimetals because their appearance differs."
+      },
+      {
+        "key": "B",
+        "text": "They must be metals if any one of them is a solid.",
+        "html": "They must be metals if any one of them is a solid."
+      },
+      {
+        "key": "C",
+        "text": "They include a solid and gases, so nonmetals can have different states.",
+        "html": "They include a solid and gases, so nonmetals can have different states."
+      },
+      {
+        "key": "D",
+        "text": "They are all solids because nonmetals cannot be gases.",
+        "html": "They are all solids because nonmetals cannot be gases."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 90,
+    "id": "s32_q35"
+  },
+  {
+    "number": 36,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP2",
+    "level": "Hard",
+    "hint": "Key clue: Compare the numbers in the cells from left to right.",
+    "explanation": "The atomic numbers 11, 12, 13 and 14 increase from left to right; alphabetical order is not the organizing rule.",
+    "image": {
+      "src": "images/IMG-3.2-08.png",
+      "alt": "Period 3 strip from sodium to silicon with the groups 3-12 gap",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The pictured strip follows the modern ordering rule across a period, even though the element names are not in alphabetical order.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 25,
+    "id": "s32_q36"
+  },
+  {
+    "number": 37,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: Compare both kinds of properties.",
+    "explanation": "Silicon can look metallic yet break easily, and its conductivity can be controlled.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Why is silicon classified as a semimetal instead of simply a metal because it is shiny?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It combines metal-like shininess with nonmetal-like brittleness and controllable conductivity.",
+        "html": "It combines metal-like shininess with nonmetal-like brittleness and controllable conductivity."
+      },
+      {
+        "key": "B",
+        "text": "It cannot conduct electricity under any conditions.",
+        "html": "It cannot conduct electricity under any conditions."
+      },
+      {
+        "key": "C",
+        "text": "It is shiny and malleable just like most metals.",
+        "html": "It is shiny and malleable just like most metals."
+      },
+      {
+        "key": "D",
+        "text": "It shares every property of nonmetals and no metal-like property.",
+        "html": "It shares every property of nonmetals and no metal-like property."
+      }
+    ],
+    "answer": "A",
+    "orig_number": 93,
+    "id": "s32_q37"
+  },
+  {
+    "number": 38,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Identify the direction in which the numbers increase down a column.",
+    "explanation": "You corrected the relationship between the top and bottom positions.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The atomic number of an element at the bottom of a group is smaller than that of an element at the top of that group.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "The numbers increase down a group as well as across periods.",
+    "correct_answer": "The atomic number of an element at the bottom of a group is larger than that of an element at the top of that group.",
+    "orig_number": 47,
+    "id": "s32_q38"
+  },
+  {
+    "number": 39,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP2",
+    "level": "Medium",
+    "hint": "Key clue: Separate the development of the table from its modern ordering rule.",
+    "explanation": "Mendeleev's historical table used atomic mass, whereas the modern arrangement uses increasing atomic number and includes 118 elements.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which statement correctly compares Mendeleev's table with the modern periodic table?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both tables contained the same 118 elements in exactly the same places.",
+        "html": "Both tables contained the same 118 elements in exactly the same places."
+      },
+      {
+        "key": "B",
+        "text": "Mendeleev grouped known elements by atomic mass; the modern table orders elements by atomic number.",
+        "html": "Mendeleev grouped known elements by atomic mass; the modern table orders elements by atomic number."
+      },
+      {
+        "key": "C",
+        "text": "Both tables were arranged by decreasing atomic number.",
+        "html": "Both tables were arranged by decreasing atomic number."
+      },
+      {
+        "key": "D",
+        "text": "Mendeleev arranged elements alphabetically; the modern table orders by mass.",
+        "html": "Mendeleev arranged elements alphabetically; the modern table orders by mass."
+      }
+    ],
+    "answer": "B",
+    "orig_number": 67,
+    "id": "s32_q39"
+  },
+  {
+    "number": 40,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP3",
+    "level": "Hard",
+    "hint": "Look for a shared vertical column rather than a shared row.",
+    "explanation": "You used the group relationship rather than assuming a shared period makes elements alike.",
+    "image": {
+      "src": "images/IMG-3.2-03.png",
+      "alt": "Partial periodic table comparing periods 3 and 4 with four cells outlined",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Look at the highlighted elements in the table extract. Which pair is more likely to share properties: Mg and Ca, or Na and S? Use their positions as evidence.",
+    "model_answer": "Magnesium and calcium are more likely to share properties because they are in group 2. Sodium and sulfur are in the same period but different groups, and sodium is a metal while sulfur is a nonmetal.",
+    "orig_number": 9,
+    "id": "s32_q40"
+  },
+  {
+    "number": 41,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Separate the conductivity observation from the magnet observation.",
+    "explanation": "You distinguished two independent tests and used the actual observation.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The metal activity showed that aluminum foil conducts electricity only when a magnet attracts it.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "The aluminum foil lit the bulb but was not pulled by the magnet. Attraction is not necessary for conduction.",
+    "correct_answer": "Aluminum foil conducts electricity even though it is not attracted to the magnet in the activity.",
+    "orig_number": 51,
+    "id": "s32_q41"
+  },
+  {
+    "number": 42,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: Recall the special electrical property of silicon.",
+    "explanation": "Controllable conductivity, together with shiny but brittle behavior, supports the semimetal classification.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A material has a shiny appearance but breaks easily. What further evidence would best support classifying it as a semimetal rather than relying only on those visible properties?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It is shiny under a brighter light.",
+        "html": "It is shiny under a brighter light."
+      },
+      {
+        "key": "B",
+        "text": "It has the same shape as a piece of aluminum.",
+        "html": "It has the same shape as a piece of aluminum."
+      },
+      {
+        "key": "C",
+        "text": "Its ability to conduct electricity can be controlled under different conditions.",
+        "html": "Its ability to conduct electricity can be controlled under different conditions."
+      },
+      {
+        "key": "D",
+        "text": "Its name has exactly two letters.",
+        "html": "Its name has exactly two letters."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 92,
+    "id": "s32_q42"
+  },
+  {
+    "number": 43,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "What defines the noble-gas group besides rare combining?",
+    "explanation": "You checked more than one property and the actual group location.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Gold rarely combines with other elements. Explain why that observation does not make gold a noble gas. Give two reasons based on the periodic table or its state at room temperature.",
+    "model_answer": "Gold is a solid metal at room temperature and is not in group 18. The noble gases are nonmetals in the last column and are gases in the classroom examples.",
+    "orig_number": 17,
+    "id": "s32_q43"
+  },
+  {
+    "number": 44,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Compare how the two materials conduct electricity.",
+    "explanation": "You linked different electrical behavior to different applications and classifications.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A school display needs to explain why a copper wire and a silicon chip can both be useful for electrical devices without belonging to the same category of elements. Write a two-sentence explanation.",
+    "model_answer": "Copper is a metal that conducts electricity well and can be formed into wire. Silicon is a semimetal whose electrical conductivity can be controlled, making it useful in computer chips.",
+    "orig_number": 20,
+    "id": "s32_q44"
+  },
+  {
+    "number": 45,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP3",
+    "level": "Hard",
+    "hint": "Key clue: Read the numbers, then compare their positions.",
+    "explanation": "The upper cell, magnesium, has atomic number 12; the lower cell, calcium, has 20. The lower element has the larger number.",
+    "image": {
+      "src": "images/IMG-3.2-09.png",
+      "alt": "Group 2 extract showing magnesium in period 3 and calcium in period 4",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "In the two labeled cells shown, the lower element has a smaller atomic number than the upper element.",
+    "is_true": false,
+    "raw_answer": "False — The upper element magnesium has atomic number 12 and the lower element calcium has atomic number 20, so the lower element has the larger number.",
+    "correction": "The upper element magnesium has atomic number 12 and the lower element calcium has atomic number 20, so the lower element has the larger number.",
+    "orig_number": 28,
+    "id": "s32_q45"
+  },
+  {
+    "number": 46,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP5",
+    "level": "Hard",
+    "hint": "Key clue: Check the element's identity and classification.",
+    "explanation": "You recognized hydrogen as the exception to the usual location rule.",
+    "image": {
+      "src": "images/IMG-3.2-17.png",
+      "alt": "Periodic table outline with an arrow pointing to hydrogen in period 1, group 1",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The element indicated in the image is a metal because it lies on the left side of the periodic table.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "The general rule about metals on the left does not apply to hydrogen.",
+    "correct_answer": "Hydrogen is a nonmetal even though it lies at the upper left of the periodic table.",
+    "orig_number": 55,
+    "id": "s32_q46"
+  },
+  {
+    "number": 47,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Recall one important exception in each class.",
+    "explanation": "You corrected both overgeneralizations and used examples.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Every metal is solid at room temperature, while every nonmetal is a gas.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Mercury is a liquid metal and sulfur is a solid nonmetal. The categories cannot be defined only by state.",
+    "correct_answer": "Most metals are solid at ordinary room temperature, but mercury is liquid. Nonmetals may be solid, liquid or gas; sulfur is a solid example.",
+    "orig_number": 54,
+    "id": "s32_q47"
+  },
+  {
+    "number": 48,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Recall the Greek-based symbol given in the section.",
+    "explanation": "You used the actual symbol and its correct origin.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Mercury has the symbol Me, based on its English name.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Do not invent a symbol from the English name. Hg identifies mercury.",
+    "correct_answer": "Mercury has the chemical symbol Hg, derived from the Greek name hydrargyrum.",
+    "orig_number": 43,
+    "id": "s32_q48"
+  },
+  {
+    "number": 49,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Think about gold as well as group 18.",
+    "explanation": "Gold rarely combines with other elements but is a solid metal outside group 18, so it is not a noble gas.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "All elements that rarely combine with other elements are noble gases, regardless of their position or state.",
+    "is_true": false,
+    "raw_answer": "False — Gold rarely combines with other elements but is a solid metal outside group 18, so it is not a noble gas.",
+    "correction": "Gold rarely combines with other elements but is a solid metal outside group 18, so it is not a noble gas.",
+    "orig_number": 37,
+    "id": "s32_q49"
+  },
+  {
+    "number": 50,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Use group similarity, not a guarantee of identical behavior.",
+    "explanation": "Lithium and sodium are in the same group, whose members generally share properties. A similar tendency to combine is a reasonable prediction.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student knows that lithium and sodium are in the same group. Sodium easily combines with other elements. Which is the best prediction about lithium based on Section 3.2?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lithium must be a gas because its atomic number is smaller.",
+        "html": "Lithium must be a gas because its atomic number is smaller."
+      },
+      {
+        "key": "B",
+        "text": "Lithium cannot have a property in common with sodium because their symbols differ.",
+        "html": "Lithium cannot have a property in common with sodium because their symbols differ."
+      },
+      {
+        "key": "C",
+        "text": "Lithium is likely to combine readily with other elements, too.",
+        "html": "Lithium is likely to combine readily with other elements, too."
+      },
+      {
+        "key": "D",
+        "text": "Lithium must rarely combine because all solid elements behave like noble gases.",
+        "html": "Lithium must rarely combine because all solid elements behave like noble gases."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 76,
+    "id": "s32_q50"
+  },
+  {
+    "number": 51,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Both a typical metal and a semimetal can have a shiny appearance.",
+    "explanation": "Shiny appearance is shared by many metals and some semimetals, so it does not determine the category. More evidence is required.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A scientist has only one observation: the material looks shiny. Which conclusion is best supported?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It could belong to more than one category; more properties or table information are needed.",
+        "html": "It could belong to more than one category; more properties or table information are needed."
+      },
+      {
+        "key": "B",
+        "text": "It must be a metal because all shiny elements are metals.",
+        "html": "It must be a metal because all shiny elements are metals."
+      },
+      {
+        "key": "C",
+        "text": "It must be a noble gas because it reflects light.",
+        "html": "It must be a noble gas because it reflects light."
+      },
+      {
+        "key": "D",
+        "text": "It cannot be a semimetal because semimetals are always dull.",
+        "html": "It cannot be a semimetal because semimetals are always dull."
+      }
+    ],
+    "answer": "A",
+    "orig_number": 99,
+    "id": "s32_q51"
+  },
+  {
+    "number": 52,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP6",
+    "level": "Hard",
+    "hint": "Key clue: Find the position of the boundary elements and read the color key.",
+    "explanation": "You used the boundary classification rather than treating everything to the right of metals as nonmetals.",
+    "image": {
+      "src": "images/IMG-3.2-18.png",
+      "alt": "Partial periodic table of groups 13 to 16 with boron, silicon and germanium outlined",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The highlighted elements in the image are ordinary nonmetals because all of them lie to the right of the metallic region.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "The boundary region is a distinct class. Follow the semimetal key and the outlined cells.",
+    "correct_answer": "Boron, silicon and germanium are semimetals. They occupy the boundary region between metals and nonmetals.",
+    "orig_number": 59,
+    "id": "s32_q52"
+  },
+  {
+    "number": 53,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Use state and table position rather than one shared property.",
+    "explanation": "Gold belongs to the metal region and is solid at room temperature. Noble gases belong to group 18.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which reasoning correctly explains why a shiny piece of gold is not a noble gas even if it rarely combines with other elements?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Any element that rarely combines is a noble gas.",
+        "html": "Any element that rarely combines is a noble gas."
+      },
+      {
+        "key": "B",
+        "text": "Gold is a nonmetal because it rarely combines.",
+        "html": "Gold is a nonmetal because it rarely combines."
+      },
+      {
+        "key": "C",
+        "text": "Gold is a solid metal outside group 18.",
+        "html": "Gold is a solid metal outside group 18."
+      },
+      {
+        "key": "D",
+        "text": "Gold is a gas in group 18 but looks solid.",
+        "html": "Gold is a gas in group 18 but looks solid."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 89,
+    "id": "s32_q53"
+  },
+  {
+    "number": 54,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP5",
+    "level": "Hard",
+    "hint": "Key clue: Do not apply the left-side rule without checking the key.",
+    "explanation": "The picture shows hydrogen, a nonmetal in group 1. Its classification is an exception to the general location rule.",
+    "image": {
+      "src": "images/IMG-3.2-27.png",
+      "alt": "Periodic table outline with hydrogen marked X and the remaining cells gray",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Using the pictured location and the evidence in the key, which conclusion is best supported?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Element X must be a metal merely because it is on the left.",
+        "html": "Element X must be a metal merely because it is on the left."
+      },
+      {
+        "key": "B",
+        "text": "Element X is a semimetal because it is at the top of the table.",
+        "html": "Element X is a semimetal because it is at the top of the table."
+      },
+      {
+        "key": "C",
+        "text": "Element X is a nonmetal even though it is at the upper left.",
+        "html": "Element X is a nonmetal even though it is at the upper left."
+      },
+      {
+        "key": "D",
+        "text": "Element X is a noble gas because it is in the first period.",
+        "html": "Element X is a noble gas because it is in the first period."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 87,
+    "id": "s32_q54"
+  },
+  {
+    "number": 55,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Can the elements in one row have different properties?",
+    "explanation": "Both are in period 3, and elements in one period may have very different properties.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The fact that sodium is a metal and chlorine is a nonmetal is compatible with their being in the same period.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 29,
+    "id": "s32_q55"
+  },
+  {
+    "number": 56,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP2",
+    "level": "Hard",
+    "hint": "Key clue: Check the sequence of every displayed atomic number.",
+    "explanation": "You identified the misplaced cells and restored increasing atomic-number order.",
+    "image": {
+      "src": "images/IMG-3.2-14.png",
+      "alt": "Three misordered student cards: 6 C Carbon, 8 O Oxygen, 7 N Nitrogen",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The cells in the picture form a correctly ordered part of a period.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Read the numbers in order: the student placed oxygen before nitrogen. Correct that placement.",
+    "correct_answer": "The cells are not correctly ordered. They should appear as carbon (6), nitrogen (7), then oxygen (8), from left to right.",
+    "orig_number": 45,
+    "id": "s32_q56"
+  },
+  {
+    "number": 57,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP2",
+    "level": "Medium",
+    "hint": "Key clue: Atomic number is another name for which count?",
+    "explanation": "Atomic number means the number of protons. Increasing atomic number therefore means increasing proton count.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The modern periodic table organizes elements in order of increasing number of protons.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 26,
+    "id": "s32_q57"
+  },
+  {
+    "number": 58,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP3",
+    "level": "Hard",
+    "hint": "Key clue: Identify the last group and its shared characteristics.",
+    "explanation": "Helium, neon, argon and krypton are in group 18. They are noble gases and rarely combine with other elements.",
+    "image": {
+      "src": "images/IMG-3.2-23.png",
+      "alt": "Group 18 extract showing helium, neon, argon and krypton",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Look at the column of elements in the image. What can you reasonably infer about the elements shown?",
+    "options": [
+      {
+        "key": "A",
+        "text": "They form one period and have different states of matter.",
+        "html": "They form one period and have different states of matter."
+      },
+      {
+        "key": "B",
+        "text": "They are semimetals whose conductivity can be controlled.",
+        "html": "They are semimetals whose conductivity can be controlled."
+      },
+      {
+        "key": "C",
+        "text": "They are metals because their atomic numbers increase.",
+        "html": "They are metals because their atomic numbers increase."
+      },
+      {
+        "key": "D",
+        "text": "They are noble gases that rarely combine with other elements.",
+        "html": "They are noble gases that rarely combine with other elements."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 75,
+    "id": "s32_q58"
+  },
+  {
+    "number": 59,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Match the proton count to the atomic number.",
+    "explanation": "Seven protons identify nitrogen, whose symbol is N and atomic number is 7.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "An element has seven protons. A student finds two cells labeled N (7) and O (8). Which cell should be used, and why?",
+    "options": [
+      {
+        "key": "A",
+        "text": "N or O, because both are nonmetals.",
+        "html": "N or O, because both are nonmetals."
+      },
+      {
+        "key": "B",
+        "text": "O, because the larger number is more useful.",
+        "html": "O, because the larger number is more useful."
+      },
+      {
+        "key": "C",
+        "text": "N, because its atomic number is seven.",
+        "html": "N, because its atomic number is seven."
+      },
+      {
+        "key": "D",
+        "text": "O, because its symbol comes earlier alphabetically.",
+        "html": "O, because its symbol comes earlier alphabetically."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 65,
+    "id": "s32_q59"
+  },
+  {
+    "number": 60,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "What does an atomic number actually count?",
+    "explanation": "You explained the scientific meaning of atomic number and how it identifies the element.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Two students find an element with atomic number 8. One calls it oxygen, while the other says the number merely tells where the element is printed on a chart. Explain why the first student can identify the element using this number.",
+    "model_answer": "Atomic number is the number of protons in an atom of an element. Oxygen has eight protons, so atomic number 8 identifies oxygen, not just a printed position.",
+    "orig_number": 2,
+    "id": "s32_q60"
+  },
+  {
+    "number": 61,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: What unique information is represented by atomic number?",
+    "explanation": "Every element is identified by its particular proton count.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A label gives an element's atomic number but not its name. Why can this still be useful for identifying the element?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It tells whether the element is shiny.",
+        "html": "It tells whether the element is shiny."
+      },
+      {
+        "key": "B",
+        "text": "It tells the number of protons, which identifies the element.",
+        "html": "It tells the number of protons, which identifies the element."
+      },
+      {
+        "key": "C",
+        "text": "It gives the position of the element within its group.",
+        "html": "It gives the position of the element within its group."
+      },
+      {
+        "key": "D",
+        "text": "It tells how many letters its symbol contains.",
+        "html": "It tells how many letters its symbol contains."
+      }
+    ],
+    "answer": "B",
+    "orig_number": 64,
+    "id": "s32_q61"
+  },
+  {
+    "number": 62,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP2",
+    "level": "Hard",
+    "hint": "The cells are adjacent in one period, in the correct order.",
+    "explanation": "You used the order of consecutive cells rather than guessing from the symbol.",
+    "image": {
+      "src": "images/IMG-3.2-02.png",
+      "alt": "Three consecutive period cells: 14 Si Silicon, ? P Phosphorus, 16 S Sulfur",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Use the pictured strip of consecutive cells. One cell has lost its atomic number. Determine the missing number and explain how the arrangement helps you.",
+    "model_answer": "The missing number is 15 for phosphorus. Atomic numbers increase from left to right, and the displayed cells increase by one from silicon (14) to sulfur (16).",
+    "orig_number": 6,
+    "id": "s32_q62"
+  },
+  {
+    "number": 63,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Compare magnetic attraction with other metal properties.",
+    "explanation": "Copper is a metal that conducts electricity well, even though it is not pulled by an ordinary magnet in the activity.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The failure of copper wire to move toward a magnet is enough evidence that copper is not a metal.",
+    "is_true": false,
+    "raw_answer": "False — Copper is a metal that conducts electricity well, even though it is not pulled by an ordinary magnet in the activity.",
+    "correction": "Copper is a metal that conducts electricity well, even though it is not pulled by an ordinary magnet in the activity.",
+    "orig_number": 31,
+    "id": "s32_q63"
+  },
+  {
+    "number": 64,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: A tester fault can also make a bulb stay off.",
+    "explanation": "Testing a known conductor checks whether the battery, bulb and connections work, so an unlit bulb is more meaningful.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student connects a test sample to a conductivity tester, but the bulb stays off. Which step helps make the conclusion about the sample more reliable?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Check only whether a magnet attracts the test sample.",
+        "html": "Check only whether a magnet attracts the test sample."
+      },
+      {
+        "key": "B",
+        "text": "Assume the sample is a nonmetal without checking the tester.",
+        "html": "Assume the sample is a nonmetal without checking the tester."
+      },
+      {
+        "key": "C",
+        "text": "Check that the tester works using a known conductor before interpreting the result.",
+        "html": "Check that the tester works using a known conductor before interpreting the result."
+      },
+      {
+        "key": "D",
+        "text": "Replace the sample with an identical one but leave a wire disconnected.",
+        "html": "Replace the sample with an identical one but leave a wire disconnected."
+      }
+    ],
+    "answer": "C",
+    "orig_number": 79,
+    "id": "s32_q64"
+  },
+  {
+    "number": 65,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Key clue: Compare the element card with the column headings in the record.",
+    "explanation": "The element name is potassium and its atomic number is 19. Its chemical symbol is K.",
+    "image": {
+      "src": "images/IMG-3.2-19.png",
+      "alt": "Potassium reference card beside a record missing the chemical symbol",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "The image shows an incomplete element-information record. Which entry correctly fills the missing field?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Potassium",
+        "html": "Potassium"
+      },
+      {
+        "key": "B",
+        "text": "K",
+        "html": "K"
+      },
+      {
+        "key": "C",
+        "text": "P",
+        "html": "P"
+      },
+      {
+        "key": "D",
+        "text": "19",
+        "html": "19"
+      }
+    ],
+    "answer": "B",
+    "orig_number": 63,
+    "id": "s32_q65"
+  },
+  {
+    "number": 66,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: Recall what makes silicon's conductivity useful.",
+    "explanation": "You corrected the electrical property that makes silicon useful.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Silicon is useful in computer chips because it cannot conduct electricity under any condition.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Silicon is not simply unable to conduct electricity. Its controlled conductivity is central to the application.",
+    "correct_answer": "Silicon is useful in computer chips because its ability to conduct electricity can be controlled.",
+    "orig_number": 60,
+    "id": "s32_q66"
+  },
+  {
+    "number": 67,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP6",
+    "level": "Hard",
+    "hint": "Key clue: Look for a combination of metal-like appearance and nonmetal-like behavior, along with different conduction results.",
+    "explanation": "B is shiny, brittle and conducts under certain conditions, matching the section's description of semimetals.",
+    "image": {
+      "src": "images/IMG-3.2-29.png",
+      "alt": "Observation chart for four samples A to D showing appearance, shaping and conduction",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which sample in the image best matches the description of a typical semimetal?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sample D",
+        "html": "Sample D"
+      },
+      {
+        "key": "B",
+        "text": "Sample B",
+        "html": "Sample B"
+      },
+      {
+        "key": "C",
+        "text": "Sample A",
+        "html": "Sample A"
+      },
+      {
+        "key": "D",
+        "text": "Sample C",
+        "html": "Sample C"
+      }
+    ],
+    "answer": "B",
+    "orig_number": 94,
+    "id": "s32_q67"
+  },
+  {
+    "number": 68,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Which property lets electricity travel through the wire?",
+    "explanation": "You corrected the conductivity property and explained its use.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Metals are poor conductors of heat and electricity, which is why they are useful in power cords.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "A suitable wire carries electricity well. Poor conductivity would not explain the choice of a metal wire.",
+    "correct_answer": "Metals are generally good conductors of heat and electricity; their electrical conductivity makes them useful in power cords.",
+    "orig_number": 53,
+    "id": "s32_q68"
+  },
+  {
+    "number": 69,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Combine the group's usual direction of atomic number with common properties.",
+    "explanation": "Atomic number increases down a group, and members of a group tend to share properties.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "An element appears below magnesium in the same group. Which prediction is most appropriate?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It has the same atomic number and exactly the same properties.",
+        "html": "It has the same atomic number and exactly the same properties."
+      },
+      {
+        "key": "B",
+        "text": "It has a greater atomic number and is likely to share some properties with magnesium.",
+        "html": "It has a greater atomic number and is likely to share some properties with magnesium."
+      },
+      {
+        "key": "C",
+        "text": "It must be in the same period as magnesium.",
+        "html": "It must be in the same period as magnesium."
+      },
+      {
+        "key": "D",
+        "text": "It has a smaller atomic number and must be a nonmetal.",
+        "html": "It has a smaller atomic number and must be a nonmetal."
+      }
+    ],
+    "answer": "B",
+    "orig_number": 74,
+    "id": "s32_q69"
+  },
+  {
+    "number": 70,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Key clue: Identify which information consists of letters and which is a proton count.",
+    "explanation": "You corrected the reversed labels and preserved the element's identity.",
+    "image": {
+      "src": "images/IMG-3.2-13.png",
+      "alt": "Periodic-table cell for chlorine: 17, Cl, Chlorine",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "In the pictured cell, the symbol is 17 and the atomic number is Cl.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "A chemical symbol uses letters; the atomic number is a whole number representing the number of protons.",
+    "correct_answer": "In the cell, Cl is the chemical symbol and 17 is the atomic number of chlorine.",
+    "orig_number": 42,
+    "id": "s32_q70"
+  },
+  {
+    "number": 71,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Compare their typical behavior with that of metals.",
+    "explanation": "You corrected the typical property of solid nonmetals.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Solid nonmetals are usually easily bent into thin sheets without breaking.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Brittleness means breaking easily, unlike malleability. Solid nonmetals generally do not bend easily.",
+    "correct_answer": "Solid nonmetals are typically brittle and are not easily shaped into thin sheets; most metals can be shaped into sheets.",
+    "orig_number": 56,
+    "id": "s32_q71"
+  },
+  {
+    "number": 72,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: Think about why controlled electricity flow is useful.",
+    "explanation": "Electrical conductivity that can be controlled makes silicon useful for these devices.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which explanation best links silicon's property to its use in a solar cell or computer chip?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It must be a good conductor in every condition just like copper.",
+        "html": "It must be a good conductor in every condition just like copper."
+      },
+      {
+        "key": "B",
+        "text": "It is used only because it is shiny.",
+        "html": "It is used only because it is shiny."
+      },
+      {
+        "key": "C",
+        "text": "It is used because it never allows electricity to pass.",
+        "html": "It is used because it never allows electricity to pass."
+      },
+      {
+        "key": "D",
+        "text": "Its conductivity can be controlled, so electrical behavior can be managed.",
+        "html": "Its conductivity can be controlled, so electrical behavior can be managed."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 95,
+    "id": "s32_q72"
+  },
+  {
+    "number": 73,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Both are described in their pure forms, not their everyday compounds.",
+    "explanation": "The section identifies pure sodium and calcium as silver-colored metals.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which statement about pure sodium and pure calcium is consistent with the section?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both are liquid metals at ordinary room temperature.",
+        "html": "Both are liquid metals at ordinary room temperature."
+      },
+      {
+        "key": "B",
+        "text": "Both are semimetals because they are rarely seen in pure form.",
+        "html": "Both are semimetals because they are rarely seen in pure form."
+      },
+      {
+        "key": "C",
+        "text": "Both are noble gases in their pure form.",
+        "html": "Both are noble gases in their pure form."
+      },
+      {
+        "key": "D",
+        "text": "Both are silvery metals in their pure form.",
+        "html": "Both are silvery metals in their pure form."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 83,
+    "id": "s32_q73"
+  },
+  {
+    "number": 74,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Key clue: Read the top number and recall what it represents.",
+    "explanation": "The cell shows zinc with atomic number 30; each zinc atom has 30 protons.",
+    "image": {
+      "src": "images/IMG-3.2-07.png",
+      "alt": "Periodic-table cell for zinc: 30, Zn, Zinc",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The pictured element cell provides evidence that each atom of the element shown has 30 protons.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 22,
+    "id": "s32_q74"
+  },
+  {
+    "number": 75,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Read the number, letters and full name separately.",
+    "explanation": "You interpreted the cell rather than confusing the symbol and the number.",
+    "image": {
+      "src": "images/IMG-3.2-01.png",
+      "alt": "Periodic-table cell for iron: 26, Fe, Iron",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Look at the information card. A student mixes up the chemical symbol and atomic number. Identify all three pieces of information, and explain what the number tells us about the element.",
+    "model_answer": "The element is iron; Fe is its chemical symbol; 26 is its atomic number, meaning an iron atom has 26 protons.",
+    "orig_number": 3,
+    "id": "s32_q75"
+  },
+  {
+    "number": 76,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Think about how many elements the three symbols identify.",
+    "explanation": "C represents carbon, Cl chlorine and Ca calcium. Each distinct symbol identifies a different element.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student records the symbols C, Cl and Ca. What mistake would the student make by replacing all three symbols with C?",
+    "options": [
+      {
+        "key": "A",
+        "text": "The record would change only the atomic numbers, not the element names.",
+        "html": "The record would change only the atomic numbers, not the element names."
+      },
+      {
+        "key": "B",
+        "text": "The record would still identify all three elements correctly.",
+        "html": "The record would still identify all three elements correctly."
+      },
+      {
+        "key": "C",
+        "text": "The record would identify only chlorine because C is its full symbol.",
+        "html": "The record would identify only chlorine because C is its full symbol."
+      },
+      {
+        "key": "D",
+        "text": "The record would incorrectly identify chlorine and calcium as carbon.",
+        "html": "The record would incorrectly identify chlorine and calcium as carbon."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 62,
+    "id": "s32_q76"
+  },
+  {
+    "number": 77,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think about the older name for sodium.",
+    "explanation": "You connected the correct symbol to its historical name and explained the exception.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A classmate writes \"Sodium must have the symbol So because every symbol comes from the English element name.\" Evaluate this reasoning and give the correct symbol and its origin.",
+    "model_answer": "The claim is incorrect. Sodium has the symbol Na, from its Latin name natrium. Not every chemical symbol is based on the English name.",
+    "orig_number": 1,
+    "id": "s32_q77"
+  },
+  {
+    "number": 78,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Recall sodium and mercury.",
+    "explanation": "Na represents sodium and Hg represents mercury; the symbols come from older names in Latin or Greek.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "Chemical symbols can differ from the first letters of an element's English name and still correctly identify that element.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 21,
+    "id": "s32_q78"
+  },
+  {
+    "number": 79,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: Consider the properties semimetals share with nonmetals.",
+    "explanation": "You corrected the one-sided description.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Semimetals have only metal-like properties and therefore cannot be brittle.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Semimetals share traits of both classes. Silicon can be shiny and still break easily.",
+    "correct_answer": "Semimetals share properties with metals and nonmetals; they may be shiny but tend to be brittle.",
+    "orig_number": 58,
+    "id": "s32_q79"
+  },
+  {
+    "number": 80,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP3",
+    "level": "Hard",
+    "hint": "Key clue: Look at their positions rather than their element names.",
+    "explanation": "You recognized a vertical relationship and identified both periods.",
+    "image": {
+      "src": "images/IMG-3.2-15.png",
+      "alt": "Partial periodic table of groups 1 and 2 with lithium and sodium outlined",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The two outlined cells in the image belong to the same period.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Cells directly above and below each other in this extract share a group, not a period.",
+    "correct_answer": "The outlined cells, lithium and sodium, belong to the same group (group 1), but different periods (2 and 3).",
+    "orig_number": 48,
+    "id": "s32_q80"
+  },
+  {
+    "number": 81,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP2",
+    "level": "Medium",
+    "hint": "Key clue: Compare mass with atomic number.",
+    "explanation": "Mendeleev grouped known elements based on atomic mass; the modern table is ordered by increasing atomic number.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "The table developed in the 1860s and the modern periodic table use exactly the same ordering principle.",
+    "is_true": false,
+    "raw_answer": "False — The table developed in the 1860s was ordered by atomic mass, while the modern periodic table is ordered by increasing atomic number.",
+    "correction": "The table developed in the 1860s was ordered by atomic mass, while the modern periodic table is ordered by increasing atomic number.",
+    "orig_number": 24,
+    "id": "s32_q81"
+  },
+  {
+    "number": 82,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Distinguish the ability to change shape from the ability to transmit electricity.",
+    "explanation": "Malleability allows many metals to be bent or pressed into sheets without breaking.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which material property best explains why a metal can be shaped into a thin sheet without breaking?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Malleability",
+        "html": "Malleability"
+      },
+      {
+        "key": "B",
+        "text": "Magnetic attraction",
+        "html": "Magnetic attraction"
+      },
+      {
+        "key": "C",
+        "text": "Brittleness",
+        "html": "Brittleness"
+      },
+      {
+        "key": "D",
+        "text": "Poor electrical conductivity",
+        "html": "Poor electrical conductivity"
+      }
+    ],
+    "answer": "A",
+    "orig_number": 80,
+    "id": "s32_q82"
+  },
+  {
+    "number": 83,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Think about the vertical and horizontal directions.",
+    "explanation": "You correctly distinguished a group from a period.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "A group in the periodic table is a horizontal row.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "Rows run across and columns run down. A group is a column.",
+    "correct_answer": "A group in the periodic table is a vertical column; a period is a horizontal row.",
+    "orig_number": 46,
+    "id": "s32_q83"
+  },
+  {
+    "number": 84,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP6",
+    "level": "Medium",
+    "hint": "Key clue: The boundary region has its own category.",
+    "explanation": "Semimetals occupy the boundary region and may share both metal-like and nonmetal-like properties.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student finds an unfamiliar element in the stair-step area between the metal and nonmetal regions. Which prediction is most consistent with the section?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It is likely a semimetal with some properties of both categories.",
+        "html": "It is likely a semimetal with some properties of both categories."
+      },
+      {
+        "key": "B",
+        "text": "It must have all the properties of a metal and none of a nonmetal.",
+        "html": "It must have all the properties of a metal and none of a nonmetal."
+      },
+      {
+        "key": "C",
+        "text": "Its atomic number must be the same as that of its nearest neighbor.",
+        "html": "Its atomic number must be the same as that of its nearest neighbor."
+      },
+      {
+        "key": "D",
+        "text": "It has to be a noble gas because it is next to nonmetals.",
+        "html": "It has to be a noble gas because it is next to nonmetals."
+      }
+    ],
+    "answer": "A",
+    "orig_number": 97,
+    "id": "s32_q84"
+  },
+  {
+    "number": 85,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Key clue: Compare the full symbol, not just the first letter.",
+    "explanation": "He and Hg represent different elements: helium and mercury, respectively.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "Because He represents helium, Hg must represent another abbreviation for helium.",
+    "is_true": false,
+    "raw_answer": "False — He represents helium, while Hg represents mercury; the second letter matters.",
+    "correction": "He represents helium, while Hg represents mercury; the second letter matters.",
+    "orig_number": 23,
+    "id": "s32_q85"
+  },
+  {
+    "number": 86,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Compare the actual results in the magnet column with the prediction.",
+    "explanation": "You used evidence rather than reporting a prediction as an observed fact.",
+    "image": {
+      "src": "images/IMG-3.2-04.png",
+      "alt": "Observed results table for aluminum foil, copper wire and iron paper clip",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Study the observation chart. A student predicted that all three samples would be attracted to the magnet. Which observations disagree with that prediction? State a corrected conclusion about the tested metals.",
+    "model_answer": "Aluminum foil and copper wire were not attracted; only the iron paper clip was. The results show that some, but not all, metals are attracted to an ordinary magnet.",
+    "orig_number": 12,
+    "id": "s32_q86"
+  },
+  {
+    "number": 87,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Key clue: Focus on the bulb during the test.",
+    "explanation": "In a complete working conductivity tester, a lit bulb indicates electricity passed through the sample.",
+    "image": {
+      "src": "images/IMG-3.2-24.png",
+      "alt": "Working conductivity tester circuit with glowing bulb and copper wire sample",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "The image shows copper wire being tested with a working low-voltage conductivity tester like the one used in the activity. Which observation supports the claim that copper is an electrical conductor?",
+    "options": [
+      {
+        "key": "A",
+        "text": "The copper is bent but not connected to the tester.",
+        "html": "The copper is bent but not connected to the tester."
+      },
+      {
+        "key": "B",
+        "text": "The copper looks shiny even when the tester is disconnected.",
+        "html": "The copper looks shiny even when the tester is disconnected."
+      },
+      {
+        "key": "C",
+        "text": "The battery is placed beside the copper wire.",
+        "html": "The battery is placed beside the copper wire."
+      },
+      {
+        "key": "D",
+        "text": "The bulb lights when copper completes the circuit.",
+        "html": "The bulb lights when copper completes the circuit."
+      }
+    ],
+    "answer": "D",
+    "orig_number": 78,
+    "id": "s32_q87"
+  },
+  {
+    "number": 88,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP5",
+    "level": "Medium",
+    "hint": "Key clue: Compare a solid nonmetal with a gaseous nonmetal.",
+    "explanation": "Sulfur is a solid nonmetal and nitrogen is a gaseous nonmetal.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which pair shows that nonmetals are not all in the same state at room temperature?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mercury and aluminum",
+        "html": "Mercury and aluminum"
+      },
+      {
+        "key": "B",
+        "text": "Silicon and boron",
+        "html": "Silicon and boron"
+      },
+      {
+        "key": "C",
+        "text": "Aluminum and copper",
+        "html": "Aluminum and copper"
+      },
+      {
+        "key": "D",
+        "text": "Sulfur and nitrogen",
+        "html": "Sulfur and nitrogen"
+      }
+    ],
+    "answer": "D",
+    "orig_number": 86,
+    "id": "s32_q88"
+  },
+  {
+    "number": 89,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP6",
+    "level": "Hard",
+    "hint": "Look for both metal-like and nonmetal-like properties.",
+    "explanation": "You combined the evidence rather than classifying by appearance alone.",
+    "image": {
+      "src": "images/IMG-3.2-06.png",
+      "alt": "Three observation panels showing shiny, brittle and condition-dependent conduction",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Examine the pictured material and its test results. Explain why the evidence fits a semimetal more closely than a typical metal, and relate the electrical property to a use of silicon.",
+    "model_answer": "The material is shiny like many metals but breaks easily like a brittle solid nonmetal. Its electrical conductivity can be controlled, which fits a semimetal such as silicon and makes silicon useful in computer chips or solar cells.",
+    "orig_number": 19,
+    "id": "s32_q89"
+  },
+  {
+    "number": 90,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Key clue: Think of the difference between bending and breaking.",
+    "explanation": "You chose the property that matches the illustrated change.",
+    "image": {
+      "src": "images/IMG-3.2-16.png",
+      "alt": "Aluminum foil shown before and after being gently crumpled",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "The sample in the image is brittle because it can be reshaped without breaking.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "A brittle material breaks easily; a malleable one can be shaped without breaking.",
+    "correct_answer": "The sample is malleable because it can be reshaped without breaking.",
+    "orig_number": 52,
+    "id": "s32_q90"
+  },
+  {
+    "number": 91,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP2",
+    "level": "Medium",
+    "hint": "Key clue: Look for the information used to arrange elements.",
+    "explanation": "The ordering is based on increasing atomic number.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student wants to test whether a chart follows the modern periodic table's ordering rule. What information should be compared first?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Element names in alphabetical order",
+        "html": "Element names in alphabetical order"
+      },
+      {
+        "key": "B",
+        "text": "Atomic numbers in their displayed order",
+        "html": "Atomic numbers in their displayed order"
+      },
+      {
+        "key": "C",
+        "text": "Lengths of the chemical symbols",
+        "html": "Lengths of the chemical symbols"
+      },
+      {
+        "key": "D",
+        "text": "The colors used to identify element categories",
+        "html": "The colors used to identify element categories"
+      }
+    ],
+    "answer": "B",
+    "orig_number": 68,
+    "id": "s32_q91"
+  },
+  {
+    "number": 92,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Match each job to a relevant metal property.",
+    "explanation": "You linked each material to a useful property rather than simply saying both are metals.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A designer needs a thin sheet that can be shaped without breaking and a wire that carries electricity. Explain why aluminum and copper are reasonable materials for these jobs, giving one property for each.",
+    "model_answer": "Aluminum is malleable and can be formed into thin sheets. Copper is a good electrical conductor and can be formed into wires.",
+    "orig_number": 13,
+    "id": "s32_q92"
+  },
+  {
+    "number": 93,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Recall the common features of the noble gases.",
+    "explanation": "You made a prediction based on the group and named the relevant properties.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "An element is in group 18. Without being told its name, what two properties would you predict at room temperature, and why is that a reasonable prediction?",
+    "model_answer": "It is expected to be a gas and to combine only rarely with other elements. Group 18 is the noble-gas group, whose examples in the section have those shared properties.",
+    "orig_number": 10,
+    "id": "s32_q93"
+  },
+  {
+    "number": 94,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "True/False",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Key clue: Compare the two test columns separately.",
+    "explanation": "All three bulbs lit in the conductivity test. Only the iron paper clip was attracted to the magnet.",
+    "image": {
+      "src": "images/IMG-3.2-10.png",
+      "alt": "Test results table for conductivity and magnet attraction of three samples",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "statement": "According to the pictured results, all three samples were electrical conductors, although only one was attracted to a magnet.",
+    "is_true": true,
+    "raw_answer": "True",
+    "correction": null,
+    "orig_number": 32,
+    "id": "s32_q94"
+  },
+  {
+    "number": 95,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Recall a metal and the shiny semimetal example.",
+    "explanation": "Aluminum is a metal and silicon is a semimetal, despite both potentially having a shiny appearance.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which pair of elements is classified differently even though both may be shiny?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sulfur and nitrogen",
+        "html": "Sulfur and nitrogen"
+      },
+      {
+        "key": "B",
+        "text": "Copper and aluminum",
+        "html": "Copper and aluminum"
+      },
+      {
+        "key": "C",
+        "text": "Helium and argon",
+        "html": "Helium and argon"
+      },
+      {
+        "key": "D",
+        "text": "Aluminum and silicon",
+        "html": "Aluminum and silicon"
+      }
+    ],
+    "answer": "D",
+    "orig_number": 96,
+    "id": "s32_q95"
+  },
+  {
+    "number": 96,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: The wire should carry electricity and be shaped into a long thin form.",
+    "explanation": "A typical metal can carry electricity well and be formed into wires.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "A student chooses a substance for the metal wire inside a lamp's power cord. Which combination of typical properties best matches the role of the wire?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Good electrical conductivity and exclusively gaseous state",
+        "html": "Good electrical conductivity and exclusively gaseous state"
+      },
+      {
+        "key": "B",
+        "text": "Good electrical conductivity and ability to be drawn into wire",
+        "html": "Good electrical conductivity and ability to be drawn into wire"
+      },
+      {
+        "key": "C",
+        "text": "Poor electrical conductivity and brittleness",
+        "html": "Poor electrical conductivity and brittleness"
+      },
+      {
+        "key": "D",
+        "text": "Magnet attraction and inability to be shaped",
+        "html": "Magnet attraction and inability to be shaped"
+      }
+    ],
+    "answer": "B",
+    "orig_number": 82,
+    "id": "s32_q96"
+  },
+  {
+    "number": 97,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Key clue: Read the legend and match each labeled cell to its color.",
+    "explanation": "Aluminum is yellow (metal), silicon blue (semimetal), chlorine purple (nonmetal). One period may contain all three types.",
+    "image": {
+      "src": "images/IMG-3.2-26.png",
+      "alt": "Period 3 extract with aluminum, silicon and chlorine tagged X, Y and Z and a category key",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "The image uses the classification colors from the section. Which choice correctly classifies the three labeled elements?",
+    "options": [
+      {
+        "key": "A",
+        "text": "X is a metal, Y is a semimetal, Z is a nonmetal.",
+        "html": "X is a metal, Y is a semimetal, Z is a nonmetal."
+      },
+      {
+        "key": "B",
+        "text": "X and Y are both nonmetals; Z is a metal.",
+        "html": "X and Y are both nonmetals; Z is a metal."
+      },
+      {
+        "key": "C",
+        "text": "All three are metals because they are in the same period.",
+        "html": "All three are metals because they are in the same period."
+      },
+      {
+        "key": "D",
+        "text": "X is a nonmetal, Y is a metal, Z is a semimetal.",
+        "html": "X is a nonmetal, Y is a metal, Z is a semimetal."
+      }
+    ],
+    "answer": "A",
+    "orig_number": 84,
+    "id": "s32_q97"
+  },
+  {
+    "number": 98,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Find the Mistake",
+    "lp": "LP3",
+    "level": "Medium",
+    "hint": "Key clue: Remember the distinctive behavior of the last group.",
+    "explanation": "You corrected the general behavior without making an absolute claim.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "student_answer": "Noble gases usually combine readily with other elements at room temperature.",
+    "student_table_flag": false,
+    "question": "Identify the mistake and rewrite the statement so it is scientifically correct.",
+    "mistake": "The section says they rarely combine; it does not teach that they readily combine or that they can never combine.",
+    "correct_answer": "Noble gases rarely combine with other elements.",
+    "orig_number": 50,
+    "id": "s32_q98"
+  },
+  {
+    "number": 99,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "Written",
+    "lp": "LP4",
+    "level": "Hard",
+    "hint": "Use the supplied key and check the special cell at the upper left.",
+    "explanation": "You used the classification key and recognized the important exception.",
+    "image": {
+      "src": "images/IMG-3.2-05.png",
+      "alt": "First three periods of the periodic table color-coded by metal, nonmetal and semimetal",
+      "width": 1024,
+      "height": 683
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Use the color key and positions in the illustrated table extract. Classify H, Mg, Si and Cl. Explain why classifying an element using only 'left equals metal' would fail.",
+    "model_answer": "Hydrogen and chlorine are nonmetals, magnesium is a metal, and silicon is a semimetal. Hydrogen is a nonmetal even though it appears on the upper left.",
+    "orig_number": 16,
+    "id": "s32_q99"
+  },
+  {
+    "number": 100,
+    "section": "3.2",
+    "section_title": "The Periodic Table",
+    "type": "MCQ",
+    "lp": "LP4",
+    "level": "Medium",
+    "hint": "Key clue: Recall the liquid metal described in Section 3.2.",
+    "explanation": "Mercury is a metal that is liquid at ordinary room temperature, making it a counterexample.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "prompt": "Which observation is convincing evidence against the claim that metals can never be liquids at room temperature?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A sheet of aluminum that can be bent",
+        "html": "A sheet of aluminum that can be bent"
+      },
+      {
+        "key": "B",
+        "text": "A sulfur sample that breaks easily",
+        "html": "A sulfur sample that breaks easily"
+      },
+      {
+        "key": "C",
+        "text": "Mercury observed as a liquid in a sealed container at ordinary room temperature",
+        "html": "Mercury observed as a liquid in a sealed container at ordinary room temperature"
+      },
+      {
+        "key": "D",
+        "text": "A balloon filled with helium",
+        "html": "A balloon filled with helium"
+      }
+    ],
+    "answer": "C",
+    "orig_number": 85,
+    "id": "s32_q100"
   }
 ]

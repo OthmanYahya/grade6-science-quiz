@@ -95,6 +95,10 @@
   --sec-31-accent: #1D6B68;       /* Archival Deep Mineral Teal */
   --sec-31-bg: #EAF4F3;
   --sec-31-border: #1D6B68;
+
+  --sec-32-accent: #4A5D8A;       /* Archival Dusty Indigo */
+  --sec-32-bg: #EDEFF7;
+  --sec-32-border: #4A5D8A;
   
   /* Assessment Feedback (Color + Icon/Label required) */
   --feedback-correct-ink: #14492E;
@@ -405,6 +409,12 @@ code {
   border-color: var(--sec-31-accent);
   color: var(--sec-31-accent);
   background: var(--sec-31-bg);
+}
+
+.specimen-tag.sec-32 {
+  border-color: var(--sec-32-accent);
+  color: var(--sec-32-accent);
+  background: var(--sec-32-bg);
 }
 
 .specimen-tag.level-hard {
@@ -1199,6 +1209,10 @@ code {
 
 .section-card-31 {
   border-top: 6px solid var(--sec-31-accent);
+}
+
+.section-card-32 {
+  border-top: 6px solid var(--sec-32-accent);
 }
 
 .section-card-header {

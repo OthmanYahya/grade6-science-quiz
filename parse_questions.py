@@ -2,7 +2,8 @@
 """
 Master Parser script for Grade 6 Science Field Notebook:
 - Chapter 1: Sections 1.2 (Classifying Organisms) & 1.3 (Heredity and Inheritance)
-- Chapter 2: Section 2.1 (The Nervous System)
+- Chapter 2: Sections 2.1-2.3
+- Chapter 3: Sections 3.1-3.2
 Converts markdown files into questions.json and questions-data.js with full validation.
 """
 
@@ -17,6 +18,7 @@ CH2_1_MD = "Grade_6_Science_2.1_Nervous_System_100_Exam_Practice_Questions.md"
 CH2_2_MD = "Grade_6_Science_2.2_Immune_System_100_Exam_Practice_Questions.md"
 CH2_3_MD = "Grade_6_Science_2.3_Excretory_System_100_Exam_Practice_Questions.md"
 CH3_1_MD = "Grade_6_Science_3.1_Atoms_Elements_Molecules_100_Exam_Practice_Questions.md"
+CH3_2_MD = "Grade_6_Science_Chapter_3_Section_3.2_100_Questions.md"
 OUTPUT_JSON = "questions.json"
 OUTPUT_JS = "questions-data.js"
 IMAGES_DIR = "images"
@@ -761,12 +763,12 @@ def parse_s23():
 
     return parsed
 
-def parse_s31():
-    if not os.path.exists(CH3_1_MD):
-        print(f"Error: {CH3_1_MD} not found!", file=sys.stderr)
+def parse_ch3_bank(md_file, section, section_title, image_prefix, image_alts, tf_corrections, seed):
+    if not os.path.exists(md_file):
+        print(f"Error: {md_file} not found!", file=sys.stderr)
         sys.exit(1)
 
-    with open(CH3_1_MD, "r", encoding="utf-8") as f:
+    with open(md_file, "r", encoding="utf-8") as f:
         text = f.read()
 
     # New bank format: one "### Qnnn — Type" block per question, with
@@ -775,61 +777,13 @@ def parse_s31():
     raw_blocks = [b for b in re.split(r"(?m)^###\s+(?=Q\d+)", text)
                   if re.match(r"^Q\d+", b)]
     if len(raw_blocks) != 100:
-        print(f"Warning: expected 100 blocks for Section 3.1, got {len(raw_blocks)}", file=sys.stderr)
+        print(f"Warning: expected 100 blocks for Section {section}, got {len(raw_blocks)}", file=sys.stderr)
 
     type_map = {
         "FRQ": "Written",
         "True/False": "True/False",
         "Correct the mistake": "Find the Mistake",
         "MCQ": "MCQ",
-    }
-
-    image_alts = {
-        "IMG-3.1-01": "Foil and sheet samples of pure aluminum",
-        "IMG-3.1-02": "Helium atom with regions X and Y marked",
-        "IMG-3.1-03": "Pompon model with three protons, three neutrons and two electrons",
-        "IMG-3.1-04": "Containers of separate helium atoms and joined hydrogen atoms",
-        "IMG-3.1-05": "Carbon dioxide and water molecular models",
-        "IMG-3.1-06": "Three carbon and five oxygen atom models",
-        "IMG-3.1-07": "Pure gold and pure aluminum ingots",
-        "IMG-3.1-08": "Helium atom with proton P and electron Q marked",
-        "IMG-3.1-09": "Two particle models with different charge balances",
-        "IMG-3.1-10": "Pompon model with two protons, two neutrons and two electrons",
-        "IMG-3.1-11": "Three separate helium atom models",
-        "IMG-3.1-12": "Three water molecular models in different orientations",
-        "IMG-3.1-13": "Water and pure gold samples",
-        "IMG-3.1-14": "Helium atom with the nucleus marked X",
-        "IMG-3.1-15": "Helium atom with a neutron marked X",
-        "IMG-3.1-16": "Pompon model with four protons, four neutrons and three electrons",
-        "IMG-3.1-17": "Two hydrogen molecules and two water molecules",
-        "IMG-3.1-18": "Helium atom and hydrogen molecule models",
-        "IMG-3.1-19": "Water, sugar, toothbrush bristle plastic and pure gold samples",
-        "IMG-3.1-20": "Two particle models: one element and two elements",
-        "IMG-3.1-21": "Four neutral atom nucleus models labeled A to D",
-        "IMG-3.1-22": "Four student particle drawings labeled A to D",
-        "IMG-3.1-23": "Pea in the center of a racetrack",
-        "IMG-3.1-24": "Three nuclei labeled X, Y and Z",
-        "IMG-3.1-25": "Neutral atom with a nucleus of four protons and five neutrons",
-        "IMG-3.1-26": "Four student atom models labeled A to D",
-        "IMG-3.1-27": "Pompon model with two protons, two neutrons and three electrons",
-        "IMG-3.1-28": "Helium atoms, hydrogen molecules, water molecules and separate atoms",
-        "IMG-3.1-29": "Two hydrogen molecules, two water molecules and two helium atoms",
-        "IMG-3.1-30": "Two carbon dioxide molecules and four water molecules",
-    }
-
-    # The source bank gives the false feedback but not a separate corrected
-    # statement. These concise corrections keep the site's True/False UI complete.
-    tf_corrections = {
-        22: "The two samples are pure gold and pure aluminum, so they contain different kinds of atoms even though both are rectangular.",
-        23: "A substance made from more than one element does not have to contain hydrogen; carbon dioxide contains carbon and oxygen only.",
-        26: "The mass of a nucleus depends on both its protons and its neutrons; neutrons have mass even though they have no electric charge.",
-        28: "Model A is neutral because it has equal numbers of protons and electrons. Model B is not neutral because it has four protons but only two electrons.",
-        30: "A proton is closer in size to a neutron than to an electron; protons and neutrons are similar in size, while electrons are much smaller.",
-        31: "Atoms with different numbers of protons belong to different elements, even if their neutron counts match.",
-        33: "A neutral oxygen atom has eight protons, so its electron cloud has a total charge of \u22128.",
-        35: "The image shows three separate helium atoms, not three molecules, because none of the spheres is joined to another.",
-        38: "A group of atoms that are close together but not joined by chemical bonds is not necessarily a molecule; the atoms must be bonded.",
-        40: "A substance made of molecules can contain only one element; hydrogen molecules are an example.",
     }
 
     parsed = []
@@ -839,13 +793,13 @@ def parse_s31():
         header = b.split("\n", 1)[0].strip()
         hm = re.match(r"^Q(\d+)\s+[\u2014\u2013-]\s+(.+)$", header)
         if not hm:
-            print(f"Warning: skipped unreadable Section 3.1 block: {header}", file=sys.stderr)
+            print(f"Warning: skipped unreadable Section {section} block: {header}", file=sys.stderr)
             continue
 
         qnum = int(hm.group(1))
         source_type = hm.group(2).strip()
         if source_type not in type_map:
-            print(f"Warning: unknown Section 3.1 type for Q{qnum}: {source_type}", file=sys.stderr)
+            print(f"Warning: unknown Section {section} type for Q{qnum}: {source_type}", file=sys.stderr)
             continue
         qtype = type_map[source_type]
         body = b[len(header):].strip()
@@ -878,16 +832,16 @@ def parse_s31():
         if_incorrect = ii_m.group(1).strip() if ii_m else ""
 
         if not question or not hint or not model_answer:
-            print(f"Warning: incomplete fields in Section 3.1 Q{qnum}", file=sys.stderr)
+            print(f"Warning: incomplete fields in Section {section} Q{qnum}", file=sys.stderr)
 
-        # Keep a single, established LP tag (LP1-LP5). Six questions are also
-        # tagged M (modeling); prefer the numbered learning point when present.
+        # Keep a single, established LP tag. Questions tagged with an activity
+        # code plus LP prefer the numbered learning point.
         lps = [x.strip() for x in lp_field.split(",") if x.strip()]
         primary_lp = next((x for x in lps if x.startswith("LP")), lps[0] if lps else "LP1")
 
         image_obj = None
         img_m = re.search(
-            r"\*\*Image required:\*\*\s*`(IMG-3\.1-\d+)`\s*(?:\(`([^`]+)`\))?",
+            r"\*\*Image required:\*\*\s*`(IMG-" + re.escape(image_prefix) + r"-\d+)`\s*(?:\(`([^`]+)`\))?",
             body
         )
         if img_m:
@@ -898,15 +852,15 @@ def parse_s31():
                 "alt": image_alts.get(image_id, "Science diagram"),
             }
             if not os.path.exists(os.path.join(IMAGES_DIR, filename)):
-                print(f"Warning: missing image for Q{qnum}: {filename}", file=sys.stderr)
+                print(f"Warning: missing image for Section {section} Q{qnum}: {filename}", file=sys.stderr)
 
         level = "Hard" if image_obj else "Medium"
         hint_text = hint if qtype == "Written" else f"Key clue: {hint}"
 
         item = {
             "number": qnum,
-            "section": "3.1",
-            "section_title": "Atoms, Elements, and Molecules",
+            "section": section,
+            "section_title": section_title,
             "type": qtype,
             "lp": primary_lp,
             "level": level,
@@ -955,9 +909,9 @@ def parse_s31():
             answer_m = re.match(r"^([A-D])\b", model_answer)
             answer_key = answer_m.group(1) if answer_m else "A"
             if len(options) != 4:
-                print(f"Warning: expected 4 options for Section 3.1 Q{qnum}, got {len(options)}", file=sys.stderr)
+                print(f"Warning: expected 4 options for Section {section} Q{qnum}, got {len(options)}", file=sys.stderr)
             if answer_key not in [o["key"] for o in options]:
-                print(f"Warning: answer {answer_key} not among options for Section 3.1 Q{qnum}", file=sys.stderr)
+                print(f"Warning: answer {answer_key} not among options for Section {section} Q{qnum}", file=sys.stderr)
             item.update({
                 "prompt": question,
                 "options": options,
@@ -966,17 +920,126 @@ def parse_s31():
 
         parsed.append(item)
 
-    # Randomize the arrangement of Section 3.1 questions so types are interleaved.
-    # Seed 721 is kept from the previous 3.1 bank, so only the new questions move.
+    # Randomize the arrangement so question types are interleaved.
     import random
-    rng = random.Random(721)
+    rng = random.Random(seed)
     rng.shuffle(parsed)
+    sec_code = section.replace(".", "")
     for idx, q in enumerate(parsed):
         q["orig_number"] = q["number"]
         q["number"] = idx + 1
-        q["id"] = f"s31_q{idx + 1}"
+        q["id"] = f"s{sec_code}_q{idx + 1}"
 
     return parsed
+
+
+def parse_s31():
+    image_alts = {
+        "IMG-3.1-01": "Foil and sheet samples of pure aluminum",
+        "IMG-3.1-02": "Helium atom with regions X and Y marked",
+        "IMG-3.1-03": "Pompon model with three protons, three neutrons and two electrons",
+        "IMG-3.1-04": "Containers of separate helium atoms and joined hydrogen atoms",
+        "IMG-3.1-05": "Carbon dioxide and water molecular models",
+        "IMG-3.1-06": "Three carbon and five oxygen atom models",
+        "IMG-3.1-07": "Pure gold and pure aluminum ingots",
+        "IMG-3.1-08": "Helium atom with proton P and electron Q marked",
+        "IMG-3.1-09": "Two particle models with different charge balances",
+        "IMG-3.1-10": "Pompon model with two protons, two neutrons and two electrons",
+        "IMG-3.1-11": "Three separate helium atom models",
+        "IMG-3.1-12": "Three water molecular models in different orientations",
+        "IMG-3.1-13": "Water and pure gold samples",
+        "IMG-3.1-14": "Helium atom with the nucleus marked X",
+        "IMG-3.1-15": "Helium atom with a neutron marked X",
+        "IMG-3.1-16": "Pompon model with four protons, four neutrons and three electrons",
+        "IMG-3.1-17": "Two hydrogen molecules and two water molecules",
+        "IMG-3.1-18": "Helium atom and hydrogen molecule models",
+        "IMG-3.1-19": "Water, sugar, toothbrush bristle plastic and pure gold samples",
+        "IMG-3.1-20": "Two particle models: one element and two elements",
+        "IMG-3.1-21": "Four neutral atom nucleus models labeled A to D",
+        "IMG-3.1-22": "Four student particle drawings labeled A to D",
+        "IMG-3.1-23": "Pea in the center of a racetrack",
+        "IMG-3.1-24": "Three nuclei labeled X, Y and Z",
+        "IMG-3.1-25": "Neutral atom with a nucleus of four protons and five neutrons",
+        "IMG-3.1-26": "Four student atom models labeled A to D",
+        "IMG-3.1-27": "Pompon model with two protons, two neutrons and three electrons",
+        "IMG-3.1-28": "Helium atoms, hydrogen molecules, water molecules and separate atoms",
+        "IMG-3.1-29": "Two hydrogen molecules, two water molecules and two helium atoms",
+        "IMG-3.1-30": "Two carbon dioxide molecules and four water molecules",
+    }
+
+    # The source bank gives the false feedback but not a separate corrected
+    # statement. These concise corrections keep the site's True/False UI complete.
+    tf_corrections = {
+        22: "The two samples are pure gold and pure aluminum, so they contain different kinds of atoms even though both are rectangular.",
+        23: "A substance made from more than one element does not have to contain hydrogen; carbon dioxide contains carbon and oxygen only.",
+        26: "The mass of a nucleus depends on both its protons and its neutrons; neutrons have mass even though they have no electric charge.",
+        28: "Model A is neutral because it has equal numbers of protons and electrons. Model B is not neutral because it has four protons but only two electrons.",
+        30: "A proton is closer in size to a neutron than to an electron; protons and neutrons are similar in size, while electrons are much smaller.",
+        31: "Atoms with different numbers of protons belong to different elements, even if their neutron counts match.",
+        33: "A neutral oxygen atom has eight protons, so its electron cloud has a total charge of \u22128.",
+        35: "The image shows three separate helium atoms, not three molecules, because none of the spheres is joined to another.",
+        38: "A group of atoms that are close together but not joined by chemical bonds is not necessarily a molecule; the atoms must be bonded.",
+        40: "A substance made of molecules can contain only one element; hydrogen molecules are an example.",
+    }
+
+    return parse_ch3_bank(
+        CH3_1_MD, "3.1", "Atoms, Elements, and Molecules", "3.1",
+        image_alts, tf_corrections, seed=721,
+    )
+
+
+def parse_s32():
+    image_alts = {
+        "IMG-3.2-01": "Periodic-table cell for iron: 26, Fe, Iron",
+        "IMG-3.2-02": "Three consecutive period cells: 14 Si Silicon, ? P Phosphorus, 16 S Sulfur",
+        "IMG-3.2-03": "Partial periodic table comparing periods 3 and 4 with four cells outlined",
+        "IMG-3.2-04": "Observed results table for aluminum foil, copper wire and iron paper clip",
+        "IMG-3.2-05": "First three periods of the periodic table color-coded by metal, nonmetal and semimetal",
+        "IMG-3.2-06": "Three observation panels showing shiny, brittle and condition-dependent conduction",
+        "IMG-3.2-07": "Periodic-table cell for zinc: 30, Zn, Zinc",
+        "IMG-3.2-08": "Period 3 strip from sodium to silicon with the groups 3-12 gap",
+        "IMG-3.2-09": "Group 2 extract showing magnesium in period 3 and calcium in period 4",
+        "IMG-3.2-10": "Test results table for conductivity and magnet attraction of three samples",
+        "IMG-3.2-11": "Group 1 extract showing hydrogen and lithium with a metal and nonmetal key",
+        "IMG-3.2-12": "Two conductivity tester panels: bulb off in Condition 1 and on in Condition 2",
+        "IMG-3.2-13": "Periodic-table cell for chlorine: 17, Cl, Chlorine",
+        "IMG-3.2-14": "Three misordered student cards: 6 C Carbon, 8 O Oxygen, 7 N Nitrogen",
+        "IMG-3.2-15": "Partial periodic table of groups 1 and 2 with lithium and sodium outlined",
+        "IMG-3.2-16": "Aluminum foil shown before and after being gently crumpled",
+        "IMG-3.2-17": "Periodic table outline with an arrow pointing to hydrogen in period 1, group 1",
+        "IMG-3.2-18": "Partial periodic table of groups 13 to 16 with boron, silicon and germanium outlined",
+        "IMG-3.2-19": "Potassium reference card beside a record missing the chemical symbol",
+        "IMG-3.2-20": "Four record cards A to D with incorrect atomic number and symbol pairs",
+        "IMG-3.2-21": "Periodic table extract with cell X missing between aluminum and phosphorus",
+        "IMG-3.2-22": "Groups 14 to 16 extract showing periods 3 and 4: Si, P, S, Ge, As, Se",
+        "IMG-3.2-23": "Group 18 extract showing helium, neon, argon and krypton",
+        "IMG-3.2-24": "Working conductivity tester circuit with glowing bulb and copper wire sample",
+        "IMG-3.2-25": "Observed results table for copper, aluminum, iron and an unknown sample",
+        "IMG-3.2-26": "Period 3 extract with aluminum, silicon and chlorine tagged X, Y and Z and a category key",
+        "IMG-3.2-27": "Periodic table outline with hydrogen marked X and the remaining cells gray",
+        "IMG-3.2-28": "Three sample cards: solid sulfur, oxygen gas and nitrogen gas",
+        "IMG-3.2-29": "Observation chart for four samples A to D showing appearance, shaping and conduction",
+        "IMG-3.2-30": "Chart placing copper, aluminum and silicon as metals, boron as a semimetal, and sulfur and chlorine as nonmetals",
+    }
+
+    tf_corrections = {
+        23: "He represents helium, while Hg represents mercury; the second letter matters.",
+        24: "The table developed in the 1860s was ordered by atomic mass, while the modern periodic table is ordered by increasing atomic number.",
+        27: "A period is a row and a group is a column, so two elements in the same period are in different groups.",
+        28: "The upper element magnesium has atomic number 12 and the lower element calcium has atomic number 20, so the lower element has the larger number.",
+        30: "There are seven periods (rows) and 18 groups (columns), so the counts are different.",
+        31: "Copper is a metal that conducts electricity well, even though it is not pulled by an ordinary magnet in the activity.",
+        34: "Mercury is a metal, even though it is liquid at ordinary room temperature.",
+        35: "Hydrogen is a nonmetal, whereas lithium is a metal; both are in group 1, but hydrogen is the exception on the mostly metallic left side.",
+        37: "Gold rarely combines with other elements but is a solid metal outside group 18, so it is not a noble gas.",
+        40: "Semimetals occupy the region between metals and nonmetals, not beyond the right-hand nonmetals.",
+    }
+
+    return parse_ch3_bank(
+        CH3_2_MD, "3.2", "The Periodic Table", "3.2",
+        image_alts, tf_corrections, seed=732,
+    )
+
 
 def main():
     q_ch1 = parse_ch1()
@@ -984,7 +1047,8 @@ def main():
     q_s22 = parse_s22()
     q_s23 = parse_s23()
     q_s31 = parse_s31()
-    all_questions = q_ch1 + q_s21 + q_s22 + q_s23 + q_s31
+    q_s32 = parse_s32()
+    all_questions = q_ch1 + q_s21 + q_s22 + q_s23 + q_s31 + q_s32
 
     for q in all_questions:
         img = q.get("image")
@@ -1003,6 +1067,7 @@ def main():
     print(f"  - Section 2.2 (The Immune System): {len([q for q in all_questions if q['section'] == '2.2'])}")
     print(f"  - Section 2.3 (The Excretory System): {len([q for q in all_questions if q['section'] == '2.3'])}")
     print(f"  - Section 3.1 (Atoms, Elements & Molecules): {len([q for q in all_questions if q['section'] == '3.1'])}")
+    print(f"  - Section 3.2 (The Periodic Table): {len([q for q in all_questions if q['section'] == '3.2'])}")
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(all_questions, f, indent=2, ensure_ascii=False)
