@@ -18,7 +18,8 @@
   const SEC_23_TITLE = 'The Excretory System';
   const SEC_31_TITLE = 'Atoms, Elements, and Molecules';
   const SEC_32_TITLE = 'The Periodic Table';
-  const SECTION_IDS = ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1', '3.2'];
+  const SEC_33_TITLE = 'Compounds';
+  const SECTION_IDS = ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1', '3.2', '3.3'];
 
   // --- App State ---
   const state = {
@@ -245,6 +246,12 @@
     return arr;
   }
 
+  // MCQ answers are a single key string, or an array of keys for select-all questions.
+  function selectedKeys(ansState) {
+    if (!ansState || !ansState.selected) return [];
+    return Array.isArray(ansState.selected) ? ansState.selected : [ansState.selected];
+  }
+
   // Balanced sampling across selected sections (random or sequential)
   function sampleBalanced(pool, sections, count, isRandom = true) {
     if (!count || count === 'all' || count >= pool.length) {
@@ -409,6 +416,7 @@
               <span class="specimen-tag sec-23">2.3 Excretory</span>
               <span class="specimen-tag sec-31">3.1 Matter &amp; Atoms</span>
               <span class="specimen-tag sec-32">3.2 Periodic Table</span>
+              <span class="specimen-tag sec-33">3.3 Compounds</span>
             </div>
           </div>
           <div class="section-choice-row">
@@ -565,6 +573,28 @@
                 </button>
               </div>
             </div>
+
+            <!-- Section 3.3 -->
+            <div class="section-choice-card section-card-33" id="card-sec-33" tabindex="0" role="button">
+              <div>
+                <div class="section-card-header">
+                  <span class="specimen-tag sec-33">SECTION 3.3</span>
+                  <span class="specimen-tag">100 QUESTIONS</span>
+                </div>
+                <h3 class="section-card-title">${SEC_33_TITLE}</h3>
+                <p class="section-card-desc">
+                  Elements Combining into Compounds, Chemical Formulas &amp; Subscripts, Atom Ratios, Properties of Compounds, and Breaking Compounds Down.
+                </p>
+              </div>
+              <div>
+                <div class="section-stats-list">
+                  <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
+                </div>
+                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                  Practice Section 3.3
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -654,6 +684,7 @@
     bindCardActivation(document.getElementById('card-sec-23'), () => openPracticeSetup('2.3'));
     bindCardActivation(document.getElementById('card-sec-31'), () => openPracticeSetup('3.1'));
     bindCardActivation(document.getElementById('card-sec-32'), () => openPracticeSetup('3.2'));
+    bindCardActivation(document.getElementById('card-sec-33'), () => openPracticeSetup('3.3'));
     bindCardActivation(document.getElementById('card-mode-practice'), () => setView('practice-setup'));
     bindCardActivation(document.getElementById('card-mode-mock'), () => setView('mock-setup'));
     bindCardActivation(document.getElementById('card-mode-mistakes'), () => setView('mistakes'));
@@ -735,6 +766,9 @@
             </button>
             <button type="button" class="pill-option active" data-sec="3.2">
               <span class="pill-check">✓</span> 3.2 Periodic Table (100)
+            </button>
+            <button type="button" class="pill-option active" data-sec="3.3">
+              <span class="pill-check">✓</span> 3.3 Compounds (100)
             </button>
           </div>
           <div id="practice-sec-error" style="color:var(--feedback-wrong-ink); font-size:0.85rem; margin-top:6px; display:none; font-weight:700;">
@@ -1162,17 +1196,18 @@
 
     // 3. Question Prompt / Statement / Student's Attempt based on type
     if (q.type === 'MCQ') {
+      const pickedKeys = selectedKeys(ansState);
       html += `
         <div class="question-prompt-text">
           ${renderMarkdown(q.prompt)}
         </div>
-        <div class="mcq-options-list" role="radiogroup" aria-label="Multiple choice options">
+        <div class="mcq-options-list" role="${q.multi ? 'group' : 'radiogroup'}" aria-label="${q.multi ? 'Select all that apply' : 'Multiple choice options'}">
           ${q.options.map((opt) => {
             let stateClass = '';
             let statusBadge = '';
+            const isSelected = pickedKeys.includes(opt.key);
             if (mode === 'practice' && ansState.answered) {
-              const isCorrectOpt = opt.key === q.answer;
-              const isSelected = ansState.selected === opt.key;
+              const isCorrectOpt = q.multi ? (q.answerKeys || []).includes(opt.key) : opt.key === q.answer;
               if (isCorrectOpt) {
                 stateClass = 'state-correct';
                 statusBadge = '<span class="mcq-feedback-status" style="color:var(--feedback-correct-ink);">[✓] Correct</span>';
@@ -1182,12 +1217,12 @@
               } else {
                 stateClass = 'state-dimmed';
               }
-            } else if (mode === 'mock' && ansState.selected === opt.key) {
-              stateClass = 'state-selected'; // in mock, just shows active selection
+            } else if (isSelected) {
+              stateClass = 'state-selected'; // active selection in mock or pending multi-select
             }
 
             return `
-              <button type="button" class="mcq-option-btn ${stateClass}" data-key="${opt.key}">
+              <button type="button" class="mcq-option-btn ${stateClass}" data-key="${opt.key}" ${q.multi ? `aria-pressed="${isSelected}"` : ''}>
                 <span class="mcq-key-pill">${opt.key}</span>
                 <span class="mcq-text-content">${renderMarkdown(opt.text)}</span>
                 ${statusBadge}
@@ -1195,6 +1230,13 @@
             `;
           }).join('')}
         </div>
+        ${q.multi && mode === 'practice' && !ansState.answered ? `
+          <div style="margin-top:14px;">
+            <button type="button" id="btn-check-multi" class="btn-action btn-primary" ${pickedKeys.length === 0 ? 'disabled' : ''}>
+              Check Selected Answers →
+            </button>
+          </div>
+        ` : ''}
       `;
     } else if (q.type === 'True/False') {
       const isAnswered = mode === 'practice' && ansState.answered;
@@ -1333,7 +1375,7 @@
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 10l4 4L16 6"/>
             </svg>
-            <span>Correct Answer: Option ${q.answer}</span>
+            <span>${q.multi ? `Correct Answers: Options ${q.answer}` : `Correct Answer: Option ${q.answer}`}</span>
           </div>
           <p class="solution-explanation-text">
             <strong>Explanation:</strong> ${renderMarkdown(q.explanation)}
@@ -1443,6 +1485,23 @@
     document.querySelectorAll('.mcq-option-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-key');
+
+        if (q.multi) {
+          if (mode === 'practice' && (ansState.answered || ansState.revealed)) return;
+          const current = selectedKeys(ansState);
+          const next = current.includes(key) ? current.filter(k => k !== key) : [...current, key].sort();
+          ansState.selected = next;
+          if (mode === 'mock') {
+            renderMockQuestionView();
+            announce(`Selected ${next.join(', ') || 'none'}.`);
+            return;
+          }
+          ansState.answered = false;
+          ansState.revealed = false;
+          renderPracticeQuestionView();
+          return;
+        }
+
         ansState.selected = key;
         ansState.answered = true;
 
@@ -1475,6 +1534,36 @@
         renderPracticeQuestionView();
       });
     });
+
+    const checkMultiBtn = document.getElementById('btn-check-multi');
+    if (checkMultiBtn) {
+      checkMultiBtn.addEventListener('click', () => {
+        const picked = selectedKeys(ansState);
+        if (picked.length === 0) return;
+        const correctKeys = q.answerKeys || [];
+        const isCorrect = picked.length === correctKeys.length && correctKeys.every(k => picked.includes(k));
+        ansState.answered = true;
+        ansState.revealed = true;
+        ansState.status = isCorrect ? 'correct' : 'wrong';
+
+        state.userProgress.answered[q.id] = {
+          lastAnswer: picked.join(', '),
+          correct: isCorrect,
+          status: ansState.status,
+          date: Date.now()
+        };
+
+        if (isCorrect) {
+          removeMistake(q.id);
+          announce(`Correct! Options ${q.answer}. Explanation revealed.`);
+        } else {
+          addMistake(q.id);
+          announce(`Incorrect. Correct answers are ${q.answer}. Explanation revealed.`);
+        }
+        saveProgress();
+        renderPracticeQuestionView();
+      });
+    }
 
     // 4. True / False Buttons
     document.querySelectorAll('.tf-choice-btn').forEach((btn) => {
@@ -1611,6 +1700,7 @@
             <button type="button" class="pill-option" data-val="2.3">2.3 Excretory System Only</button>
             <button type="button" class="pill-option" data-val="3.1">3.1 Atoms &amp; Molecules Only</button>
             <button type="button" class="pill-option" data-val="3.2">3.2 Periodic Table Only</button>
+            <button type="button" class="pill-option" data-val="3.3">3.3 Compounds Only</button>
           </div>
         </div>
 
@@ -1783,7 +1873,7 @@
     let answeredTotal = 0;
     for (const item of qList) {
       const a = state.mock.sessionAnswers[item.id];
-      if (a && (a.selected || (a.studentText && a.studentText.trim().length > 0))) {
+      if (a && (selectedKeys(a).length || (a.studentText && a.studentText.trim().length > 0))) {
         answeredTotal++;
       }
     }
@@ -1844,7 +1934,7 @@
           <div class="question-nav-grid" id="mock-nav-grid">
             ${qList.map((item, i) => {
               const itemAns = state.mock.sessionAnswers[item.id];
-              let isAnswered = itemAns && (itemAns.selected || (itemAns.studentText && itemAns.studentText.trim().length > 0));
+              let isAnswered = itemAns && (selectedKeys(itemAns).length || (itemAns.studentText && itemAns.studentText.trim().length > 0));
               let statusClass = '';
               if (i === idx) statusClass = 'current';
               else if (isAnswered) statusClass = 'answered-correct';
@@ -1968,7 +2058,7 @@
     const total = state.mock.questions.length;
     for (const q of state.mock.questions) {
       const a = state.mock.sessionAnswers[q.id];
-      if (a && (a.selected || (a.studentText && a.studentText.trim().length > 0))) {
+      if (a && (selectedKeys(a).length || (a.studentText && a.studentText.trim().length > 0))) {
         answered++;
       }
     }
@@ -2014,7 +2104,8 @@
       '2.2': { correct: 0, total: 0 },
       '2.3': { correct: 0, total: 0 },
       '3.1': { correct: 0, total: 0 },
-      '3.2': { correct: 0, total: 0 }
+      '3.2': { correct: 0, total: 0 },
+      '3.3': { correct: 0, total: 0 }
     };
 
     // Grade objective questions automatically, gather self-checks for subjective
@@ -2026,7 +2117,10 @@
 
       if (type === 'MCQ') {
         autoTotal++;
-        const isCorrect = ans.selected === q.answer;
+        const picked = selectedKeys(ans);
+        const isCorrect = q.multi
+          ? picked.length === (q.answerKeys || []).length && (q.answerKeys || []).every(k => picked.includes(k))
+          : ans.selected === q.answer;
         if (isCorrect) {
           autoScore++;
           breakdown.MCQ.correct++;
@@ -2037,7 +2131,7 @@
         }
       } else if (type === 'True/False') {
         autoTotal++;
-        const isCorrect = (ans.selected === 'True') === q.is_true;
+        const isCorrect = (ans.selected === 'True' || ans.selected === 'False') && ((ans.selected === 'True') === q.is_true);
         if (isCorrect) {
           autoScore++;
           breakdown['True/False'].correct++;
@@ -2157,7 +2251,8 @@
               { id: '2.2', title: SEC_22_TITLE },
               { id: '2.3', title: SEC_23_TITLE },
               { id: '3.1', title: SEC_31_TITLE },
-              { id: '3.2', title: SEC_32_TITLE }
+              { id: '3.2', title: SEC_32_TITLE },
+              { id: '3.3', title: SEC_33_TITLE }
             ]
               .filter(sec => secBreakdown[sec.id].total > 0)
               .map(sec => `
@@ -2319,6 +2414,9 @@
           </button>
           <button type="button" class="pill-option ${filter === '3.2' ? 'active' : ''}" data-filter="3.2">
             Section 3.2 (${mistakeIds.filter(id => id.startsWith('s32')).length})
+          </button>
+          <button type="button" class="pill-option ${filter === '3.3' ? 'active' : ''}" data-filter="3.3">
+            Section 3.3 (${mistakeIds.filter(id => id.startsWith('s33')).length})
           </button>
         </div>
 

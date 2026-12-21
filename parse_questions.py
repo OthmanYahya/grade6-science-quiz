@@ -3,7 +3,7 @@
 Master Parser script for Grade 6 Science Field Notebook:
 - Chapter 1: Sections 1.2 (Classifying Organisms) & 1.3 (Heredity and Inheritance)
 - Chapter 2: Sections 2.1-2.3
-- Chapter 3: Sections 3.1-3.2
+- Chapter 3: Sections 3.1-3.3
 Converts markdown files into questions.json and questions-data.js with full validation.
 """
 
@@ -19,6 +19,7 @@ CH2_2_MD = "Grade_6_Science_2.2_Immune_System_100_Exam_Practice_Questions.md"
 CH2_3_MD = "Grade_6_Science_2.3_Excretory_System_100_Exam_Practice_Questions.md"
 CH3_1_MD = "Grade_6_Science_3.1_Atoms_Elements_Molecules_100_Exam_Practice_Questions.md"
 CH3_2_MD = "Grade_6_Science_Chapter_3_Section_3.2_100_Questions.md"
+CH3_3_MD = "Grade_6_Science_Chapter_3_Section_3.3_100_Questions.md"
 OUTPUT_JSON = "questions.json"
 OUTPUT_JS = "questions-data.js"
 IMAGES_DIR = "images"
@@ -1041,6 +1042,176 @@ def parse_s32():
     )
 
 
+def parse_s33():
+    if not os.path.exists(CH3_3_MD):
+        print(f"Error: {CH3_3_MD} not found!", file=sys.stderr)
+        sys.exit(1)
+
+    with open(CH3_3_MD, "r", encoding="utf-8") as f:
+        text = f.read()
+
+    raw_blocks = [b for b in re.split(r"(?m)^###\s+(?=Q\d+)", text)
+                  if re.match(r"^Q\d+", b)]
+    if len(raw_blocks) != 100:
+        print(f"Warning: expected 100 blocks for Section 3.3, got {len(raw_blocks)}", file=sys.stderr)
+
+    tf_corrections = {
+        61: "A molecule is a compound only when it contains two or more different types of atoms bonded together; molecules such as H\u2082 and O\u2082 are elements.",
+        62: "Ozone (O\u2083) is an element, not a compound, because all three bonded atoms are oxygen.",
+        64: "A compound's properties are different from those of the elements that make it up; oxygen is a colorless gas, but compounds containing oxygen can be solids with different properties.",
+        66: "The tube collecting less gas contains oxygen (O\u2082); water breaks down into twice as much hydrogen gas as oxygen gas because each H\u2082O molecule has two hydrogen atoms and one oxygen atom.",
+        69: "A compound is made of two or more different types of atoms joined together in a fixed ratio by chemical bonds, not different molecules.",
+        71: "Air is a mixture of several gases, including nitrogen, oxygen, and carbon dioxide, not a single element.",
+        73: "Two compounds with the same simplified atom ratio can still be different compounds; for example, acetic acid (C\u2082H\u2084O\u2082) and glucose (C\u2086H\u2081\u2082O\u2086) both simplify to 1 C : 2 H : 1 O.",
+        75: "The compound sodium chloride (NaCl) has completely different properties from sodium and chlorine; it is a white, crystalline solid that is safe to eat in table salt.",
+        77: "The formula H\u2082O describes one water molecule; four separate water molecules are still written as H\u2082O, not H\u2088O\u2084.",
+        79: "In H\u2082O, the subscript 2 tells you there are two hydrogen atoms in one water molecule, not two water molecules.",
+    }
+
+    parsed = []
+
+    for b in raw_blocks:
+        b = b.strip()
+        header = b.split("\n", 1)[0].strip()
+        hm = re.match(r"^Q(\d+)\s+\*\(([^)]*)\)\*", header)
+        if not hm:
+            print(f"Warning: skipped unreadable Section 3.3 block: {header}", file=sys.stderr)
+            continue
+
+        qnum = int(hm.group(1))
+        body = b[len(header):].strip()
+        pre = body.split("<details>", 1)[0].strip()
+
+        def detail(label):
+            m = re.search(
+                r"<summary>" + re.escape(label) + r"[^<]*</summary>\s*(.*?)\s*</details>",
+                body, re.DOTALL
+            )
+            return m.group(1).strip() if m else ""
+
+        hint = detail("\U0001F4A1 Hint")
+        answer = detail("\u2705 Answer")
+        if_correct = detail("\U0001F389 If Correct")
+        if_wrong = detail("\U0001F6E0\uFE0F If Wrong")
+
+        image_obj = None
+        img_m = re.search(r"!\[(.*?)\]\((.*?)\)", pre)
+        if img_m:
+            alt, src = img_m.groups()
+            filename = os.path.basename(src.strip())
+            image_obj = {"src": f"images/{filename}", "alt": alt.strip()}
+            if not os.path.exists(os.path.join(IMAGES_DIR, filename)):
+                print(f"Warning: missing image for Section 3.3 Q{qnum}: {filename}", file=sys.stderr)
+            pre = pre.replace(img_m.group(0), "", 1).strip()
+
+        if not hint or not answer or not if_correct:
+            print(f"Warning: incomplete fields in Section 3.3 Q{qnum}", file=sys.stderr)
+
+        level = "Hard" if image_obj else "Medium"
+        item = {
+            "number": qnum,
+            "section": "3.3",
+            "section_title": "Compounds",
+            "lp": "LP1",
+            "level": level,
+            "hint": hint,
+            "explanation": if_correct,
+            "image": image_obj,
+            "table_markdown": None,
+            "table_html": None,
+        }
+
+        if 1 <= qnum <= 40:
+            options = []
+            for opt_k, opt_v in re.findall(r"(?m)^-\s*\*\*([A-E])\.\*\*\s*(.+?)\s*$", pre):
+                clean_v = opt_v.strip()
+                options.append({
+                    "key": opt_k,
+                    "text": clean_v,
+                    "html": inline_markdown_to_html(clean_v),
+                })
+            prompt = re.sub(r"(?m)^-\s*\*\*[A-E]\.\*\*.*$", "", pre)
+            prompt = re.sub(r"\n{3,}", "\n\n", prompt).strip()
+            plain_answer = re.sub(r"<[^>]+>", "", answer).strip()
+            first_part = re.split(r"\.\s", plain_answer, maxsplit=1)[0]
+            answer_keys = re.findall(r"\b([A-E])\b", first_part)
+            if not answer_keys:
+                print(f"Warning: could not read answer for Section 3.3 Q{qnum}", file=sys.stderr)
+                answer_keys = ["A"]
+            valid_keys = [o["key"] for o in options]
+            if len(options) not in (4, 5):
+                print(f"Warning: expected 4 or 5 options for Section 3.3 Q{qnum}, got {len(options)}", file=sys.stderr)
+            if any(k not in valid_keys for k in answer_keys):
+                print(f"Warning: answer {answer_keys} not among options for Section 3.3 Q{qnum}", file=sys.stderr)
+            is_multi = len(answer_keys) > 1
+            item.update({
+                "type": "MCQ",
+                "prompt": prompt,
+                "options": options,
+                "answer": ", ".join(answer_keys),
+                "answerKeys": answer_keys,
+                "multi": is_multi,
+            })
+
+        elif 41 <= qnum <= 60:
+            item.update({
+                "type": "Written",
+                "prompt": pre.strip(),
+                "model_answer": answer,
+            })
+
+        elif 61 <= qnum <= 80:
+            tf_m = re.search(r"\*\*True or False:\*\*\s*(.*)", pre, re.DOTALL)
+            stmt = tf_m.group(1).strip() if tf_m else pre.strip()
+            stmt = re.sub(r'^\*["\u201c](.*)["\u201d]\*$', r"\1", stmt, flags=re.DOTALL).strip()
+            plain_answer = re.sub(r"<[^>]+>", "", answer).strip()
+            is_true = plain_answer.upper().startswith("TRUE")
+            correction = None if is_true else tf_corrections.get(qnum, if_wrong)
+            item.update({
+                "type": "True/False",
+                "statement": stmt,
+                "is_true": is_true,
+                "raw_answer": ("TRUE" if is_true else f"FALSE \u2014 {correction}"),
+                "correction": correction,
+            })
+
+        else:
+            quote_lines = [re.sub(r"^>\s?", "", l) for l in pre.splitlines() if l.startswith(">")]
+            student_answer = "\n".join(quote_lines).strip()
+            question = "\n".join(l for l in pre.splitlines() if not l.startswith(">")).strip()
+            if not question:
+                question = "Identify the mistake and rewrite the statement so it is scientifically correct."
+            corr_m = re.search(r"<strong>Corrected version:</strong>\s*(.*)", answer, re.DOTALL)
+            if corr_m:
+                mistake = answer[:corr_m.start()].strip()
+                mistake = re.sub(r"(?:\s*<br\s*/?>\s*)+$", "", mistake).strip()
+                correct_answer = corr_m.group(1).strip()
+            else:
+                mistake = answer
+                correct_answer = ""
+            item.update({
+                "type": "Find the Mistake",
+                "student_answer": student_answer,
+                "student_table_flag": False,
+                "question": question,
+                "mistake": mistake,
+                "correct_answer": correct_answer,
+            })
+
+        parsed.append(item)
+
+    # Randomize the arrangement so question types are interleaved.
+    import random
+    rng = random.Random(733)
+    rng.shuffle(parsed)
+    for idx, q in enumerate(parsed):
+        q["orig_number"] = q["number"]
+        q["number"] = idx + 1
+        q["id"] = f"s33_q{idx + 1}"
+
+    return parsed
+
+
 def main():
     q_ch1 = parse_ch1()
     q_s21 = parse_s21()
@@ -1048,7 +1219,8 @@ def main():
     q_s23 = parse_s23()
     q_s31 = parse_s31()
     q_s32 = parse_s32()
-    all_questions = q_ch1 + q_s21 + q_s22 + q_s23 + q_s31 + q_s32
+    q_s33 = parse_s33()
+    all_questions = q_ch1 + q_s21 + q_s22 + q_s23 + q_s31 + q_s32 + q_s33
 
     for q in all_questions:
         img = q.get("image")
@@ -1068,6 +1240,7 @@ def main():
     print(f"  - Section 2.3 (The Excretory System): {len([q for q in all_questions if q['section'] == '2.3'])}")
     print(f"  - Section 3.1 (Atoms, Elements & Molecules): {len([q for q in all_questions if q['section'] == '3.1'])}")
     print(f"  - Section 3.2 (The Periodic Table): {len([q for q in all_questions if q['section'] == '3.2'])}")
+    print(f"  - Section 3.3 (Compounds): {len([q for q in all_questions if q['section'] == '3.3'])}")
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(all_questions, f, indent=2, ensure_ascii=False)

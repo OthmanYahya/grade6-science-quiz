@@ -17908,5 +17908,3087 @@
     "answer": "C",
     "orig_number": 85,
     "id": "s32_q100"
+  },
+  {
+    "number": 1,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Start with <code>3 C, 4 H, 4 O</code>. Subtract the atoms needed for <code>CH₄</code>, then subtract <code>CO₂</code>, and see what remains!",
+    "explanation": "WHOA — true chemist thinking! You didn't just build one molecule; you tracked every single atom like a scientist balancing a physical model kit (<code>1 CH₄ + 2 CO₂</code> uses <code>3 C, 4 H, 4 O</code> with zero waste)!",
+    "image": {
+      "src": "images/fig_24_build_compounds_kit.png",
+      "alt": "Overhead flat-lay of a clay molecular model kit with 3 black C balls, 4 white H balls, 4 red O balls, and wooden sticks",
+      "width": 920,
+      "height": 430
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "*Color key: **Black** = carbon (`C`), **White** = hydrogen (`H`), **Red** = oxygen (`O`).*\n\nYou are given the exact clay kit shown above: **3 black (`C`)**, **4 white (`H`)**, and **4 red (`O`)** balls, plus plenty of connecting sticks.\n\n1. Taking all balls back apart between builds, list the names and formulas of **at least 3 different compounds** you can build from this kit.\n2. **Simultaneous Challenge:** Can you build **1 methane (`CH₄`)** AND **1 carbon dioxide (`CO₂`)** **at the same time** without reusing any balls? Prove your answer using exact atom subtraction — and state what balls are left over (and whether they can build **one more** compound!).",
+    "model_answer": "<ol>\n<li><strong>Any 3 different compounds (built one at a time):</strong> Water (<code>H₂O</code>), hydrogen peroxide (<code>H₂O₂</code>), methane (<code>CH₄</code>), carbon dioxide (<code>CO₂</code>), carbon monoxide (<code>CO</code>), or acetic acid (<code>C₂H₄O₂</code>). <em>(Note: do NOT count <code>O₂</code> or <code>O₃</code> — those are elements, not compounds! And you do NOT have enough atoms for glucose <code>C₆H₁₂O₆</code>.)</em></li>\n<li><strong>Simultaneous build — YES!</strong>\n   <ul>\n   <li>Start: <code>3 C, 4 H, 4 O</code></li>\n   <li>Build <code>1 CH₄</code> (uses <code>1 C, 4 H</code>) → left: <code>2 C, 0 H, 4 O</code></li>\n   <li>Build <code>1 CO₂</code> (uses <code>1 C, 2 O</code>) → left: <strong><code>1 C, 0 H, 2 O</code></strong></li>\n   <li><strong>Bonus!</strong> Those leftover <code>1 C</code> and <code>2 O</code> balls are enough to build <strong>one more carbon dioxide (<code>CO₂</code>) molecule</strong> — leaving <strong>zero</strong> balls left over!</li>\n   </ul>\n</li>\n</ol>",
+    "orig_number": 55,
+    "id": "s33_q1"
+  },
+  {
+    "number": 2,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Remember the <code>HgO</code> lab! Which type of pure substance can be broken down into simpler substances?",
+    "explanation": "Spot on! Just like heating mercuric oxide (<code>HgO</code>) produces mercury and oxygen gas, breaking a pure solid down into two different simpler substances proves it is a <strong>compound</strong>, because elements cannot be broken down into simpler substances!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "If heating a pure unknown solid causes it to split into a dark deposit on the test tube and bubbles of rising gas, the original solid must be a **compound**, not an element.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 78,
+    "id": "s33_q2"
+  },
+  {
+    "number": 3,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Read <strong>one exact noun</strong> super carefully: <em>\"different <strong>molecules</strong>\"</em>! What are compounds actually built from?",
+    "explanation": "Eagle eyes! That single-word swap trips up SO many students. A compound is made of two or more different <strong>atoms</strong> (elements) joined together by chemical bonds — NOT different <em>molecules</em>!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "A compound is made of two or more different **molecules** joined together.",
+    "is_true": false,
+    "raw_answer": "FALSE — A compound is made of two or more different types of atoms joined together in a fixed ratio by chemical bonds, not different molecules.",
+    "correction": "A compound is made of two or more different types of atoms joined together in a fixed ratio by chemical bonds, not different molecules.",
+    "orig_number": 69,
+    "id": "s33_q3"
+  },
+  {
+    "number": 4,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Check two rules: (1) each subscript applies <em>only</em> to the symbol directly to its <strong>left</strong>, and (2) what does an invisible number after a symbol mean?",
+    "explanation": "Exactly right! Because there is only one nitrogen atom, the <code>1</code> is left out (<code>N</code>, not <code>N₁</code>). The subscript <code>2</code> sits right after <code>O</code>, so it counts <strong>only oxygen</strong> — giving 1 nitrogen atom and 2 oxygen atoms (nitrogen dioxide).",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Which description accurately matches the chemical formula **`NO₂`**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Two molecules of nitrogen joined to one atom of oxygen",
+        "html": "Two molecules of nitrogen joined to one atom of oxygen"
+      },
+      {
+        "key": "B",
+        "text": "One atom of nobelium (`No`) with a `2` showing two copies of the element",
+        "html": "One atom of nobelium (<code>No</code>) with a <code>2</code> showing two copies of the element"
+      },
+      {
+        "key": "C",
+        "text": "One molecule containing one nitrogen atom and two oxygen atoms, where the `1` after `N` is omitted",
+        "html": "One molecule containing one nitrogen atom and two oxygen atoms, where the <code>1</code> after <code>N</code> is omitted"
+      },
+      {
+        "key": "D",
+        "text": "Two atoms of nitrogen and two atoms of oxygen",
+        "html": "Two atoms of nitrogen and two atoms of oxygen"
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 14,
+    "id": "s33_q4"
+  },
+  {
+    "number": 5,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count the total red spheres on the left (<code>3 × 2</code>) and on the right (<code>2 × 3</code>). Also check: did any <em>new color</em> (new element) appear?",
+    "explanation": "Brilliant analysis! <code>3 × 2 = 6</code> oxygen atoms before, and <code>2 × 3 = 6</code> oxygen atoms after — no atoms were created, and no second element appeared. Both <code>O₂</code> and <code>O₃</code> are still the <strong>element oxygen</strong>, even though rearranging them into triplets creates that sharp post-storm odor!",
+    "image": {
+      "src": "images/fig_09_ozone_lightning_diagram.png",
+      "alt": "Diagram of a lightning bolt splitting three red O2 pairs into two red O3 triplets",
+      "width": 980,
+      "height": 480
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Red** = oxygen (`O`).*\n\nAfter a thunderstorm, people sometimes notice a sharp smell similar to chlorine. The diagram shows what happens when lightning cracks **3 oxygen molecules (`O₂`)** and rearranges them into **2 ozone molecules (`O₃`)**. Which statement is **TRUE**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both before and after the lightning strike, the substance is an element made of 6 oxygen atoms total, just arranged into different molecules.",
+        "html": "Both before and after the lightning strike, the substance is an element made of 6 oxygen atoms total, just arranged into different molecules."
+      },
+      {
+        "key": "B",
+        "text": "Lightning turned the element oxygen (`O₂`) into a compound called ozone (`O₃`).",
+        "html": "Lightning turned the element oxygen (<code>O₂</code>) into a compound called ozone (<code>O₃</code>)."
+      },
+      {
+        "key": "C",
+        "text": "Lightning created new oxygen atoms because `O₃` has a bigger subscript than `O₂`.",
+        "html": "Lightning created new oxygen atoms because <code>O₃</code> has a bigger subscript than <code>O₂</code>."
+      },
+      {
+        "key": "D",
+        "text": "Oxygen (`O₂`) and ozone (`O₃`) must have the exact same smell because both are made of oxygen.",
+        "html": "Oxygen (<code>O₂</code>) and ozone (<code>O₃</code>) must have the exact same smell because both are made of oxygen."
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 25,
+    "id": "s33_q5"
+  },
+  {
+    "number": 6,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Find the counts for <strong>1</strong> molecule first (<code>1 N</code>, <code>3 H</code>, <code>4</code> atoms total), and then multiply <em>every</em> count by <strong>4</strong>!",
+    "explanation": "Nailed it! Each <code>NH₃</code> molecule has <code>1 N + 3 H = 4</code> atoms total. Multiply by <code>4</code> molecules:\n<ul>\n<li>Nitrogen: <code>4 × 1 = 4</code></li>\n<li>Hydrogen: <code>4 × 3 = 12</code></li>\n<li>Total atoms: <code>4 + 12 = 16</code> (or <code>4 × 4 = 16</code>)!</li>\n</ul>",
+    "image": {
+      "src": "images/fig_12_ammonia_model.png",
+      "alt": "Glossy 3D ball-and-stick model of ammonia with 1 blue sphere and 3 white spheres",
+      "width": 640,
+      "height": 420
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Blue** = nitrogen (`N`), **White** = hydrogen (`H`).*\n\nThe model above shows **one molecule of ammonia (`NH₃`)**. If a container holds **4 separate ammonia molecules**, how many **hydrogen atoms** and how many **total atoms** are inside that container?",
+    "options": [
+      {
+        "key": "A",
+        "text": "3 hydrogen atoms; 16 total atoms",
+        "html": "3 hydrogen atoms; 16 total atoms"
+      },
+      {
+        "key": "B",
+        "text": "4 hydrogen atoms; 12 total atoms",
+        "html": "4 hydrogen atoms; 12 total atoms"
+      },
+      {
+        "key": "C",
+        "text": "12 hydrogen atoms; 13 total atoms",
+        "html": "12 hydrogen atoms; 13 total atoms"
+      },
+      {
+        "key": "D",
+        "text": "12 hydrogen atoms; 16 total atoms",
+        "html": "12 hydrogen atoms; 16 total atoms"
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 31,
+    "id": "s33_q6"
+  },
+  {
+    "number": 7,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count the <strong>white (<code>H</code>)</strong> spheres carefully — don't stop at the left carbon! Check the lower-right <strong>red (<code>O</code>)</strong> sphere too!",
+    "explanation": "CONGRATULATIONS — you beat Question 100! Counting every single atom carefully across the <em>entire</em> molecule (never skipping the one bonded to oxygen!) is real master-level chemistry observation!",
+    "image": {
+      "src": "images/fig_40_mistake_acetic_acid_count.png",
+      "alt": "3D ball-and-stick model of acetic acid (2 dark gray carbons, 2 red oxygens, 4 white hydrogens — including 1 H bonded to O) with wrong label Chemical Formula: C2H3O2",
+      "width": 900,
+      "height": 540
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "*Color key: **Dark gray** = carbon (`C`), **Red** = oxygen (`O`), **White** = hydrogen (`H`).*\n\n**Final Boss Challenge!** Inspect every single sphere and bond in the acetic acid model above and compare it to the formula printed underneath (`C₂H₃O₂`). Find the mistake, explain *how* the student probably made it, and write the correct formula (plus total atoms)!",
+    "mistake": "<strong>Mistake:</strong> The formula says <strong><code>C₂H₃O₂</code></strong> (only 3 hydrogen atoms), missing the <strong>4th hydrogen atom</strong> attached to the red oxygen atom on the right!<br><br>\n<strong>How it happened:</strong> The student likely counted only the 3 white spheres clustered around the left carbon and overlooked the 1 white sphere bonded to the oxygen atom.",
+    "correct_answer": "The correct chemical formula for acetic acid is <strong><code>C₂H₄O₂</code></strong> (<code>2 C + 4 H + 2 O =</code> <strong>8 atoms total</strong>).",
+    "orig_number": 100,
+    "id": "s33_q7"
+  },
+  {
+    "number": 8,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Remember the golden capitalization rule: a <strong>capital letter + lowercase letter</strong> is ONE element symbol; <strong>two capital letters</strong> side-by-side are TWO separate element symbols!",
+    "explanation": "Sharp precision! In chemistry, capitalization isn't just neat handwriting — changing <code>o</code> to <code>O</code> completely transforms a single element into a two-element compound!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "**Capitalization Detective!** Two pairs of chemical writings look almost identical — only a single letter changes from lowercase to uppercase:\n- Pair 1: **`Co`** vs. **`CO`**\n- Pair 2: **`No`** vs. **`NO`**\n\nFor **all four** items, state: (a) whether it is an **element** or a **compound**, and (b) which element(s) and how many atoms it represents.",
+    "model_answer": "<ul>\n<li><strong><code>Co</code></strong> — <strong>Element</strong> (cobalt): <strong>1</strong> atom of cobalt (single element symbol).</li>\n<li><strong><code>CO</code></strong> — <strong>Compound</strong> (carbon monoxide): <strong>1</strong> carbon atom + <strong>1</strong> oxygen atom (2 different elements, 2 atoms total).</li>\n<li><strong><code>No</code></strong> — <strong>Element</strong> (nobelium): <strong>1</strong> atom of nobelium (single element symbol).</li>\n<li><strong><code>NO</code></strong> — <strong>Compound</strong> (nitric oxide): <strong>1</strong> nitrogen atom + <strong>1</strong> oxygen atom (2 different elements, 2 atoms total).</li>\n</ul>",
+    "orig_number": 56,
+    "id": "s33_q8"
+  },
+  {
+    "number": 9,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Multiply <em>all three</em> subscripts in <code>C₆H₁₂O₆</code> by <strong>2</strong> (<code>C</code>, <code>H</code>, and <code>O</code>), then compare each number to <code>C₁₂H₂₂O₁₁</code>!",
+    "explanation": "What an awesome math-meets-science deduction! Doubling every subscript gives:\n<ul>\n<li><code>C</code>: <code>6 × 2 = 12</code> (matches <code>12</code>!)</li>\n<li><code>H</code>: <code>12 × 2 = 24</code> (sucrose only has <code>22</code> → <strong>2 fewer H</strong>!)</li>\n<li><code>O</code>: <code>6 × 2 = 12</code> (sucrose only has <code>11</code> → <strong>1 fewer O</strong>!)</li>\n</ul>\nNotice what <code>2 H + 1 O</code> is: one water molecule (<code>H₂O</code>)!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "A student looks at **glucose (`C₆H₁₂O₆`)** and **sucrose / table sugar (`C₁₂H₂₂O₁₁`)** and says: *\"I bet sucrose is literally two glucose molecules joined together, because `12` is double `6`!\"* Use math on the chemical formulas to evaluate this claim!",
+    "options": [
+      {
+        "key": "A",
+        "text": "**Correct!** Doubling `C₆H₁₂O₆` gives `C₁₂H₂₂O₁₁` exactly.",
+        "html": "<strong>Correct!</strong> Doubling <code>C₆H₁₂O₆</code> gives <code>C₁₂H₂₂O₁₁</code> exactly."
+      },
+      {
+        "key": "B",
+        "text": "**Incorrect!** Doubling glucose would give `C₁₂H₆O₆`.",
+        "html": "<strong>Incorrect!</strong> Doubling glucose would give <code>C₁₂H₆O₆</code>."
+      },
+      {
+        "key": "C",
+        "text": "**Incorrect!** Sucrose has twice as many *oxygen* atoms as glucose (`22` vs. `11`).",
+        "html": "<strong>Incorrect!</strong> Sucrose has twice as many <em>oxygen</em> atoms as glucose (<code>22</code> vs. <code>11</code>)."
+      },
+      {
+        "key": "D",
+        "text": "**Incorrect!** Doubling glucose would give `C₁₂H₂₄O₁₂`, which has **2 more hydrogen atoms and 1 more oxygen atom** than sucrose (`C₁₂H₂₂O₁₁`).",
+        "html": "<strong>Incorrect!</strong> Doubling glucose would give <code>C₁₂H₂₄O₁₂</code>, which has <strong>2 more hydrogen atoms and 1 more oxygen atom</strong> than sucrose (<code>C₁₂H₂₂O₁₁</code>)."
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 37,
+    "id": "s33_q9"
+  },
+  {
+    "number": 10,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Follow each branch carefully: atoms stick together by _______; <strong>one type</strong> of atom leads to _______; <strong>different types</strong> lead to _______; and how do scientists write both using symbols and numbers?",
+    "explanation": "Every link connects cleanly! Atoms join by <strong>chemical bonds</strong> → one type of atom = <strong>element</strong>, different types of atoms = <strong>compound</strong> → represented with symbols/numbers as a <strong>chemical formula</strong>!",
+    "image": {
+      "src": "images/fig_14_substance_flowchart.png",
+      "alt": "Textbook flowchart classifying a substance with blanks 1, 2, 3, and 4",
+      "width": 920,
+      "height": 535
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Look at the flowchart above. Which sequence correctly fills blanks **`[1]`, `[2]`, `[3]`, and `[4]`**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`[1]` chemical bonds, `[2]` element, `[3]` compound, `[4]` chemical formula",
+        "html": "<code>[1]</code> chemical bonds, <code>[2]</code> element, <code>[3]</code> compound, <code>[4]</code> chemical formula"
+      },
+      {
+        "key": "B",
+        "text": "`[1]` physical mixtures, `[2]` compound, `[3]` element, `[4]` chemical formula",
+        "html": "<code>[1]</code> physical mixtures, <code>[2]</code> compound, <code>[3]</code> element, <code>[4]</code> chemical formula"
+      },
+      {
+        "key": "C",
+        "text": "`[1]` chemical bonds, `[2]` compound, `[3]` element, `[4]` periodic table",
+        "html": "<code>[1]</code> chemical bonds, <code>[2]</code> compound, <code>[3]</code> element, <code>[4]</code> periodic table"
+      },
+      {
+        "key": "D",
+        "text": "`[1]` chemical formula, `[2]` element, `[3]` compound, `[4]` chemical bonds",
+        "html": "<code>[1]</code> chemical formula, <code>[2]</code> element, <code>[3]</code> compound, <code>[4]</code> chemical bonds"
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 35,
+    "id": "s33_q10"
+  },
+  {
+    "number": 11,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Test this claim against <strong>iron oxide / rust (<code>Fe₂O₃</code>)</strong> and <strong>sugar (<code>C₁₂H₂₂O₁₁</code>)</strong>!",
+    "explanation": "Brilliant test! Rust (<code>Fe₂O₃</code>) contains oxygen, yet it is an <strong>orange-brown brittle solid</strong> — neither colorless nor a gas! Sugar (<code>C₁₂H₂₂O₁₁</code>) contains 11 oxygen atoms per molecule, yet it is a <strong>white crystal solid</strong>! Compounds have completely different properties from their elements.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "If a compound contains oxygen, it will always share at least one property with oxygen gas (for example, being colorless or being a gas).",
+    "is_true": false,
+    "raw_answer": "FALSE — A compound's properties are different from those of the elements that make it up; oxygen is a colorless gas, but compounds containing oxygen can be solids with different properties.",
+    "correction": "A compound's properties are different from those of the elements that make it up; oxygen is a colorless gas, but compounds containing oxygen can be solids with different properties.",
+    "orig_number": 64,
+    "id": "s33_q11"
+  },
+  {
+    "number": 12,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Ask yourself: Does air contain just <em>one</em> kind of atom, and is <code>Ar</code> really air or a single element?",
+    "explanation": "Well done! Looking clear or invisible does not make a substance an element. Because air contains multiple different gases (elements like nitrogen and oxygen <em>and</em> compounds like carbon dioxide), it is neither a single element nor a single compound.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "A student writes on a worksheet: *\"Air is an element because you cannot see any parts in it, and we breathe it every day.\"* What is the **best** scientific reason this claim is wrong?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Air cannot be broken down into anything simpler, so it must be a compound.",
+        "html": "Air cannot be broken down into anything simpler, so it must be a compound."
+      },
+      {
+        "key": "B",
+        "text": "Air is listed in the periodic table under the symbol `Ar`.",
+        "html": "Air is listed in the periodic table under the symbol <code>Ar</code>."
+      },
+      {
+        "key": "C",
+        "text": "Air is made only of oxygen molecules (`O₂`).",
+        "html": "Air is made only of oxygen molecules (<code>O₂</code>)."
+      },
+      {
+        "key": "D",
+        "text": "Air is a mixture of several different gases — such as nitrogen, oxygen, and carbon dioxide — rather than one type of atom.",
+        "html": "Air is a mixture of several different gases — such as nitrogen, oxygen, and carbon dioxide — rather than one type of atom."
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 4,
+    "id": "s33_q12"
+  },
+  {
+    "number": 13,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Are those 3 molecules bonded together into one giant molecule, or are they <strong>3 separate</strong> water molecules?",
+    "explanation": "Spot on! This is one of the #1 errors in Grade 6 chemistry — and you nailed the exact distinction between <em>ratio inside one molecule</em> (<code>H₂O</code>) and <em>total atoms drawn</em> (<code>6 H + 3 O = 9</code>)!",
+    "image": {
+      "src": "images/fig_37_mistake_three_water_molecules.png",
+      "alt": "Magnified circular diagram showing 3 separate water molecules, with wrong label Formula: H6O3 underneath",
+      "width": 760,
+      "height": 560
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "*Color key: **Red** = oxygen (`O`), **White** = hydrogen (`H`).*\n\nLook carefully at the magnified diagram and the student's label underneath. Find the mistake and write the **correct formula** (plus explain what `6` and `3` actually represent!).",
+    "mistake": "<strong>Mistake:</strong> The student added up atoms across <strong>all 3 separate molecules</strong> and wrongly wrote the formula as <code>H₆O₃</code>.",
+    "correct_answer": "The chemical formula of water is <strong><code>H₂O</code></strong> (representing the fixed <code>2:1</code> ratio inside <strong>one molecule</strong>). Meanwhile, <code>6</code> hydrogen atoms and <code>3</code> oxygen atoms (9 atoms) are simply the <strong>total count across all 3 separate molecules</strong> shown in the drawing.",
+    "orig_number": 94,
+    "id": "s33_q13"
+  },
+  {
+    "number": 14,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Look right at the bottom box of Section 3.3's <strong>Substance Classification</strong> concept map!",
+    "explanation": "Spot on! Elements made of molecules (<code>O₂</code>, <code>O₃</code>, <code>H₂</code>) and compounds (<code>H₂O</code>, <code>CO₂</code>, <code>CH₄</code>) both use chemical symbols and subscripts in their <strong>chemical formulas</strong> — the difference is whether <strong>one</strong> element symbol appears or <strong>two or more different</strong> element symbols appear!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "Both **elements** (such as `O₂` and `H₂`) and **compounds** (such as `H₂O` and `CO₂`) can be represented using chemical symbols and subscripts.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 80,
+    "id": "s33_q14"
+  },
+  {
+    "number": 15,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Scan every single capital letter in <code>C₁₂H₂₂O₁₁</code> — is <strong><code>N</code></strong> there at all?",
+    "explanation": "Great catch! If a chemical symbol isn't written in the formula, there are <strong>0 atoms</strong> of that element — and every subscript counts <em>only</em> the element immediately to its left!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Reading:** *\"Sucrose has the chemical formula **`C₁₂H₂₂O₁₁`**. That means one molecule contains 12 carbon atoms, 22 hydrogen atoms, 11 oxygen atoms, and **11 nitrogen atoms** because `11` is at the end.\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake and write the correct atom breakdown.",
+    "mistake": "<strong>Mistake:</strong> The student invented <strong>11 nitrogen atoms</strong> even though the symbol for nitrogen (<strong><code>N</code></strong>) does <strong>not</strong> appear anywhere in <code>C₁₂H₂₂O₁₁</code>! (The <code>11</code> belongs only to oxygen, <code>O</code>.)",
+    "correct_answer": "One sucrose molecule contains <strong>12 carbon atoms, 22 hydrogen atoms, 11 oxygen atoms, and 0 nitrogen atoms</strong> (45 atoms total).",
+    "orig_number": 84,
+    "id": "s33_q15"
+  },
+  {
+    "number": 16,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think of gases in the air or after a thunderstorm that exist as molecules made of 2 or 3 atoms of the <em>exact same</em> element!",
+    "explanation": "Awesome scientific argument! You didn't just say \"wrong\" — you stated the real rule (subscripts count bonded atoms, <em>same</em> or <em>different</em>) and backed it up with exact counterexamples!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "A classmate declares: *\"Writing a subscript number after a symbol — like the `2` in `H₂O` — proves the substance is a compound! Elements never have subscripts.\"*\n\nWrite a clear, polite correction using **at least TWO specific examples from Section 3.3** to prove your classmate wrong.",
+    "model_answer": "That rule is incorrect. A subscript simply shows how many atoms of that element are joined together in a molecule — it can appear in an <strong>element</strong> whenever atoms of the <strong>same</strong> element bond together. For example:\n<ul>\n<li><strong>Oxygen gas (<code>O₂</code>)</strong> has a subscript <code>2</code>, yet it contains only oxygen atoms — so it is an element.</li>\n<li><strong>Ozone (<code>O₃</code>)</strong> has a subscript <code>3</code>, yet all three atoms are oxygen — so it is an element.</li>\n<li><em>(Also valid: <strong>Hydrogen gas, <code>H₂</code></strong> — two hydrogen atoms bonded together, still an element.)</em></li>\n</ul>\nA substance is a compound only when it contains <strong>two or more different element symbols</strong> bonded together (like <code>H₂O</code> or <code>CO₂</code>).",
+    "orig_number": 47,
+    "id": "s33_q16"
+  },
+  {
+    "number": 17,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Check every phrase in each quote — one word like <em>molecules</em>, <em>periodic table</em>, or <em>change its ratio</em> can turn a statement false!",
+    "explanation": "Maya nailed all four traits of a compound: (1) different elements/atoms, (2) joined by chemical bonds, (3) fixed ratios, and (4) able to be broken down into simpler substances!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Four students tried to explain what makes a substance a **compound**. Which student's statement is **completely accurate**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "**Maya:** \"A compound is made of atoms of two or more different elements joined in fixed ratios by chemical bonds, and it can be broken down into simpler substances.\"",
+        "html": "<strong>Maya:</strong> \"A compound is made of atoms of two or more different elements joined in fixed ratios by chemical bonds, and it can be broken down into simpler substances.\""
+      },
+      {
+        "key": "B",
+        "text": "**Sam:** \"A compound is made of two or more different molecules joined together, and it is listed in its own square on the periodic table.\"",
+        "html": "<strong>Sam:</strong> \"A compound is made of two or more different molecules joined together, and it is listed in its own square on the periodic table.\""
+      },
+      {
+        "key": "C",
+        "text": "**Lina:** \"A compound can change its atom ratio anytime and still stay the exact same compound.\"",
+        "html": "<strong>Lina:</strong> \"A compound can change its atom ratio anytime and still stay the exact same compound.\""
+      },
+      {
+        "key": "D",
+        "text": "**Tariq:** \"Any substance that can be written with a chemical symbol or number is automatically a compound.\"",
+        "html": "<strong>Tariq:</strong> \"Any substance that can be written with a chemical symbol or number is automatically a compound.\""
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 12,
+    "id": "s33_q17"
+  },
+  {
+    "number": 18,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Watch out for two traps at once: (1) check the exact chemical symbol for <strong>iron</strong> (it is NOT <code>Ir</code> or <code>I</code>), and (2) check which number sits right after <strong>oxygen (<code>O</code>)</strong>!",
+    "explanation": "Awesome precision! Iron is <code>Fe</code>, aluminum is <code>Al</code>, and oxygen is <code>O</code>. Each subscript sits to the lower right of <em>its own</em> element symbol: <code>2</code> after <code>Fe</code> (and <code>Al</code>), and <code>3</code> after <code>O</code>, giving <code>Fe₂O₃</code> and <code>Al₂O₃</code>.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "A chemistry notebook describes two different compounds:\n- **Compound 1:** contains **3 oxygen atoms** for every **2 iron atoms**\n- **Compound 2:** contains **3 oxygen atoms** for every **2 aluminum atoms**\n\nWhich pair of chemical formulas is written **correctly**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`Fe₂O₃` and `Al₂O₃`",
+        "html": "<code>Fe₂O₃</code> and <code>Al₂O₃</code>"
+      },
+      {
+        "key": "B",
+        "text": "`Ir₂O₃` and `Al₂O₃`",
+        "html": "<code>Ir₂O₃</code> and <code>Al₂O₃</code>"
+      },
+      {
+        "key": "C",
+        "text": "`Fe₃O₂` and `Al₃O₂`",
+        "html": "<code>Fe₃O₂</code> and <code>Al₃O₂</code>"
+      },
+      {
+        "key": "D",
+        "text": "`I₂O₃` and `Am₂O₃`",
+        "html": "<code>I₂O₃</code> and <code>Am₂O₃</code>"
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 7,
+    "id": "s33_q18"
+  },
+  {
+    "number": 19,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think about <strong>sugar</strong> and <strong>acetic acid (vinegar)</strong> — both contain carbon, hydrogen, and oxygen! Are they alike or totally different?",
+    "explanation": "Superb comprehension! Sugar (white sweet crystal) and acetic acid (colorless sour liquid) prove both <strong>B</strong> and <strong>D</strong>: the same elements (C, H, O) arranged differently produce completely different compounds. And <strong>E</strong> is the core definition of every compound.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Which of the following statements are **TRUE** about compounds? *(Select ALL that apply.)*",
+    "options": [
+      {
+        "key": "A",
+        "text": "All compounds that contain carbon must have similar properties to each other.",
+        "html": "All compounds that contain carbon must have similar properties to each other."
+      },
+      {
+        "key": "B",
+        "text": "Two different compounds can be made from the exact same elements combined in different ways.",
+        "html": "Two different compounds can be made from the exact same elements combined in different ways."
+      },
+      {
+        "key": "C",
+        "text": "The properties of a compound are the same as the properties of the elements that form it.",
+        "html": "The properties of a compound are the same as the properties of the elements that form it."
+      },
+      {
+        "key": "D",
+        "text": "Two different compounds made from the same elements have different properties.",
+        "html": "Two different compounds made from the same elements have different properties."
+      },
+      {
+        "key": "E",
+        "text": "Every compound contains atoms of at least two different elements joined by chemical bonds.",
+        "html": "Every compound contains atoms of at least two different elements joined by chemical bonds."
+      }
+    ],
+    "answer": "B, D, E",
+    "answerKeys": [
+      "B",
+      "D",
+      "E"
+    ],
+    "multi": true,
+    "orig_number": 9,
+    "id": "s33_q19"
+  },
+  {
+    "number": 20,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Compare <em>color</em>, <em>state of matter</em>, and <em>texture/shininess</em> across all three panels. Then ask: when atoms form chemical bonds, do they disappear or rearrange?",
+    "explanation": "Excellent full-sentence reasoning! You clearly contrasted concrete properties (color, shininess, brittleness, state) <em>and</em> explained the core rule: chemical bonding changes <strong>properties</strong> without erasing the underlying atoms.",
+    "image": {
+      "src": "images/fig_19_three_mystery_substances_table.png",
+      "alt": "Three studio photos labeled Substance P (shiny iron bar), Substance Q (orange-brown rust flakes), and Substance R (flask of colorless gas)",
+      "width": 1000,
+      "height": 368
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "**Substance P** is pure iron (`Fe`), **Substance R** is oxygen gas (`O₂`), and **Substance Q** is iron oxide / rust (`Fe₂O₃`), formed when iron and oxygen chemically combine.\n\n1. Describe **two specific ways** the properties of **Substance Q** differ from the properties of **Substance P** and **Substance R**.\n2. Explain whether **Substance Q** is still made of iron and oxygen atoms even though it looks nothing like either element.",
+    "model_answer": "<ol>\n<li><strong>Two property differences:</strong> (a) <em>Color/appearance:</em> Rust is <strong>orange-brown</strong>, whereas iron is shiny silver-gray and oxygen is colorless. (b) <em>Texture/state:</em> Rust is a <strong>brittle, crumbly solid</strong>, whereas iron is a hard, shiny solid and oxygen is an invisible gas.</li>\n<li><strong>Still made of Fe and O:</strong> <strong>Yes.</strong> Iron and oxygen atoms did not vanish — they joined together by <strong>chemical bonds</strong> in a fixed <code>2:3</code> ratio (<code>Fe₂O₃</code>). Chemical bonding creates a new compound whose properties differ completely from its starting elements.</li>\n</ol>",
+    "orig_number": 41,
+    "id": "s33_q20"
+  },
+  {
+    "number": 21,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Read the capital letters in both formulas for part 1, add every subscript in each formula carefully for part 2, and think about <em>counts and arrangement</em> for part 3!",
+    "explanation": "Super clear and complete! Checking both the math (<code>45</code> vs. <code>8</code>) and the concept (different ratios + different arrangements) shows true mastery of Section 3.3!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "Compare **sucrose (table sugar, `C₁₂H₂₂O₁₁`)** and **acetic acid (in vinegar, `C₂H₄O₂`)**.\n1. List the **elements** present in each compound.\n2. Calculate the **total number of atoms** in one molecule of each compound.\n3. Sucrose is a **white, sweet crystal**, while acetic acid is a **colorless, sour liquid**. Explain how **two substances made from the exact same elements** can be so different!",
+    "model_answer": "<ol>\n<li><strong>Elements:</strong> Both contain the exact same three elements: <strong>carbon (<code>C</code>), hydrogen (<code>H</code>), and oxygen (<code>O</code>)</strong>.</li>\n<li><strong>Total atoms per molecule:</strong>\n   <ul>\n   <li>Sucrose (<code>C₁₂H₂₂O₁₁</code>): <code>12 + 22 + 11 =</code> <strong>45 atoms</strong></li>\n   <li>Acetic acid (<code>C₂H₄O₂</code>): <code>2 + 4 + 2 =</code> <strong>8 atoms</strong></li>\n   </ul>\n</li>\n<li><strong>Why properties differ:</strong> Even though they contain the same three elements, sucrose and acetic acid combine those atoms in <strong>different numbers/ratios</strong> (<code>12:22:11</code> vs. <code>2:4:2</code>) and <strong>different molecular arrangements (organizations)</strong>. Different combinations and arrangements create completely different compounds with different properties.</li>\n</ol>",
+    "orig_number": 45,
+    "id": "s33_q21"
+  },
+  {
+    "number": 22,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Add <code>6 + 12 + 6</code>, and divide the subscripts of <em>both</em> formulas by their smallest subscript to compare their ratios!",
+    "explanation": "Wow — high-level chemistry reasoning! Both formulas use only <code>C</code>, <code>H</code>, and <code>O</code> (<strong>A</strong>). Adding <code>6 + 12 + 6 = 24</code> total atoms per glucose molecule (<strong>B</strong>). And dividing <code>C₂H₄O₂</code> by <code>2</code> gives <code>1:2:1</code>, while dividing <code>C₆H₁₂O₆</code> by <code>6</code> <em>also</em> gives <code>1:2:1</code> (<strong>D</strong>) — proving that even the same simplified ratio can form totally different compounds when molecule size and arrangement change!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Compare **glucose (`C₆H₁₂O₆`)** with **acetic acid (`C₂H₄O₂`)**. Which statements are **TRUE**? *(Select ALL that apply.)*",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both compounds are made of the same 3 elements: carbon, hydrogen, and oxygen.",
+        "html": "Both compounds are made of the same 3 elements: carbon, hydrogen, and oxygen."
+      },
+      {
+        "key": "B",
+        "text": "One molecule of glucose contains 24 atoms in total.",
+        "html": "One molecule of glucose contains 24 atoms in total."
+      },
+      {
+        "key": "C",
+        "text": "Glucose contains twice as many oxygen atoms as carbon atoms.",
+        "html": "Glucose contains twice as many oxygen atoms as carbon atoms."
+      },
+      {
+        "key": "D",
+        "text": "Both compounds have the exact same simplified atom ratio of `1 C : 2 H : 1 O`, even though they are different compounds.",
+        "html": "Both compounds have the exact same simplified atom ratio of <code>1 C : 2 H : 1 O</code>, even though they are different compounds."
+      },
+      {
+        "key": "E",
+        "text": "In `C₆H₁₂O₆`, the subscripts tell you there are 6 carbon molecules, 12 hydrogen molecules, and 6 oxygen molecules.",
+        "html": "In <code>C₆H₁₂O₆</code>, the subscripts tell you there are 6 carbon molecules, 12 hydrogen molecules, and 6 oxygen molecules."
+      }
+    ],
+    "answer": "A, B, D",
+    "answerKeys": [
+      "A",
+      "B",
+      "D"
+    ],
+    "multi": true,
+    "orig_number": 17,
+    "id": "s33_q22"
+  },
+  {
+    "number": 23,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Count how many <strong>CAPITAL letters</strong> appear in each formula! Every capital letter begins a new element symbol.",
+    "explanation": "Sharp detective work! Every formula in <strong>B</strong> has <strong>two different capital letters</strong>: <code>C</code> + <code>O</code> (carbon monoxide), <code>N</code> + <code>O</code> (nitric oxide), and <code>Na</code> + <code>Cl</code> (sodium chloride). That guarantees each one combines two different elements!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "In chemical symbols and formulas, **capitalization matters**. For example, `Co` is the single element cobalt, while `CO` is a compound of carbon and oxygen. Similarly, `No` is the single element nobelium, while `NO` is a compound of nitrogen and oxygen.\n\nWhich list contains **ONLY compounds**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`Co`, `NO`, `NaCl`",
+        "html": "<code>Co</code>, <code>NO</code>, <code>NaCl</code>"
+      },
+      {
+        "key": "B",
+        "text": "`CO`, `NO`, `NaCl`",
+        "html": "<code>CO</code>, <code>NO</code>, <code>NaCl</code>"
+      },
+      {
+        "key": "C",
+        "text": "`CO`, `No`, `O₂`",
+        "html": "<code>CO</code>, <code>No</code>, <code>O₂</code>"
+      },
+      {
+        "key": "D",
+        "text": "`Co`, `O₃`, `H₂O`",
+        "html": "<code>Co</code>, <code>O₃</code>, <code>H₂O</code>"
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 11,
+    "id": "s33_q23"
+  },
+  {
+    "number": 24,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count dark gray (<code>C</code>) and red (<code>O</code>) in each model. Remember: never write the number <code>1</code> as a subscript!",
+    "explanation": "Spot on! That single extra oxygen atom transforms <code>CO</code> (toxic carbon monoxide gas) into <code>CO₂</code> (carbon dioxide gas) — two totally different compounds!",
+    "image": {
+      "src": "images/fig_21_mystery_molecule_co2_vs_co.png",
+      "alt": "Side-by-side 3D models of Gas A (1 dark gray, 1 red) and Gas B (1 dark gray, 2 red)",
+      "width": 1000,
+      "height": 420
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "*Color key: **Dark gray** = carbon (`C`), **Red** = oxygen (`O`).*\n\nStudy **Gas A** and **Gas B** above.\n1. Write the **chemical formula** of **Gas A** and **Gas B** (follow the subscript-`1` rule!).\n2. State the **carbon-to-oxygen ratio** for each gas.\n3. Predict whether Gas A and Gas B have the **same** or **different** properties, and justify your answer.",
+    "model_answer": "<ol>\n<li><strong>Chemical formulas:</strong> Gas A = <strong><code>CO</code></strong> (carbon monoxide); Gas B = <strong><code>CO₂</code></strong> (carbon dioxide). <em>(The subscript <code>1</code> is omitted after <code>C</code> in both and after <code>O</code> in <code>CO</code>.)</em></li>\n<li><strong>Carbon-to-oxygen ratios:</strong> Gas A is <strong><code>1 : 1</code></strong>; Gas B is <strong><code>1 : 2</code></strong>.</li>\n<li><strong>Properties:</strong> They have <strong>different properties</strong> because they are two <strong>different compounds</strong>. Even though both contain only carbon and oxygen, their atoms are joined in different ratios, which produces different chemical compounds.</li>\n</ol>",
+    "orig_number": 46,
+    "id": "s33_q24"
+  },
+  {
+    "number": 25,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "In part 1, ask whether heating broke the powder into <em>simpler substances</em>. In part 2, split the formula <code>HgO</code> into its two element symbols!",
+    "explanation": "Awesome lab detective work! Just like electricity breaks down water (<code>H₂O</code>), <strong>heat</strong> can break down mercuric oxide (<code>HgO</code>) — proving in a totally different way that compounds can be decomposed into simpler substances!",
+    "image": {
+      "src": "images/fig_23_heating_unknown_solid_lab.png",
+      "alt": "Two-panel lab diagram labeled Before Heating (reddish-orange powder in test tube) and After Heating (flame, dark/silvery droplets on upper glass, gas bubbles collected over water)",
+      "width": 1000,
+      "height": 478
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "A scientist conducts the two-step lab shown above on an unknown **reddish-orange powder**.\n1. Based **only** on the visual evidence in the two panels, is the reddish-orange powder an **element** or a **compound**? Explain your reasoning.\n2. The scientist later confirms the powder's formula is **`HgO`** (mercuric oxide). Infer **what gas** bubbled into the inverted tube AND **what element** formed the dark/silvery droplets on the cooler upper glass wall.",
+    "model_answer": "<ol>\n<li><strong>Element or compound:</strong> It is a <strong>compound</strong>. Heating broke the single reddish-orange solid down into <strong>two different simpler substances</strong> (a dark/silvery deposit on the glass and a gas bubbling into the inverted tube). Elements cannot be broken down into simpler substances.</li>\n<li><strong>Products from <code>HgO</code>:</strong> The formula <code>HgO</code> contains mercury (<code>Hg</code>) and oxygen (<code>O</code>). The gas collected over water is <strong>oxygen (<code>O₂</code>)</strong>, and the dark/silvery droplets deposited on the tube wall are <strong>mercury (<code>Hg</code>)</strong>.</li>\n</ol>",
+    "orig_number": 52,
+    "id": "s33_q25"
+  },
+  {
+    "number": 26,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Simplify the subscripts of <strong>acetic acid (<code>C₂H₄O₂</code>)</strong> AND <strong>glucose (<code>C₆H₁₂O₆</code>)</strong>! Are vinegar and sugar the same substance?",
+    "explanation": "WHOA — impressive mastery! <strong>Acetic acid (<code>C₂H₄O₂</code>)</strong> divides by <code>2</code> to give <code>1:2:1</code>, and <strong>glucose (<code>C₆H₁₂O₆</code>)</strong> divides by <code>6</code> to <em>also</em> give <code>1:2:1</code> — yet one is a sour liquid (8 atoms/molecule) and the other is a sweet solid sugar (24 atoms/molecule)!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "If two compounds contain the exact same elements in the exact same **simplified atom ratio** (such as `1 C : 2 H : 1 O`), they **must** be the exact same compound.",
+    "is_true": false,
+    "raw_answer": "FALSE — Two compounds with the same simplified atom ratio can still be different compounds; for example, acetic acid (C₂H₄O₂) and glucose (C₆H₁₂O₆) both simplify to 1 C : 2 H : 1 O.",
+    "correction": "Two compounds with the same simplified atom ratio can still be different compounds; for example, acetic acid (C₂H₄O₂) and glucose (C₆H₁₂O₆) both simplify to 1 C : 2 H : 1 O.",
+    "orig_number": 73,
+    "id": "s33_q26"
+  },
+  {
+    "number": 27,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Count the capital letters for elements, and add <code>12 + 22 + 11</code> carefully!",
+    "explanation": "Accurate to the last digit! Three different elements: <strong>carbon (<code>C</code>)</strong>, <strong>hydrogen (<code>H</code>)</strong>, and <strong>oxygen (<code>O</code>)</strong>. Total atoms: <code>12 + 22 + 11 = 45</code> atoms in one sucrose molecule!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "The chemical formula for sucrose (`C₁₂H₂₂O₁₁`) tells you that one sucrose molecule contains **45 atoms** total, made from **3 different elements**.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 76,
+    "id": "s33_q27"
+  },
+  {
+    "number": 28,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Look at the <strong>vertical position</strong> of the numbers <code>2</code> and <code>3</code> relative to the letters <code>Al</code> and <code>O</code>!",
+    "explanation": "Sharp eye for detail! In science writing, <strong>subscripts</strong> sit <strong>low</strong> (lower right of the symbol) to show how many atoms are bonded; superscripts sit high and mean something completely different!",
+    "image": {
+      "src": "images/fig_35_mistake_formula_card_al2o3.png",
+      "alt": "Compound info card showing 2 silver-gray aluminum spheres and 3 red oxygen spheres with wrong formula Al^2O^3 written using superscripts",
+      "width": 800,
+      "height": 430
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "*Color key: **Silver-gray** = aluminum (`Al`), **Red** = oxygen (`O`).*\n\nThe atom counts on the card above are right (`2 Al` and `3 O`), **yet the chemical formula printed underneath has a formatting mistake!** Find it and fix it.",
+    "mistake": "<strong>Mistake:</strong> The numbers <code>2</code> and <code>3</code> are written as <strong>superscripts</strong> (<em>above</em> and to the right: <code>Al²O³</code>) instead of <strong>subscripts</strong> (<em>below</em> and to the right).",
+    "correct_answer": "Chemical formulas always use <strong>subscripts</strong> to show atom counts, so it must be written <strong><code>Al₂O₃</code></strong>.",
+    "orig_number": 88,
+    "id": "s33_q28"
+  },
+  {
+    "number": 29,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Check the word <em>\"molecule\"</em> twice, AND check <em>\"mixed together without chemical bonds\"</em>!",
+    "explanation": "Two-for-two! Catching <em>both</em> errors (atoms vs. molecules, AND bonded vs. unbonded) shows total mastery of how compounds work!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Notes:** *\"The subscripts in **`CH₄`** mean **1 carbon molecule and 4 hydrogen molecules** are mixed together without chemical bonds.\"*",
+    "student_table_flag": false,
+    "question": "This single sentence actually contains **TWO mistakes**! Find **both**, explain why each is wrong, and write the corrected sentence.",
+    "mistake": "<strong>Mistake 1:</strong> Subscripts count individual <strong>atoms</strong> inside one molecule — NOT separate <em>\"carbon molecules and hydrogen molecules.\"</em><br>\n<strong>Mistake 2:</strong> In a compound like methane (<code>CH₄</code>), atoms are <strong>joined together by chemical bonds</strong> in a fixed ratio — NOT merely mixed together without bonds.",
+    "correct_answer": "<em>\"The formula <strong><code>CH₄</code></strong> means <strong>1 carbon atom and 4 hydrogen atoms</strong> are <strong>joined together by chemical bonds</strong> in one methane molecule.\"</em>",
+    "orig_number": 89,
+    "id": "s33_q29"
+  },
+  {
+    "number": 30,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Recall the exact Section 3.3 rule for writing the number <strong><code>1</code></strong> in a chemical formula.",
+    "explanation": "Spot on! Whenever there is only <strong>1 atom</strong> of an element in a molecule, the subscript <code>1</code> is <strong>omitted</strong> — so <code>CO₂</code> means <code>1</code> carbon atom and <code>2</code> oxygen atoms (never <code>C₁O₂</code>).",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "In the chemical formula `CO₂`, leaving off a number after `C` tells you there is exactly one carbon atom in each molecule.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 67,
+    "id": "s33_q30"
+  },
+  {
+    "number": 31,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "In a fair scientific test, how many things should you change between the first trial and the test trial?",
+    "explanation": "Strong experimental thinking! To check if baking soda is needed, you change <strong>only one thing</strong> — remove the baking soda — and keep everything else identical. Comparing the bubbles in both cups shows directly what difference the baking soda makes.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "During the *Break Down Water* activity, a student dissolves one spoonful of baking soda in water and observes bubbles forming on the two paper clips connected to a 9-volt battery. Which step would **best** test whether the baking soda was necessary for the experiment?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Add two spoonfuls of baking soda instead of one and use a stronger battery.",
+        "html": "Add two spoonfuls of baking soda instead of one and use a stronger battery."
+      },
+      {
+        "key": "B",
+        "text": "Use plastic straws instead of metal paper clips, keeping the baking soda in the water.",
+        "html": "Use plastic straws instead of metal paper clips, keeping the baking soda in the water."
+      },
+      {
+        "key": "C",
+        "text": "Repeat the exact same setup with the same cup, water, paper clips, and battery, but **leave out** the baking soda.",
+        "html": "Repeat the exact same setup with the same cup, water, paper clips, and battery, but <strong>leave out</strong> the baking soda."
+      },
+      {
+        "key": "D",
+        "text": "Stir the water with the baking soda for twice as long before connecting the battery.",
+        "html": "Stir the water with the baking soda for twice as long before connecting the battery."
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 6,
+    "id": "s33_q31"
+  },
+  {
+    "number": 32,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Because <em>only</em> baking soda differed between the two setups, what does the dramatic difference in bubbles directly tell you?",
+    "explanation": "Textbook scientific reasoning! Changing just one variable (baking soda vs. no baking soda) gives clear evidence that baking soda is needed in this setup so the electric current can pass through the water and break it into hydrogen and oxygen gas bubbles.",
+    "image": {
+      "src": "images/fig_18_baking_soda_fair_test.png",
+      "alt": "Side-by-side comparison of Setup A (water with baking soda and many bubbles) and Setup B (plain water with no bubbles)",
+      "width": 1000,
+      "height": 500
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "A student ran the fair test shown above to evaluate the *Break Down Water* experiment. **Setup A** and **Setup B** used identical cups, identical amounts of water, identical 9-volt batteries, and identical paper clips — the **only** difference was adding baking soda to **Setup A**. Based on the results shown, what is the **best** conclusion?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Adding baking soda was necessary to help the electric current break down the water and produce visible gas bubbles.",
+        "html": "Adding baking soda was necessary to help the electric current break down the water and produce visible gas bubbles."
+      },
+      {
+        "key": "B",
+        "text": "Only the baking soda broke apart in Setup A; water itself cannot be broken down.",
+        "html": "Only the baking soda broke apart in Setup A; water itself cannot be broken down."
+      },
+      {
+        "key": "C",
+        "text": "Setup B failed because the battery ran out of electricity before the test started.",
+        "html": "Setup B failed because the battery ran out of electricity before the test started."
+      },
+      {
+        "key": "D",
+        "text": "Paper clips only make bubbles when dipped in salty or colored water.",
+        "html": "Paper clips only make bubbles when dipped in salty or colored water."
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 40,
+    "id": "s33_q32"
+  },
+  {
+    "number": 33,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Remember: an element's molecule is built from atoms that are all the <strong>exact same color</strong> (same element)!",
+    "explanation": "Nice work! Model C contains 3 bonded atoms, <strong>all oxygen</strong> (red), so it is the element <strong>ozone (<code>O₃</code>)</strong>. Models A (<code>CO₂</code>), B (<code>NO₂</code>), and D (<code>NO</code>) each bond two <em>different</em> elements together, so all three are compounds.",
+    "image": {
+      "src": "images/fig_07_four_mystery_molecules.png",
+      "alt": "2x2 grid of four mystery molecular models labeled A, B, C, and D",
+      "width": 1000,
+      "height": 620
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Dark gray** = carbon (`C`), **Blue** = nitrogen (`N`), **Red** = oxygen (`O`).*\n\nStudy the four 3D molecular models **A, B, C, and D** above. Which model shows an **element** (and **NOT** a compound)?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Model A (`1` dark gray + `2` red)",
+        "html": "Model A (<code>1</code> dark gray + <code>2</code> red)"
+      },
+      {
+        "key": "B",
+        "text": "Model B (`1` blue + `2` red)",
+        "html": "Model B (<code>1</code> blue + <code>2</code> red)"
+      },
+      {
+        "key": "C",
+        "text": "Model C (`3` red)",
+        "html": "Model C (<code>3</code> red)"
+      },
+      {
+        "key": "D",
+        "text": "Model D (`1` blue + `1` red)",
+        "html": "Model D (<code>1</code> blue + <code>1</code> red)"
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 19,
+    "id": "s33_q33"
+  },
+  {
+    "number": 34,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Compare both <strong>properties</strong> (taste, color, state) AND <strong>formulas</strong> (<code>C₁₂H₂₂O₁₁</code> vs. <code>C₂H₄O₂</code>)!",
+    "explanation": "Super clear! If acetic acid were just \"melted/liquid sugar,\" vinegar would taste sweet instead of sharply sour — different formulas and structures mean totally different compounds!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Claim:** *\"Both sugar (`C₁₂H₂₂O₁₁`) and acetic acid (`C₂H₄O₂`) are made of carbon, hydrogen, and oxygen — so acetic acid is really just **liquid sugar**!\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake and explain clearly why acetic acid is a completely different compound from sugar.",
+    "mistake": "<strong>Mistake:</strong> Calling acetic acid \"liquid sugar\" assumes that having the same three elements produces the same substance (just in a different state).",
+    "correct_answer": "Acetic acid and sugar are <strong>two completely different compounds</strong>. Even though both contain C, H, and O, their molecules have <strong>different numbers/ratios of atoms</strong> (<code>2:4:2</code> = 8 atoms vs. <code>12:22:11</code> = 45 atoms) and <strong>different arrangements</strong> — which gives acetic acid totally different properties (a colorless, <strong>sour</strong> liquid vs. sugar's white, <strong>sweet</strong> crystals)!",
+    "orig_number": 97,
+    "id": "s33_q34"
+  },
+  {
+    "number": 35,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Count <strong>how many things</strong> the student changed between Trial 1 and Trial 2!",
+    "explanation": "Awesome critique of experimental design! Spotting hidden extra variables is what separates real scientists from guessers!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Lab Report:** *\"To test whether baking soda was needed in the Break Down Water activity, I ran a second test using **half as much water, a stronger battery, and no baking soda**. Since the results changed, baking soda must have been the cause!\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake in this student's experiment and explain how to redesign the test properly.",
+    "mistake": "<strong>Mistake:</strong> The student changed <strong>three variables at once</strong> (amount of water, battery strength, AND baking soda), making it an <strong>unfair test</strong>. You cannot tell which change caused the results to change!",
+    "correct_answer": "Keep the amount of water, the battery strength, the cup, and the paper clips <strong>exactly the same</strong> as Trial 1 — change <strong>only one thing</strong>: leave out the baking soda.",
+    "orig_number": 92,
+    "id": "s33_q35"
+  },
+  {
+    "number": 36,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Compare the two-column <strong>Elements vs. Compounds</strong> table in Section 3.3!",
+    "explanation": "Right on! Only <strong>elements</strong> appear in the periodic table and cannot be broken down into simpler substances. <strong>Compounds</strong> are combinations of elements — not listed as their own squares — and <em>can</em> be broken down (like <code>H₂O</code> by electricity or <code>HgO</code> by heat).",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "Unlike elements, compounds do not have their own individual squares on the periodic table and can be broken down into simpler substances.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 74,
+    "id": "s33_q36"
+  },
+  {
+    "number": 37,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Compare the color and state/texture of rust with iron and with oxygen — does rust look shiny, gray, gaseous, or colorless?",
+    "explanation": "Exactly right! Iron is a shiny silver-gray solid, and oxygen is a colorless gas. When they chemically combine to form iron oxide (rust), the new compound is an <strong>orange-brown, brittle solid</strong> that resembles <em>neither</em> iron nor oxygen.",
+    "image": {
+      "src": "images/fig_03_rust_comparison_trio.png",
+      "alt": "Three-panel comparison of shiny iron bar, flask of colorless oxygen gas, and orange-brown rust powder",
+      "width": 1000,
+      "height": 368
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Look carefully at the three panels above showing iron (`Fe`), oxygen (`O₂`), and iron oxide (`Fe₂O₃`). What major rule about compounds does this comparison demonstrate?",
+    "options": [
+      {
+        "key": "A",
+        "text": "A compound keeps the color of its solid element and the texture of its gas element.",
+        "html": "A compound keeps the color of its solid element and the texture of its gas element."
+      },
+      {
+        "key": "B",
+        "text": "A compound always looks like an average halfway between the elements that form it.",
+        "html": "A compound always looks like an average halfway between the elements that form it."
+      },
+      {
+        "key": "C",
+        "text": "Whenever a shiny solid joins with a colorless gas, the result must be orange-brown.",
+        "html": "Whenever a shiny solid joins with a colorless gas, the result must be orange-brown."
+      },
+      {
+        "key": "D",
+        "text": "A compound has completely different properties from the elements that make it up.",
+        "html": "A compound has completely different properties from the elements that make it up."
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 8,
+    "id": "s33_q37"
+  },
+  {
+    "number": 38,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Are all atoms of carbon identical to one another? If yes, what <em>else</em> can be different between two molecules built from the same elements?",
+    "explanation": "Exactly right! All carbon, hydrogen, and oxygen atoms are the same building blocks, yet arranging them in <strong>different numbers and combinations</strong> creates completely distinct molecules — just like rearranging the same letters forms different words!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "**Ethanol** (a clear liquid found in hand sanitizer) and **acetic acid** (a sour liquid found in vinegar) are **both** made of the exact same three elements: **carbon, hydrogen, and oxygen**. Why do these two compounds have **different properties**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Their molecules combine those same elements in different numbers and arrangements.",
+        "html": "Their molecules combine those same elements in different numbers and arrangements."
+      },
+      {
+        "key": "B",
+        "text": "Ethanol uses a different kind of carbon atom than acetic acid does.",
+        "html": "Ethanol uses a different kind of carbon atom than acetic acid does."
+      },
+      {
+        "key": "C",
+        "text": "One is an element and the other is a compound.",
+        "html": "One is an element and the other is a compound."
+      },
+      {
+        "key": "D",
+        "text": "Compounds made of three elements can never have predictable chemical bonds.",
+        "html": "Compounds made of three elements can never have predictable chemical bonds."
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 21,
+    "id": "s33_q38"
+  },
+  {
+    "number": 39,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Separate what the <strong>formula</strong> tells you for sure from properties that you can <strong>never</strong> predict just by looking at the starting elements!",
+    "explanation": "Flawless thinking! The formula guarantees <code>X₂Y₃</code> combines two elements with chemical bonds (<strong>A</strong>), in a fixed <code>2:3</code> ratio (<strong>C</strong>), giving <code>2 + 3 = 5</code> atoms per unit (<strong>E</strong>). And you refused to guess its color/texture (<strong>B</strong>) or put a compound on the periodic table (<strong>D</strong>)!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Suppose a scientist combines a shiny silver solid element **`X`** and a pale green gas element **`Y`** to create a brand-new compound with the chemical formula **`X₂Y₃`**. Even without seeing `X₂Y₃`, which statements **MUST** be true? *(Select ALL that apply.)*",
+    "options": [
+      {
+        "key": "A",
+        "text": "`X₂Y₃` is a compound made of two different elements joined by chemical bonds.",
+        "html": "<code>X₂Y₃</code> is a compound made of two different elements joined by chemical bonds."
+      },
+      {
+        "key": "B",
+        "text": "`X₂Y₃` must be a shiny, pale green solid because it combines `X` and `Y`.",
+        "html": "<code>X₂Y₃</code> must be a shiny, pale green solid because it combines <code>X</code> and <code>Y</code>."
+      },
+      {
+        "key": "C",
+        "text": "For every 2 atoms of `X`, the compound contains 3 atoms of `Y`.",
+        "html": "For every 2 atoms of <code>X</code>, the compound contains 3 atoms of <code>Y</code>."
+      },
+      {
+        "key": "D",
+        "text": "`X₂Y₃` will now be added as a new square on the periodic table.",
+        "html": "<code>X₂Y₃</code> will now be added as a new square on the periodic table."
+      },
+      {
+        "key": "E",
+        "text": "Each formula unit of `X₂Y₃` contains 5 atoms total.",
+        "html": "Each formula unit of <code>X₂Y₃</code> contains 5 atoms total."
+      }
+    ],
+    "answer": "A, C, E",
+    "answerKeys": [
+      "A",
+      "C",
+      "E"
+    ],
+    "multi": true,
+    "orig_number": 34,
+    "id": "s33_q39"
+  },
+  {
+    "number": 40,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Count how many <strong>different element symbols</strong> (different capital letters!) appear inside each formula. Elements always have just <strong>one</strong>.",
+    "explanation": "Spot on! <code>He</code> exists as single atoms of one element; <code>H₂</code> exists as 2-atom molecules of one element; <code>O₃</code> exists as 3-atom molecules of one element. Single atom or molecule, having only <strong>one type of atom</strong> makes all three elements!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Which of the following substances are **elements** (and **NOT** compounds)? *(Select ALL that apply.)*",
+    "options": [
+      {
+        "key": "A",
+        "text": "`He` (helium)",
+        "html": "<code>He</code> (helium)"
+      },
+      {
+        "key": "B",
+        "text": "`H₂` (hydrogen gas)",
+        "html": "<code>H₂</code> (hydrogen gas)"
+      },
+      {
+        "key": "C",
+        "text": "`NO` (nitric oxide)",
+        "html": "<code>NO</code> (nitric oxide)"
+      },
+      {
+        "key": "D",
+        "text": "`O₃` (ozone)",
+        "html": "<code>O₃</code> (ozone)"
+      },
+      {
+        "key": "E",
+        "text": "`NaCl` (sodium chloride)",
+        "html": "<code>NaCl</code> (sodium chloride)"
+      }
+    ],
+    "answer": "A, B, D",
+    "answerKeys": [
+      "A",
+      "B",
+      "D"
+    ],
+    "multi": true,
+    "orig_number": 26,
+    "id": "s33_q40"
+  },
+  {
+    "number": 41,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "First make sure <em>both</em> substances in the pair are <strong>compounds</strong>, and then check that both use the <strong>exact same two elements</strong> with different numbers of atoms.",
+    "explanation": "Spot on! Both <code>H₂O</code> and <code>H₂O₂</code> are compounds built from only <strong>hydrogen (<code>H</code>) and oxygen (<code>O</code>)</strong> — the same \"letters.\" Changing the count from <code>2 H : 1 O</code> to <code>2 H : 2 O</code> creates two totally different compounds with very different properties.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Your textbook compares elements combining into compounds to **letters combining into words**. Which pair of substances best matches the idea of using the **exact same letters**, just in **different counts**, to form **two completely different words** (like `TO` and `TOO`)?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Water (`H₂O`) and hydrogen peroxide (`H₂O₂`)",
+        "html": "Water (<code>H₂O</code>) and hydrogen peroxide (<code>H₂O₂</code>)"
+      },
+      {
+        "key": "B",
+        "text": "Oxygen gas (`O₂`) and ozone (`O₃`)",
+        "html": "Oxygen gas (<code>O₂</code>) and ozone (<code>O₃</code>)"
+      },
+      {
+        "key": "C",
+        "text": "Iron (`Fe`) and iron oxide (`Fe₂O₃`)",
+        "html": "Iron (<code>Fe</code>) and iron oxide (<code>Fe₂O₃</code>)"
+      },
+      {
+        "key": "D",
+        "text": "Sodium chloride (`NaCl`) and silver chloride (`AgCl`)",
+        "html": "Sodium chloride (<code>NaCl</code>) and silver chloride (<code>AgCl</code>)"
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 3,
+    "id": "s33_q41"
+  },
+  {
+    "number": 42,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Compare <strong>sugar (<code>C₁₂H₂₂O₁₁</code>)</strong> and <strong>acetic acid (<code>C₂H₄O₂</code>)</strong> in your mind!",
+    "explanation": "Exactly right! Sugar (<code>C₁₂H₂₂O₁₁</code>) is a <strong>white, sweet solid crystal</strong>, while acetic acid (<code>C₂H₄O₂</code>, in vinegar) is a <strong>colorless, sour liquid</strong> — yet <em>both</em> contain only carbon, hydrogen, and oxygen! Different numbers and arrangements create totally different properties.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "Two different compounds can contain the exact same elements and still have completely different colors, tastes, and states of matter.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 63,
+    "id": "s33_q42"
+  },
+  {
+    "number": 43,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Place each number <strong>below and to the right</strong> (as a subscript) of its own symbol — and check what happens whenever the atom count equals <strong>1</strong>!",
+    "explanation": "Flawless formula writing! Remember capitalization too: <strong><code>Al</code></strong> (capital A, lowercase l), <strong><code>Ag</code></strong> (capital A, lowercase g), and <strong><code>Cl</code></strong> (capital C, lowercase l) — never <code>AL</code>, <code>AG</code>, or <code>CL</code>!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "Write the **chemical formula** for each compound below and explain **every step** you used (symbol choice, subscript position, and the subscript-`1` rule):\n1. **Aluminum oxide:** contains **2 aluminum atoms** (`Al`) and **3 oxygen atoms** (`O`).\n2. **Silver chloride:** contains **1 silver atom** (`Ag`) and **1 chlorine atom** (`Cl`).",
+    "model_answer": "<ol>\n<li><strong>Aluminum oxide — <code>Al₂O₃</code>:</strong> Write the chemical symbols <code>Al</code> and <code>O</code>. Because there are 2 aluminum atoms, write subscript <code>2</code> directly to the lower right of <code>Al</code>. Because there are 3 oxygen atoms, write subscript <code>3</code> directly to the lower right of <code>O</code>.</li>\n<li><strong>Silver chloride — <code>AgCl</code>:</strong> Write the chemical symbols <code>Ag</code> and <code>Cl</code>. Because there is only <strong>1</strong> atom of silver and <strong>1</strong> atom of chlorine, <strong>omit the number <code>1</code></strong> after both symbols — never write <code>Ag₁Cl₁</code>.</li>\n</ol>",
+    "orig_number": 48,
+    "id": "s33_q43"
+  },
+  {
+    "number": 44,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count dark gray (<code>C</code>) and red (<code>O</code>) spheres, then check <em>which letter</em> the subscript <strong><code>2</code></strong> is sitting right after in the caption!",
+    "explanation": "Eagle eyes! A subscript <strong>always</strong> counts the element directly to its <strong>left</strong> — so moving <code>2</code> one letter to the left turns carbon dioxide (<code>CO₂</code>) into a completely wrong formula (<code>C₂O</code>)!",
+    "image": {
+      "src": "images/fig_34_mistake_co2_model_label.png",
+      "alt": "3D space-filling model showing 1 dark gray carbon sphere bonded to 2 red oxygen spheres, with wrong caption C2O",
+      "width": 700,
+      "height": 430
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "*Color key: **Dark gray** = carbon (`C`), **Red** = oxygen (`O`).*\n\nCompare the 3D model carefully with the caption printed underneath it. Find the mistake and fix it!",
+    "mistake": "<strong>Mistake:</strong> The subscript <strong><code>2</code></strong> was placed after <strong><code>C</code></strong> instead of after <strong><code>O</code></strong>, writing <code>C₂O</code> (which would mean 2 carbons + 1 oxygen!).",
+    "correct_answer": "The model shows <strong>1 carbon</strong> and <strong>2 oxygens</strong>, so the correct formula is <strong><code>CO₂</code></strong> (carbon dioxide).",
+    "orig_number": 85,
+    "id": "s33_q44"
+  },
+  {
+    "number": 45,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Does real rust on an old bicycle or car look shiny, colorless, or flexible?",
+    "explanation": "Spot on! Real-world observation (an orange-brown rusty car!) instantly disproves the \"mixed properties\" myth and reinforces one of Section 3.3's core laws!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Explanation:** *\"Iron is a shiny solid metal and oxygen is a colorless gas. Therefore, when they combine to form rust (`Fe₂O₃`), rust must be a **shiny, colorless, flexible solid** that mixes both elements' properties.\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake and write a scientifically accurate comparison of iron, oxygen, and rust.",
+    "mistake": "<strong>Mistake:</strong> The student assumed a compound <strong>mixes or keeps</strong> the properties of the elements that form it.",
+    "correct_answer": "The properties of a compound are <strong>different</strong> from the properties of its elements. When shiny solid iron and colorless oxygen gas combine, they form iron oxide (rust) — an <strong>orange-brown, brittle compound</strong> that resembles neither iron nor oxygen.",
+    "orig_number": 86,
+    "id": "s33_q45"
+  },
+  {
+    "number": 46,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Look past the total count (<code>2</code> atoms each) and compare the <em>kinds</em> of atoms inside each pair.",
+    "explanation": "Crisp, textbook-perfect contrast! You used both required terms accurately and showed why being a \"2-atom molecule\" does <em>not</em> automatically make a substance a compound.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "Both **oxygen gas (`O₂`)** and **nitric oxide (`NO`)** are made of **exactly two atoms joined together by chemical bonds**. Explain why one is classified as an **element** while the other is classified as a **compound**. Be sure to use the phrases *\"types of atoms\"* and *\"chemical bonds\"* in your answer.",
+    "model_answer": "Although both molecules contain two atoms joined by <strong>chemical bonds</strong>, <strong>oxygen gas (<code>O₂</code>)</strong> is made of only <strong>one type of atom</strong> (two oxygen atoms), so it is an <strong>element</strong>. <strong>Nitric oxide (<code>NO</code>)</strong> is made of two <strong>different types of atoms</strong> (one nitrogen atom and one oxygen atom) joined in a fixed <code>1:1</code> ratio, so it is a <strong>compound</strong>.",
+    "orig_number": 42,
+    "id": "s33_q46"
+  },
+  {
+    "number": 47,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Compare the number of hydrogen atoms vs. oxygen atoms in <code>H₂O</code> — does the <em>volume</em> of gas collected depend on atom <strong>count ratio</strong> or atom size?",
+    "explanation": "Super catch! In water (<code>H₂O</code>), there are <strong>twice as many hydrogen atoms</strong> as oxygen atoms (<code>2:1</code>), so <strong>twice as much hydrogen gas</strong> forms! The tube with <strong>MORE</strong> gas is hydrogen (<code>H₂</code>), and the tube with <strong>LESS</strong> gas is oxygen (<code>O₂</code>).",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "During the electrolysis of water (`H₂O`), the tube collecting **less** gas must contain hydrogen (`H₂`) because hydrogen atoms are smaller than oxygen atoms.",
+    "is_true": false,
+    "raw_answer": "FALSE — The tube collecting less gas contains oxygen (O₂); water breaks down into twice as much hydrogen gas as oxygen gas because each H₂O molecule has two hydrogen atoms and one oxygen atom.",
+    "correction": "The tube collecting less gas contains oxygen (O₂); water breaks down into twice as much hydrogen gas as oxygen gas because each H₂O molecule has two hydrogen atoms and one oxygen atom.",
+    "orig_number": 66,
+    "id": "s33_q47"
+  },
+  {
+    "number": 48,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "What is the official rule when the number of atoms of an element in a chemical formula equals <strong><code>1</code></strong>?",
+    "explanation": "Clean and exact! Writing the symbol itself (<code>C</code>, <code>O</code>, <code>N</code>, <code>Na</code>, <code>Cl</code>) already means \"1 atom,\" so scientists always omit the subscript <code>1</code>!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Homework:** *\"I wrote carbon dioxide as **`C₁O₂`** and water as **`H₂O₁`** so nobody ever forgets there is 1 carbon atom and 1 oxygen atom!\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake according to Section 3.3's formula-writing rules, and rewrite both formulas properly.",
+    "mistake": "<strong>Mistake:</strong> Writing the subscript <strong><code>1</code></strong> (in <code>C₁O₂</code> and <code>H₂O₁</code>). In chemical formulas, whenever the number of atoms of an element is <strong>one</strong>, the number <code>1</code> is <strong>omitted</strong> (left out).",
+    "correct_answer": "Carbon dioxide is <strong><code>CO₂</code></strong> and water is <strong><code>H₂O</code></strong>.",
+    "orig_number": 95,
+    "id": "s33_q48"
+  },
+  {
+    "number": 49,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "The atom counts (<code>1 N</code> and <code>3 H</code>) match the model — so check the <strong>formula-writing rule</strong> for that number right after <code>N</code>!",
+    "explanation": "Hawk-eyed precision! Spotting an unnecessary <code>1</code> right inside a slick diagram is a great test-taking skill!",
+    "image": {
+      "src": "images/fig_38_mistake_ammonia_key.png",
+      "alt": "3D ball-and-stick model of ammonia (1 blue sphere bonded to 3 white spheres) with wrong label Ammonia: N1H3 underneath",
+      "width": 700,
+      "height": 470
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "*Color key: **Blue** = nitrogen (`N`), **White** = hydrogen (`H`).*\n\nInspect the model **and** the label box carefully! Find the mistake and rewrite the label correctly.",
+    "mistake": "<strong>Mistake:</strong> The label includes the subscript <strong><code>1</code></strong> after <code>N</code> (writing <code>N₁H₃</code>). When an element has only <strong>1 atom</strong> in a molecule, the subscript <code>1</code> must be <strong>omitted</strong>.",
+    "correct_answer": "<strong><code>Ammonia: NH₃</code></strong>",
+    "orig_number": 96,
+    "id": "s33_q49"
+  },
+  {
+    "number": 50,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Can two atoms of the <em>exact same</em> element bond together to form a molecule?",
+    "explanation": "Sharp thinking! <strong>All compounds</strong> (made of molecules) are made of <em>different</em> elements, but <strong>not every molecule is a compound</strong>. Molecules such as <strong>hydrogen (<code>H₂</code>)</strong>, <strong>oxygen (<code>O₂</code>)</strong>, and <strong>ozone (<code>O₃</code>)</strong> bond identical atoms together, so they are <strong>elements</strong>, not compounds!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "Every molecule in nature is a compound because it contains two or more atoms bonded together.",
+    "is_true": false,
+    "raw_answer": "FALSE — A molecule is a compound only when it contains two or more different types of atoms bonded together; molecules such as H₂ and O₂ are elements.",
+    "correction": "A molecule is a compound only when it contains two or more different types of atoms bonded together; molecules such as H₂ and O₂ are elements.",
+    "orig_number": 61,
+    "id": "s33_q50"
+  },
+  {
+    "number": 51,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think of two separate checklists for each substance: <em>(1) Is it a single atom or a molecule? (2) Is it made of ONE type of atom or DIFFERENT types?</em>",
+    "explanation": "Master-level organization! You cleanly separated <strong>atom vs. molecule</strong> from <strong>element vs. compound</strong> — the two biggest ideas kids mix up in all of Chapter 3, Section 3!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "Consider three substances: **neon (`Ne`)**, **ozone (`O₃`)**, and **water (`H₂O`)**.\n1. Give **one similarity** and **one difference** between **neon (`Ne`)** and **ozone (`O₃`)**.\n2. Give **one similarity** and **one difference** between **ozone (`O₃`)** and **water (`H₂O`)**.",
+    "model_answer": "<ol>\n<li><strong>Neon (<code>Ne</code>) vs. Ozone (<code>O₃</code>):</strong>\n   <ul>\n   <li><em>Similarity:</em> Both are <strong>elements</strong> (each is made of only one type of atom, cannot be broken down into simpler substances, and represents an element from the periodic table).</li>\n   <li><em>Difference:</em> Neon exists naturally as <strong>single atoms</strong> (not bonded), whereas ozone exists as <strong>molecules</strong> of 3 oxygen atoms joined by chemical bonds.</li>\n   </ul>\n</li>\n<li><strong>Ozone (<code>O₃</code>) vs. Water (<code>H₂O</code>):</strong>\n   <ul>\n   <li><em>Similarity:</em> Both are <strong>molecules made of 3 atoms</strong> joined by chemical bonds.</li>\n   <li><em>Difference:</em> Ozone is an <strong>element</strong> (all 3 atoms are oxygen), whereas water is a <strong>compound</strong> (2 different elements: hydrogen and oxygen).</li>\n   </ul>\n</li>\n</ol>",
+    "orig_number": 53,
+    "id": "s33_q51"
+  },
+  {
+    "number": 52,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Think about iron oxide (rust) as well as sugar and vinegar — do compounds ever keep the color of the starting element as a \"faint trace\"?",
+    "explanation": "Crystal-clear reasoning! Sugar is actually packed with carbon (<code>12</code> carbon atoms per molecule!), yet it is a bright white crystal — not \"faintly gray.\" Chemical bonding produces brand-new substances whose properties do <strong>not</strong> resemble their elements at all.",
+    "image": {
+      "src": "images/fig_08_graphite_sugar_vinegar.png",
+      "alt": "Three-panel studio photo of black graphite pencil tip, white sugar crystals, and colorless vinegar bottle",
+      "width": 1000,
+      "height": 378
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "A student stares at the three photos above and says: *\"Both sugar and vinegar contain carbon — and graphite is a dark gray, soft form of carbon! So sugar and vinegar must be slightly dark and soft too.\"* Which reply **best** corrects this misconception?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Sugar and vinegar contain a tiny trace of carbon, so their darkness is simply too faint for human eyes to see.",
+        "html": "Sugar and vinegar contain a tiny trace of carbon, so their darkness is simply too faint for human eyes to see."
+      },
+      {
+        "key": "B",
+        "text": "Only solids containing carbon stay dark, while liquids like vinegar turn colorless.",
+        "html": "Only solids containing carbon stay dark, while liquids like vinegar turn colorless."
+      },
+      {
+        "key": "C",
+        "text": "Graphite is actually made of hydrogen and oxygen, not carbon.",
+        "html": "Graphite is actually made of hydrogen and oxygen, not carbon."
+      },
+      {
+        "key": "D",
+        "text": "When elements chemically bond into a compound, the new compound has its own properties that are completely different from the elements inside it.",
+        "html": "When elements chemically bond into a compound, the new compound has its own properties that are completely different from the elements inside it."
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 22,
+    "id": "s33_q52"
+  },
+  {
+    "number": 53,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Look at the <strong>color</strong> of all three spheres — how many different element types do you see?",
+    "explanation": "You didn't fall for the 3-atom trap! All three spheres are <strong>red (oxygen)</strong> — only one type of atom — so ozone (<code>O₃</code>) is an <strong>element</strong>, NOT a compound!",
+    "image": {
+      "src": "images/fig_27_ozone_model_tf.png",
+      "alt": "3D space-filling model of ozone showing 3 identical red spheres bonded in a bent shape",
+      "width": 620,
+      "height": 410
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "The molecule shown above (`O₃`) is a compound because it contains three atoms joined together by chemical bonds.",
+    "is_true": false,
+    "raw_answer": "FALSE — Ozone (O₃) is an element, not a compound, because all three bonded atoms are oxygen.",
+    "correction": "Ozone (O₃) is an element, not a compound, because all three bonded atoms are oxygen.",
+    "orig_number": 62,
+    "id": "s33_q53"
+  },
+  {
+    "number": 54,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Count the <em>total</em> atoms (remember every invisible <code>1</code>!) inside <strong>each</strong> formula first, then compare the pair sums.",
+    "explanation": "Super counting skills! <code>CH₄</code> has <code>1 + 4 = 5</code> atoms (1 carbon + 4 hydrogen), and <code>Fe₂O₃</code> has <code>2 + 3 = 5</code> atoms (2 iron + 3 oxygen). Same total count (<code>5</code>), completely different elements and compounds!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Which pair shows **two completely different compounds** that happen to contain the **exact same total number of atoms** per molecule/formula unit?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Water (`H₂O`) and hydrogen peroxide (`H₂O₂`)",
+        "html": "Water (<code>H₂O</code>) and hydrogen peroxide (<code>H₂O₂</code>)"
+      },
+      {
+        "key": "B",
+        "text": "Methane (`CH₄`) and iron oxide (`Fe₂O₃`)",
+        "html": "Methane (<code>CH₄</code>) and iron oxide (<code>Fe₂O₃</code>)"
+      },
+      {
+        "key": "C",
+        "text": "Ammonia (`NH₃`) and nitrogen dioxide (`NO₂`)",
+        "html": "Ammonia (<code>NH₃</code>) and nitrogen dioxide (<code>NO₂</code>)"
+      },
+      {
+        "key": "D",
+        "text": "Sodium chloride (`NaCl`) and carbon dioxide (`CO₂`)",
+        "html": "Sodium chloride (<code>NaCl</code>) and carbon dioxide (<code>CO₂</code>)"
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 24,
+    "id": "s33_q54"
+  },
+  {
+    "number": 55,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Ask: How many groups of <strong><code>2</code> iron atoms</strong> fit inside <strong><code>12</code> iron atoms</strong>? Multiply the number of groups by <strong><code>3</code> oxygen atoms</strong>!",
+    "explanation": "Perfect ratio scaling! <code>12 ÷ 2 = 6</code> units of <code>Fe₂O₃</code>. Each unit has <code>3</code> oxygen atoms, so <code>6 × 3 = 18</code> oxygen atoms! Check the ratio: <code>12 : 18</code> simplifies right back to <code>2 : 3</code>!",
+    "image": {
+      "src": "images/fig_16_iron_oxide_molecule_ratio.png",
+      "alt": "Ratio diagram of 2 steel-gray iron spheres and 3 red oxygen spheres above a dish of orange-brown rust",
+      "width": 800,
+      "height": 420
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Steel gray** = iron (`Fe`), **Red** = oxygen (`O`).*\n\nThe diagram shows the fixed `2 : 3` ratio of iron to oxygen in rust (`Fe₂O₃`). Suppose a flake of rust contains **12 iron atoms**. How many **oxygen atoms** are chemically bonded to them in that flake?",
+    "options": [
+      {
+        "key": "A",
+        "text": "13 oxygen atoms",
+        "html": "13 oxygen atoms"
+      },
+      {
+        "key": "B",
+        "text": "18 oxygen atoms",
+        "html": "18 oxygen atoms"
+      },
+      {
+        "key": "C",
+        "text": "15 oxygen atoms",
+        "html": "15 oxygen atoms"
+      },
+      {
+        "key": "D",
+        "text": "8 oxygen atoms",
+        "html": "8 oxygen atoms"
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 38,
+    "id": "s33_q55"
+  },
+  {
+    "number": 56,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Look directly at the zoomed-in molecule — how many water molecules are shown, and what are there <strong>2</strong> of inside it?",
+    "explanation": "Exact reading! The subscript <code>2</code> sits right after <strong><code>H</code></strong>, so it tells you there are <strong>2 hydrogen atoms</strong> (the two white spheres) bonded to <strong>1 oxygen atom</strong> (the red sphere) inside <strong>one</strong> water molecule — NOT two water molecules!",
+    "image": {
+      "src": "images/fig_32_water_model_atom_size_tf.png",
+      "alt": "3D space-filling model of water (1 larger red sphere bonded to 2 smaller white spheres) zoomed out from a glass of clear liquid water",
+      "width": 780,
+      "height": 440
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "In the chemical formula for water (`H₂O`), the subscript **`2`** tells you that **two water molecules** are joined together.",
+    "is_true": false,
+    "raw_answer": "FALSE — In H₂O, the subscript 2 tells you there are two hydrogen atoms in one water molecule, not two water molecules.",
+    "correction": "In H₂O, the subscript 2 tells you there are two hydrogen atoms in one water molecule, not two water molecules.",
+    "orig_number": 79,
+    "id": "s33_q56"
+  },
+  {
+    "number": 57,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Subtract the subscript of <code>O</code> from the subscript of <code>H</code>. Then check whether the chemical symbol for nitrogen (<code>N</code>) appears anywhere in the formula!",
+    "explanation": "Perfect reading and math! One sucrose molecule has <code>22</code> hydrogen atoms and <code>11</code> oxygen atoms, so <code>22 − 11 = 11</code> more hydrogen atoms than oxygen atoms. And because the symbol <strong><code>N</code></strong> does not appear anywhere in <code>C₁₂H₂₂O₁₁</code>, there are <strong>0 nitrogen atoms</strong>.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Table sugar is made of **sucrose** molecules, with the chemical formula **`C₁₂H₂₂O₁₁`**. How many **more** hydrogen atoms than oxygen atoms are in **one** molecule of sucrose, and how many **nitrogen** atoms does it contain?",
+    "options": [
+      {
+        "key": "A",
+        "text": "10 more hydrogen atoms; 0 nitrogen atoms",
+        "html": "10 more hydrogen atoms; 0 nitrogen atoms"
+      },
+      {
+        "key": "B",
+        "text": "11 more hydrogen atoms; 0 nitrogen atoms",
+        "html": "11 more hydrogen atoms; 0 nitrogen atoms"
+      },
+      {
+        "key": "C",
+        "text": "11 more hydrogen atoms; 11 nitrogen atoms",
+        "html": "11 more hydrogen atoms; 11 nitrogen atoms"
+      },
+      {
+        "key": "D",
+        "text": "10 more hydrogen atoms; 1 nitrogen atom",
+        "html": "10 more hydrogen atoms; 1 nitrogen atom"
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 15,
+    "id": "s33_q57"
+  },
+  {
+    "number": 58,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Set up two cups side-by-side — one following the original recipe and one test cup. Think carefully about what stays identical so the comparison is fair!",
+    "explanation": "Awesome experimental design! Changing only <strong>one</strong> variable while holding everything else constant guarantees your evidence actually answers the question — with zero guesswork!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "In the *Break Down Water* lab, the instructions tell you to dissolve baking soda in the water before putting the connected paper clips inside. Design a **fair test** to find out whether baking soda is necessary. State:\n1. What **one thing** you would change.\n2. At least **three things** you would keep exactly the same.\n3. What result would show that baking soda **was** necessary, and what result would show it **was NOT** necessary.",
+    "model_answer": "<ol>\n<li><strong>One thing to change:</strong> Omit the baking soda in the second cup (use plain water instead of water with dissolved baking soda).</li>\n<li><strong>Keep the same (any 3+):</strong> Same size/type of cup, same amount (and temperature) of water, same 9-volt battery strength, same size/type of paper clips, same distance between clips, and same time observed.</li>\n<li><strong>Interpreting results:</strong> If the baking-soda cup forms bubbles while the plain-water cup forms <strong>no bubbles (or far fewer bubbles)</strong>, then baking soda <strong>was necessary</strong>. If <strong>both cups</strong> form the same amount of bubbles, then baking soda <strong>was NOT necessary</strong>.</li>\n</ol>",
+    "orig_number": 44,
+    "id": "s33_q58"
+  },
+  {
+    "number": 59,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Recall the <em>Did You Know?</em> feature about lightning! Count how many <em>types</em> of elements exist inside <code>O₂</code> and inside <code>O₃</code>.",
+    "explanation": "What a great evaluation! You explained the lightning rearrangement, contrasted <code>O₂</code> vs. <code>O₃</code> clearly, and caught the subtle trap that <strong>a new molecule ≠ automatically a compound</strong>!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "After a loud thunderstorm, Maya steps outside and smells a **sharp odor similar to chlorine**. Her brother says: *\"That means lightning turned oxygen in the air into a brand-new compound!\"*\n\n1. Explain what lightning actually does to **oxygen molecules (`O₂`)** in the atmosphere.\n2. Name the new substance formed, write its **chemical formula**, and compare it to `O₂`.\n3. Evaluate Maya's brother's claim: Is the new substance a **compound**? Justify your answer.",
+    "model_answer": "<ol>\n<li><strong>What lightning does:</strong> Lightning <strong>cracks oxygen molecules (<code>O₂</code>)</strong> in the atmosphere and <strong>rearranges</strong> the oxygen atoms into 3-atom molecules.</li>\n<li><strong>New substance & comparison:</strong> The new substance is <strong>ozone (<code>O₃</code>)</strong>. Compared to <code>O₂</code> (2 oxygen atoms per molecule, odorless), <code>O₃</code> has <strong>3 oxygen atoms per molecule</strong> and has a <strong>very sharp smell</strong> similar to chlorine.</li>\n<li><strong>Brother's claim — FALSE (not a compound):</strong> Even though ozone is a different substance with a different formula and smell, <strong>ozone is still an element</strong> because all 3 of its atoms are oxygen (only one type of atom).</li>\n</ol>",
+    "orig_number": 59,
+    "id": "s33_q59"
+  },
+  {
+    "number": 60,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count the hydrogen atoms vs. oxygen atoms in one molecule of water (<code>H₂O</code>). Which gas should form in the <strong>larger</strong> amount?",
+    "explanation": "You nailed it! Because each <code>H₂O</code> molecule has <strong>2 hydrogen atoms for every 1 oxygen atom</strong>, breaking water apart produces <strong>twice as much hydrogen gas (<code>H₂</code>) as oxygen gas (<code>O₂</code>)</strong>. Tube A holds twice the gas space, so Tube A is hydrogen and Tube B is oxygen — and splitting water into two simpler substances proves water is a <strong>compound</strong>.",
+    "image": {
+      "src": "images/fig_02_electrolysis_labeled_tubes.png",
+      "alt": "Water electrolysis apparatus with Tube A having twice as much gas space as Tube B",
+      "width": 960,
+      "height": 580
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "In the apparatus above, an electric current is passed through water containing dissolved baking soda. **Tube A** collects **twice as much gas** as **Tube B**. Based on the formula of water (`H₂O`), which conclusion is best supported?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tube A contains oxygen gas (`O₂`), Tube B contains hydrogen gas (`H₂`), and water is an element.",
+        "html": "Tube A contains oxygen gas (<code>O₂</code>), Tube B contains hydrogen gas (<code>H₂</code>), and water is an element."
+      },
+      {
+        "key": "B",
+        "text": "Tube A contains hydrogen gas (`H₂`), Tube B contains oxygen gas (`O₂`), and water is a compound.",
+        "html": "Tube A contains hydrogen gas (<code>H₂</code>), Tube B contains oxygen gas (<code>O₂</code>), and water is a compound."
+      },
+      {
+        "key": "C",
+        "text": "Both tubes contain water vapor (`H₂O`), proving electricity boils water without breaking it down.",
+        "html": "Both tubes contain water vapor (<code>H₂O</code>), proving electricity boils water without breaking it down."
+      },
+      {
+        "key": "D",
+        "text": "Tube A contains baking soda gas and Tube B contains pure water gas.",
+        "html": "Tube A contains baking soda gas and Tube B contains pure water gas."
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 5,
+    "id": "s33_q60"
+  },
+  {
+    "number": 61,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Look right at the third panel (<code>NaCl</code>) — does table salt look pale green, or soft, or poisonous to sprinkle on fries?",
+    "explanation": "Exactly right! Table salt (<code>NaCl</code>) is a <strong>hard, white crystalline solid</strong> safe to eat — it has completely different properties from both sodium and chlorine!",
+    "image": {
+      "src": "images/fig_31_sodium_chlorine_nacl_tf.png",
+      "alt": "Three-panel studio illustration showing silvery solid sodium (Na), flask of pale yellow-green chlorine gas (Cl2), and white cubic table salt crystals (NaCl)",
+      "width": 1000,
+      "height": 368
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "Because sodium (`Na`) is a soft, shiny solid and chlorine (`Cl₂`) is a pale green gas, the compound they form — table salt (`NaCl`) — must be a soft, pale green, poisonous solid.",
+    "is_true": false,
+    "raw_answer": "FALSE — The compound sodium chloride (NaCl) has completely different properties from sodium and chlorine; it is a white, crystalline solid that is safe to eat in table salt.",
+    "correction": "The compound sodium chloride (NaCl) has completely different properties from sodium and chlorine; it is a white, crystalline solid that is safe to eat in table salt.",
+    "orig_number": 75,
+    "id": "s33_q61"
+  },
+  {
+    "number": 62,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Divide both gas volumes by the smaller number (<code>8 mL</code>) to find the simplest ratio, then match it to the subscripts inside <code>H₂O</code>!",
+    "explanation": "Outstanding quantitative science! Connecting lab numbers (<code>16 mL</code> and <code>8 mL</code>) directly to a molecular formula (<code>H₂O</code>) is real chemistry detective work.",
+    "image": {
+      "src": "images/fig_20_electrolysis_experiment_pair.png",
+      "alt": "Two graduated electrolysis tubes filled with gas: Tube 1 down to 16 mL mark, Tube 2 down to 8 mL mark",
+      "width": 860,
+      "height": 520
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "During an electrolysis experiment breaking down water (`H₂O`), a student measures the gas collected in two inverted graduated tubes:\n- **Tube 1:** `16 mL` of gas\n- **Tube 2:** `8 mL` of gas\n\n1. Calculate the simplified **volume ratio** of Tube 1 gas to Tube 2 gas.\n2. Identify which gas (**hydrogen** or **oxygen**) is in **Tube 1** and which is in **Tube 2**.\n3. Explain how the **chemical formula of water (`H₂O`)** predicts this exact measurement.",
+    "model_answer": "<ol>\n<li><strong>Volume ratio:</strong> <code>16 mL : 8 mL</code> simplifies to <strong><code>2 : 1</code></strong> (divide both by 8).</li>\n<li><strong>Gas identification:</strong> <strong>Tube 1</strong> contains <strong>hydrogen gas (<code>H₂</code>)</strong>; <strong>Tube 2</strong> contains <strong>oxygen gas (<code>O₂</code>)</strong>.</li>\n<li><strong>Formula explanation:</strong> The chemical formula <strong><code>H₂O</code></strong> shows that every water molecule has <strong>2 hydrogen atoms for every 1 oxygen atom</strong> (a 2:1 ratio). When an electric current breaks water molecules apart, twice as much hydrogen gas is produced as oxygen gas — matching <code>16 mL</code> vs. <code>8 mL</code>!</li>\n</ol>",
+    "orig_number": 43,
+    "id": "s33_q62"
+  },
+  {
+    "number": 63,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "How many <strong>capital letters</strong> are in <code>Co</code> versus <code>CO</code>?",
+    "explanation": "Awesome detective work! Remembering <em>\"every new capital letter = a new element\"</em> prevents one of the sneakiest mistakes in all of chemistry!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Claim:** *\"A jar labeled **`CO`** and a bar labeled **`Co`** contain the exact same element, cobalt — one label just typed the letters in all caps!\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake, explain why capitalization changes everything, and identify both substances accurately.",
+    "mistake": "<strong>Mistake:</strong> Capitalization in chemistry is <strong>not</strong> just a font style — changing <code>o</code> to <code>O</code> turns a single-element symbol into a two-element compound formula!",
+    "correct_answer": "<strong><code>Co</code></strong> (one capital letter) is the single <strong>element cobalt</strong>. <strong><code>CO</code></strong> (two capital letters: <code>C</code> + <code>O</code>) is the <strong>compound carbon monoxide</strong>, made of 1 carbon atom joined to 1 oxygen atom.",
+    "orig_number": 87,
+    "id": "s33_q63"
+  },
+  {
+    "number": 64,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think about how an alphabet of only <strong>26 letters</strong> can produce hundreds of thousands of different words!",
+    "explanation": "Awesome big-picture thinking! Just like 26 letters build an entire dictionary, more than 110 elements combining in countless groups, fixed ratios, and molecular arrangements create the enormous variety of compounds on Earth!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Scientists know of **more than 110 elements**, yet there are **millions** of different substances all around us — from water and plastic to sugar, rust, and vinegar. What best explains this huge variety of matter?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Each element turns into a brand-new element every time the weather changes.",
+        "html": "Each element turns into a brand-new element every time the weather changes."
+      },
+      {
+        "key": "B",
+        "text": "Most substances on Earth do not contain any elements at all.",
+        "html": "Most substances on Earth do not contain any elements at all."
+      },
+      {
+        "key": "C",
+        "text": "Elements can combine with each other in many different combinations, ratios, and arrangements to form a vast number of compounds.",
+        "html": "Elements can combine with each other in many different combinations, ratios, and arrangements to form a vast number of compounds."
+      },
+      {
+        "key": "D",
+        "text": "Elements can only combine in pairs of 1:1, which limits the number of compounds to about 110.",
+        "html": "Elements can only combine in pairs of 1:1, which limits the number of compounds to about 110."
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 23,
+    "id": "s33_q64"
+  },
+  {
+    "number": 65,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Ask: (1) Did heat <em>create</em> oxygen out of nowhere, or release oxygen that was already inside <code>HgO</code>? (2) Can an <em>element</em> be broken down into simpler substances?",
+    "explanation": "Brilliant! You caught both the false origin of oxygen <em>and</em> the inverted classification of <code>HgO</code>!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Conclusion:** *\"When I heated reddish-orange mercuric oxide (`HgO`), gas bubbles escaped into the tube. Since heat made oxygen appear out of nowhere, **`HgO` must be an element**!\"*",
+    "student_table_flag": false,
+    "question": "Find **both** errors in the student's reasoning and write the correct conclusion.",
+    "mistake": "<strong>Mistake 1:</strong> Oxygen did <strong>not</strong> \"appear out of nowhere\" — oxygen atoms were already chemically bonded inside <code>HgO</code>.<br>\n<strong>Mistake 2:</strong> Calling <code>HgO</code> an <strong>element</strong> is backwards! Splitting into simpler substances proves it is a <strong>compound</strong> (elements cannot be broken down).",
+    "correct_answer": "<em>\"Heating broke down <code>HgO</code> into simpler substances — mercury (<code>Hg</code>) and oxygen gas (<code>O₂</code>) — which were already bonded inside it. Therefore, <strong><code>HgO</code> is a compound</strong>.\"</em>",
+    "orig_number": 93,
+    "id": "s33_q65"
+  },
+  {
+    "number": 66,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Check the color of every single sphere on the left AND on the right — is there more than one type of atom anywhere?",
+    "explanation": "Well done! Both <code>O₂</code> (the oxygen we breathe, odorless) and <code>O₃</code> (ozone formed by lightning, sharp chlorine-like smell) are made <strong>exclusively of oxygen atoms</strong> — so both are forms of the <strong>element oxygen</strong>!",
+    "image": {
+      "src": "images/fig_28_two_oxygen_allotropes_tf.png",
+      "alt": "Side-by-side 3D molecular models showing a pair of 2 red spheres on the left and a bent trio of 3 red spheres on the right",
+      "width": 860,
+      "height": 370
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "The two molecules shown side by side are both forms of the **same element**, even though they have different chemical formulas (`O₂` and `O₃`) and different smells.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 65,
+    "id": "s33_q66"
+  },
+  {
+    "number": 67,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Ask: If you separated those two white spheres from each other, would you get two <em>different</em> elements or just two atoms of hydrogen?",
+    "explanation": "Deep comprehension! You can split the bond between the two hydrogen atoms, leaving two individual hydrogen atoms — <strong>not</strong> simpler, <em>different</em> elements! Because <code>H₂</code> contains only hydrogen, it is an <strong>element</strong> and cannot be broken down into simpler substances.",
+    "image": {
+      "src": "images/fig_29_hydrogen_molecule_tf.png",
+      "alt": "3D space-filling model of hydrogen gas showing 2 identical glossy white spheres bonded together",
+      "width": 620,
+      "height": 390
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "The model shown above (`H₂`) represents a substance that **cannot** be broken down into simpler, different elements.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 68,
+    "id": "s33_q67"
+  },
+  {
+    "number": 68,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Compare the <strong>overall size/number of atoms</strong> in each zoomed molecule AND how the black, red, and white spheres are <strong>arranged/connected</strong> (ring shape vs. small open branch)!",
+    "explanation": "Brilliant visual explanation! You connected what you <em>see</em> inside the molecules (atom count + 3D organization) directly to <em>why</em> sugar and vinegar look, taste, and behave so differently.",
+    "image": {
+      "src": "images/fig_22_sugar_acetic_acid_comparison.png",
+      "alt": "Split textbook diagram showing white sugar crystals zoomed to a large ring-shaped molecule and colorless vinegar zoomed to a smaller 8-atom molecule",
+      "width": 1000,
+      "height": 578
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "*Color key: **Dark gray** = carbon (`C`), **Red** = oxygen (`O`), **White** = hydrogen (`H`).*\n\nLook closely at the sugar molecule and the acetic acid molecule shown inside the magnifying cones. Both compounds contain **only carbon, hydrogen, and oxygen**. Explain **two reasons** visible in the diagram that account for why sugar is a **white, sweet crystal** while acetic acid (in vinegar) is a **colorless, sour liquid**.",
+    "model_answer": "<ol>\n<li><strong>Different numbers/ratios of atoms:</strong> The sugar molecule is much larger and contains far more carbon, hydrogen, and oxygen atoms (sucrose <code>C₁₂H₂₂O₁₁</code> has 45 atoms) than the acetic acid molecule (<code>C₂H₄O₂</code> has only 8 atoms).</li>\n<li><strong>Different organization (arrangement) of atoms:</strong> Inside the magnifying cones, sugar's atoms are linked into a larger ring-like structure, whereas acetic acid's atoms are arranged in a small open chain. Different combinations and arrangements of the same elements produce different compounds with completely different properties.</li>\n</ol>",
+    "orig_number": 49,
+    "id": "s33_q68"
+  },
+  {
+    "number": 69,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Trace both arrows down from <em>\"Made of atoms joined by chemical bonds\"</em> — do the left and right boxes match their arrow labels?",
+    "explanation": "Quick, accurate diagram audit! The top box (<code>chemical bonds</code>) and bottom box (<code>chemical formula</code>) are right — only the two middle definitions were flipped!",
+    "image": {
+      "src": "images/fig_36_mistake_concept_map.png",
+      "alt": "Textbook concept map with Compound wrongly placed under One type of atom and Element wrongly placed under Different types of atoms",
+      "width": 920,
+      "height": 535
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "Inspect every box and arrow in the concept map above. Find the mistake and describe how to fix the diagram!",
+    "mistake": "<strong>Mistake:</strong> The boxes for <strong><code>Compound</code></strong> and <strong><code>Element</code></strong> are <strong>swapped!</strong>",
+    "correct_answer": "The left arrow labeled <em>\"One type of atom\"</em> must point to <strong><code>Element</code></strong>, and the right arrow labeled <em>\"Different types of atoms\"</em> must point to <strong><code>Compound</code></strong>.",
+    "orig_number": 91,
+    "id": "s33_q69"
+  },
+  {
+    "number": 70,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Compare the exact <strong>atom ratio</strong> of <code>H₂O</code> vs. <code>H₂O₂</code> — what happens when you add even <strong>one</strong> extra oxygen atom to each molecule?",
+    "explanation": "Great scientific thinking (and real-world safety sense)! One single extra oxygen atom changes drinking water into a completely different chemical compound!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Prediction:** *\"Both water (`H₂O`) and hydrogen peroxide (`H₂O₂`) are made of ONLY hydrogen and oxygen. Therefore, they **must have the exact same properties** — so hydrogen peroxide should be just as safe to drink as water!\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake and explain **why** this prediction is both scientifically wrong and dangerous in real life.",
+    "mistake": "<strong>Mistake:</strong> Assuming two compounds made of the same elements must have the same properties.",
+    "correct_answer": "Even though <code>H₂O</code> (<code>2 H : 1 O</code>) and <code>H₂O₂</code> (<code>2 H : 2 O</code>) use the same two elements, their <strong>different ratios of atoms</strong> make them <strong>two completely different compounds with very different properties</strong>. Hydrogen peroxide is NOT drinking water and is unsafe to drink!",
+    "orig_number": 90,
+    "id": "s33_q70"
+  },
+  {
+    "number": 71,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think of the farm picture in your textbook! What animals release methane during digestion, and what household appliance burns it?",
+    "explanation": "Spot on! Comparing methane's gas state directly to graphite's dark soft solid state is a classic Section 3.3 proof that compounds never inherit their elements' physical properties!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "**Methane (`CH₄`)** is made of carbon and hydrogen.\n1. Describe how **methane** differs in properties from **carbon in graphite** (a dark gray, soft solid) — and explain **why** they differ.\n2. State **one natural source** of methane and **one everyday use** of methane described in Section 3.3.",
+    "model_answer": "<ol>\n<li><strong>Comparison & why:</strong> Methane is a <strong>colorless gas</strong> used as fuel, whereas carbon in graphite is a <strong>dark gray, soft solid</strong>. They differ because methane is a <strong>compound</strong> (1 carbon atom chemically bonded to 4 hydrogen atoms), and compounds always have properties different from the elements that make them up.</li>\n<li><strong>Source & use:</strong> <strong>Cows</strong> release methane as a result of digestion. In some countries, this gas is collected and used as a <strong>fuel in kitchen stoves</strong> to produce heat and light.</li>\n</ol>",
+    "orig_number": 51,
+    "id": "s33_q71"
+  },
+  {
+    "number": 72,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Think about <em>limited building blocks</em>, <em>specific counts/arrangements</em>, and <em>new properties</em> — when you spell <code>CAT</code>, does the letter <code>C</code> suddenly turn into fur, or do elements completely change properties?",
+    "explanation": "Wow — evaluating <em>both</em> the strengths <strong>and</strong> the limits of a scientific analogy is real Grade 6+ critical thinking!",
+    "image": {
+      "src": "images/fig_26_letter_word_element_compound.png",
+      "alt": "Textbook analogy infographic showing letter tiles ON and NO above molecular pairs H2O and H2O2",
+      "width": 960,
+      "height": 506
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "Study the visual analogy above comparing **letters forming words** with **elements forming compounds**.\n\n1. Explain **two ways** elements combining into compounds are **similar** to letters combining into words.\n2. Explain **one way** this analogy is **NOT perfect** (where real compounds behave differently from real words!).",
+    "model_answer": "<ol>\n<li><strong>Two similarities (any 2):</strong>\n   <ul>\n   <li>Just as a limited alphabet (26 letters) builds huge numbers of words, a limited set of elements (more than 110) builds millions of compounds.</li>\n   <li>Just as rearranging or changing the count of the same letters makes different words (<code>ON</code> vs. <code>NO</code>, <code>TO</code> vs. <code>TOO</code>), combining the same elements in different ratios or arrangements makes different compounds (<code>H₂O</code> vs. <code>H₂O₂</code>).</li>\n   <li>Just as a word requires a specific exact spelling, a compound requires a fixed ratio of atoms.</li>\n   </ul>\n</li>\n<li><strong>One limitation of the analogy (any 1 clear idea):</strong>\n   <ul>\n   <li>In a compound, <strong>chemical bonds</strong> hold atoms together and give the compound <strong>completely different physical properties</strong> from its elements (unlike letters on paper, which just sit side-by-side and keep the exact same ink shape/sound).</li>\n   <li><em>(Also valid:</em> You can arrange letters randomly in any order, whereas real elements only combine into compounds through specific chemical bonds and ratios.)</li>\n   </ul>\n</li>\n</ol>",
+    "orig_number": 60,
+    "id": "s33_q72"
+  },
+  {
+    "number": 73,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Count how many <em>different types</em> of atoms appear in each chemical formula, not just the total number of atoms.",
+    "explanation": "Great catch! Ozone (<code>O₃</code>) has three atoms joined by chemical bonds, so it <em>is</em> a molecule — but all three atoms are <strong>oxygen</strong> (only one type of atom). A substance made of only one type of atom is an <strong>element</strong>, not a compound.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Which of the following substances is an **element**, even though **each molecule** is made up of **three atoms** joined by chemical bonds?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Water (`H₂O`)",
+        "html": "Water (<code>H₂O</code>)"
+      },
+      {
+        "key": "B",
+        "text": "Carbon dioxide (`CO₂`)",
+        "html": "Carbon dioxide (<code>CO₂</code>)"
+      },
+      {
+        "key": "C",
+        "text": "Ozone (`O₃`)",
+        "html": "Ozone (<code>O₃</code>)"
+      },
+      {
+        "key": "D",
+        "text": "Nitrogen dioxide (`NO₂`)",
+        "html": "Nitrogen dioxide (<code>NO₂</code>)"
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 1,
+    "id": "s33_q73"
+  },
+  {
+    "number": 74,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Check the <strong>chemical symbol</strong> for <strong>iron</strong> — is it <code>Ir</code> or something else?",
+    "explanation": "Awesome catch! Reading formulas accurately means never guessing the first two letters of an element's English name — <strong>iron</strong> is <strong><code>Fe</code></strong> (and <code>Ir</code> is a completely different element, iridium)!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Lab Notebook Entry:** *\"Iron oxide (rust) is a compound made of 2 iron atoms and 3 oxygen atoms, so its chemical formula is **`Ir₂O₃`**.\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake, explain it, and write the correct formula.",
+    "mistake": "<strong>Mistake:</strong> The student used the wrong chemical symbol <strong><code>Ir</code></strong> (which is actually the element <em>iridium</em>) instead of <strong><code>Fe</code></strong> (iron).",
+    "correct_answer": "<em>\"The chemical formula of iron oxide (rust) is <strong><code>Fe₂O₃</code></strong>.\"</em>",
+    "orig_number": 83,
+    "id": "s33_q74"
+  },
+  {
+    "number": 75,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Check every single example (<code>H₂O</code>, <code>CO₂</code>, <code>O₂</code>) AND notice what important word is missing right before <em>\"atoms\"</em>!",
+    "explanation": "Sharp editing! Catching <em>both</em> the missing word (<code>different</code>) <em>and</em> the bad example (<code>O₂</code>) proves you truly know the boundary between a <strong>molecule</strong> and a <strong>compound</strong>!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Definition:** *\"A compound is any substance made of two or more atoms joined together by chemical bonds, such as `H₂O`, `CO₂`, and `O₂`.\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake(s), explain why, and rewrite the definition and examples correctly.",
+    "mistake": "<strong>Mistake:</strong> The definition left out the word <strong><em>\"different\"</em></strong> (or <em>\"different types of\"</em>) before <em>\"atoms,\"</em> and wrongly included <strong><code>O₂</code></strong> as an example of a compound.",
+    "correct_answer": "<em>\"A compound is a substance made of two or more <strong>different types of</strong> atoms joined together in fixed ratios by chemical bonds, such as <code>H₂O</code> and <code>CO₂</code>. (<code>O₂</code> is an <strong>element</strong>, not a compound, because both atoms are oxygen.)\"</em>",
+    "orig_number": 81,
+    "id": "s33_q75"
+  },
+  {
+    "number": 76,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count one color at a time, pointing to each sphere: first dark gray (<code>C</code>), then red (<code>O</code>), then <em>all</em> white (<code>H</code>) — including any white sphere attached to a red sphere!",
+    "explanation": "Sharp eyes! There are <strong>2 carbon</strong> (dark gray), <strong>4 hydrogen</strong> (3 on the left carbon + 1 attached to the oxygen!), and <strong>2 oxygen</strong> (red). That gives <strong><code>C₂H₄O₂</code></strong> (acetic acid, found in vinegar), with <code>2 + 4 + 2 = 8</code> atoms total.",
+    "image": {
+      "src": "images/fig_05_carbon_hydrogen_oxygen_unknown.png",
+      "alt": "3D ball-and-stick molecular model of acetic acid with 2 dark gray, 2 red, and 4 white spheres",
+      "width": 900,
+      "height": 470
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Dark gray** = carbon (`C`), **Red** = oxygen (`O`), **White** = hydrogen (`H`).*\n\nLook carefully at the ball-and-stick model above (make sure to check **every** red atom to see if any white atom is attached to it!). What is the **correct chemical formula** and **total number of atoms** in this molecule?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`C₂H₃O₂`; 7 atoms total",
+        "html": "<code>C₂H₃O₂</code>; 7 atoms total"
+      },
+      {
+        "key": "B",
+        "text": "`CH₄O`; 6 atoms total",
+        "html": "<code>CH₄O</code>; 6 atoms total"
+      },
+      {
+        "key": "C",
+        "text": "`C₂H₄O`; 7 atoms total",
+        "html": "<code>C₂H₄O</code>; 7 atoms total"
+      },
+      {
+        "key": "D",
+        "text": "`C₂H₄O₂`; 8 atoms total",
+        "html": "<code>C₂H₄O₂</code>; 8 atoms total"
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 13,
+    "id": "s33_q76"
+  },
+  {
+    "number": 77,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Compare the <strong>relative proportions</strong> (divide P by <code>2</code> and Q by <code>6</code>) AND compare the <strong>actual totals</strong> (<code>8</code> vs. <code>24</code>). Also count how many <em>colors/types</em> of elements each compound has!",
+    "explanation": "Awesome data reasoning! <code>2:4:2</code> and <code>6:12:6</code> both simplify to <code>1:2:1</code>, yet <code>C₂H₄O₂</code> (sour liquid vinegar) has <code>8</code> atoms per molecule and <code>C₆H₁₂O₆</code> (sweet sugar glucose) has <code>24</code> atoms per molecule! Molecule size and arrangement make them completely different compounds!",
+    "image": {
+      "src": "images/fig_13_glucose_vs_acetic_acid_bars.png",
+      "alt": "Atom count bar graph comparing Compound P (C=2, H=4, O=2) and Compound Q (C=6, H=12, O=6)",
+      "width": 920,
+      "height": 555
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Study the bar graph comparing the number of atoms in **one molecule** of **Compound P** (acetic acid, `C₂H₄O₂`) and **one molecule** of **Compound Q** (glucose, `C₆H₁₂O₆`). Which conclusion is **most accurately** supported by the data?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both compounds are actually identical because their bars have the same pattern of heights (`short, tall, short`).",
+        "html": "Both compounds are actually identical because their bars have the same pattern of heights (<code>short, tall, short</code>)."
+      },
+      {
+        "key": "B",
+        "text": "Both compounds share the exact same simplified atom ratio (`1 C : 2 H : 1 O`), yet they are different compounds because each molecule has a different number and arrangement of atoms.",
+        "html": "Both compounds share the exact same simplified atom ratio (<code>1 C : 2 H : 1 O</code>), yet they are different compounds because each molecule has a different number and arrangement of atoms."
+      },
+      {
+        "key": "C",
+        "text": "Compound Q has 3 times as many **elements** as Compound P.",
+        "html": "Compound Q has 3 times as many <strong>elements</strong> as Compound P."
+      },
+      {
+        "key": "D",
+        "text": "Compound P is a liquid only because it has fewer oxygen atoms than hydrogen atoms.",
+        "html": "Compound P is a liquid only because it has fewer oxygen atoms than hydrogen atoms."
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 33,
+    "id": "s33_q77"
+  },
+  {
+    "number": 78,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Write the chemical formula for each model first by counting red (<code>O</code>) and white (<code>H</code>) spheres. Do they have the same ratio?",
+    "explanation": "Brilliant! Molecule X has <strong>2 H : 1 O</strong> (<code>H₂O</code>, water), while Molecule Y has <strong>2 H : 2 O</strong>, a 1:1 ratio (<code>H₂O₂</code>, hydrogen peroxide). Changing even one oxygen atom changes the compound completely — giving different formulas and totally different properties!",
+    "image": {
+      "src": "images/fig_04_water_vs_peroxide_models.png",
+      "alt": "Side-by-side 3D molecular models of Molecule X (1 red, 2 white) and Molecule Y (2 red, 2 white)",
+      "width": 1000,
+      "height": 428
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Red** = oxygen (`O`), **White** = hydrogen (`H`).*\n\nCompare **Molecule X** and **Molecule Y** in the diagram above. Which statement is **TRUE**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both models show the same compound because both contain only hydrogen and oxygen.",
+        "html": "Both models show the same compound because both contain only hydrogen and oxygen."
+      },
+      {
+        "key": "B",
+        "text": "Molecule X and Molecule Y must have nearly identical properties because they share the same two elements.",
+        "html": "Molecule X and Molecule Y must have nearly identical properties because they share the same two elements."
+      },
+      {
+        "key": "C",
+        "text": "Molecule X (`H₂O`) and Molecule Y (`H₂O₂`) are different compounds with different ratios of atoms and different properties.",
+        "html": "Molecule X (<code>H₂O</code>) and Molecule Y (<code>H₂O₂</code>) are different compounds with different ratios of atoms and different properties."
+      },
+      {
+        "key": "D",
+        "text": "Molecule Y is an element because it has an equal number of red and white spheres (`2` and `2`).",
+        "html": "Molecule Y is an element because it has an equal number of red and white spheres (<code>2</code> and <code>2</code>)."
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 10,
+    "id": "s33_q78"
+  },
+  {
+    "number": 79,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think of the gases inside air: oxygen, nitrogen, carbon dioxide… is that <strong>one</strong> type of atom or <strong>many</strong>?",
+    "explanation": "Great catch! Being invisible has nothing to do with being an element. Air contains <strong>several different gases</strong> (elements like nitrogen and oxygen, plus compounds like carbon dioxide), so air is <strong>not</strong> an element!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "Because air is invisible and we breathe it every day, air is classified as an element.",
+    "is_true": false,
+    "raw_answer": "FALSE — Air is a mixture of several gases, including nitrogen, oxygen, and carbon dioxide, not a single element.",
+    "correction": "Air is a mixture of several gases, including nitrogen, oxygen, and carbon dioxide, not a single element.",
+    "orig_number": 71,
+    "id": "s33_q79"
+  },
+  {
+    "number": 80,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "A compound needs <em>both</em> rules at once: (1) two or more <strong>different types</strong> of atoms, AND (2) those atoms must be <strong>joined by chemical bonds</strong>.",
+    "explanation": "Excellent visual analysis! <strong>Box W</strong> (<code>O₂</code> pairs) and <strong>Box X</strong> (single <code>Ne</code> atoms) each contain only one type of atom, so both are <strong>elements</strong> (<strong>B</strong>). <strong>Box Y</strong> has identical molecules of 1 carbon + 2 oxygen atoms (<code>CO₂</code>) bonded together in a fixed ratio, so it is a <strong>compound</strong> (<strong>C</strong>). <strong>Box Z</strong> has loose oxygen and hydrogen atoms with no bonds between them, so it is <em>not</em> a compound (<strong>E</strong>).",
+    "image": {
+      "src": "images/fig_01_four_particle_boxes.png",
+      "alt": "Four particle boxes W, X, Y, and Z showing red, blue, dark gray, and white spheres",
+      "width": 1000,
+      "height": 665
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Red** = oxygen (`O`), **Blue** = neon (`Ne`), **Dark gray** = carbon (`C`), **White** = hydrogen (`H`).*\n\nStudy Boxes **W**, **X**, **Y**, and **Z**. Which of the following statements are **TRUE**? *(Select ALL that apply.)*",
+    "options": [
+      {
+        "key": "A",
+        "text": "Box W shows a compound because its atoms are bonded in pairs.",
+        "html": "Box W shows a compound because its atoms are bonded in pairs."
+      },
+      {
+        "key": "B",
+        "text": "Both Box W and Box X show pure elements.",
+        "html": "Both Box W and Box X show pure elements."
+      },
+      {
+        "key": "C",
+        "text": "Box Y shows a compound made of two different elements in a fixed ratio.",
+        "html": "Box Y shows a compound made of two different elements in a fixed ratio."
+      },
+      {
+        "key": "D",
+        "text": "Box Z shows a compound because it contains two different types of atoms.",
+        "html": "Box Z shows a compound because it contains two different types of atoms."
+      },
+      {
+        "key": "E",
+        "text": "Box Z contains separate atoms that are **not** chemically bonded into a compound.",
+        "html": "Box Z contains separate atoms that are <strong>not</strong> chemically bonded into a compound."
+      }
+    ],
+    "answer": "B, C, E",
+    "answerKeys": [
+      "B",
+      "C",
+      "E"
+    ],
+    "multi": true,
+    "orig_number": 2,
+    "id": "s33_q80"
+  },
+  {
+    "number": 81,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Check <strong>two filters</strong> on every pair: (1) Are <em>both</em> items compounds? (2) Do <em>both</em> items contain the exact same list of elements?",
+    "explanation": "Bullseye! Only <code>H₂O</code> (water) and <code>H₂O₂</code> (hydrogen peroxide) pass <em>both</em> filters: both are compounds, and both are built exclusively from hydrogen and oxygen!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Which pair shows **two different compounds** made of the **exact same elements**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`O₂` and `O₃`",
+        "html": "<code>O₂</code> and <code>O₃</code>"
+      },
+      {
+        "key": "B",
+        "text": "`Co` and `CO`",
+        "html": "<code>Co</code> and <code>CO</code>"
+      },
+      {
+        "key": "C",
+        "text": "`H₂O` and `H₂O₂`",
+        "html": "<code>H₂O</code> and <code>H₂O₂</code>"
+      },
+      {
+        "key": "D",
+        "text": "`NaCl` and `AgCl`",
+        "html": "<code>NaCl</code> and <code>AgCl</code>"
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 32,
+    "id": "s33_q81"
+  },
+  {
+    "number": 82,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Connect the visual clue (<em>more</em> bubbles vs. <em>fewer</em> bubbles) directly to the subscript ratio inside <code>H₂O</code>!",
+    "explanation": "Excellent lab reasoning! Seeing bubbles underwater tells you <strong>gases formed</strong>, and because <code>H₂O</code> has a <code>2:1</code> ratio of hydrogen to oxygen, the clip with <strong>more bubbles</strong> (Clip L) is producing <strong>hydrogen (<code>H₂</code>)</strong> while Clip R produces <strong>oxygen (<code>O₂</code>)</strong>!",
+    "image": {
+      "src": "images/fig_15_paperclip_cup_explore.png",
+      "alt": "Break Down Water lab setup with clear cup, baking soda water, 9-V battery, and two bent paper clips with unequal bubbles",
+      "width": 760,
+      "height": 530
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "In the *Break Down Water* activity shown above, **Clip L** (left) has noticeably **more bubbles** clinging to it underwater than **Clip R** (right). Which statement pairs the **right observation** with the **right scientific conclusion**?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bubbles prove the baking soda melted; Clip L collects oxygen because baking soda is white.",
+        "html": "Bubbles prove the baking soda melted; Clip L collects oxygen because baking soda is white."
+      },
+      {
+        "key": "B",
+        "text": "Bubbles prove electricity is boiling the cup; both clips collect plain steam (`H₂O`).",
+        "html": "Bubbles prove electricity is boiling the cup; both clips collect plain steam (<code>H₂O</code>)."
+      },
+      {
+        "key": "C",
+        "text": "Bubbles prove gases are forming underwater; Clip L collects hydrogen (`H₂`) because water has twice as many hydrogen atoms as oxygen atoms.",
+        "html": "Bubbles prove gases are forming underwater; Clip L collects hydrogen (<code>H₂</code>) because water has twice as many hydrogen atoms as oxygen atoms."
+      },
+      {
+        "key": "D",
+        "text": "Bubbles prove the paper clips are dissolving; Clip R collects hydrogen (`H₂`).",
+        "html": "Bubbles prove the paper clips are dissolving; Clip R collects hydrogen (<code>H₂</code>)."
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 36,
+    "id": "s33_q82"
+  },
+  {
+    "number": 83,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Draw or tally each atom! <code>NO</code> + <code>NO</code> = how many <code>N</code> and how many <code>O</code>? Compare that side-by-side with one <code>NO₂</code>.",
+    "explanation": "Outstanding tally work!\n<ul>\n<li><strong>Sample 1 (<code>2 × NO</code>):</strong> <code>2 N</code> atoms and <code>2 O</code> atoms (<code>4</code> atoms total)</li>\n<li><strong>Sample 2 (<code>1 × NO₂</code>):</strong> <code>1 N</code> atom and <code>2 O</code> atoms (<code>3</code> atoms total)</li>\n</ul>\nEqual oxygen (<code>2</code> each), more nitrogen in Sample 1 (<code>2 > 1</code>)!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "Suppose **Sample 1** contains **2 separate molecules of `NO`**, and **Sample 2** contains **1 molecule of `NO₂`**. Compare the total number of **oxygen (`O`)** and **nitrogen (`N`)** atoms in each sample!",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both samples have the same number of **oxygen** atoms (`2` each), while Sample 1 has more **nitrogen** atoms (`2` vs. `1`).",
+        "html": "Both samples have the same number of <strong>oxygen</strong> atoms (<code>2</code> each), while Sample 1 has more <strong>nitrogen</strong> atoms (<code>2</code> vs. <code>1</code>)."
+      },
+      {
+        "key": "B",
+        "text": "Sample 2 has more **oxygen** atoms because its subscript is `2`.",
+        "html": "Sample 2 has more <strong>oxygen</strong> atoms because its subscript is <code>2</code>."
+      },
+      {
+        "key": "C",
+        "text": "Sample 1 and Sample 2 contain the exact same total number of atoms altogether.",
+        "html": "Sample 1 and Sample 2 contain the exact same total number of atoms altogether."
+      },
+      {
+        "key": "D",
+        "text": "Both samples represent the same compound because both contain only `N` and `O`.",
+        "html": "Both samples represent the same compound because both contain only <code>N</code> and <code>O</code>."
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 30,
+    "id": "s33_q83"
+  },
+  {
+    "number": 84,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Does water's chemical formula change depending on whether there is 1 molecule, 4 molecules, or 100 molecules in a glass?",
+    "explanation": "Awesome! Four separate water molecules contain <code>8 H</code> and <code>4 O</code> atoms <em>in total</em>, <strong>yes</strong> — but the <strong>chemical formula</strong> of water stays <strong><code>H₂O</code></strong>, because a formula always describes the fixed ratio inside <strong>one molecule</strong>, never the whole glass!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "If a diagram shows **4 separate water molecules** inside a glass, you should write the chemical formula of water as **`H₈O₄`**.",
+    "is_true": false,
+    "raw_answer": "FALSE — The formula H₂O describes one water molecule; four separate water molecules are still written as H₂O, not H₈O₄.",
+    "correction": "The formula H₂O describes one water molecule; four separate water molecules are still written as H₂O, not H₈O₄.",
+    "orig_number": 77,
+    "id": "s33_q84"
+  },
+  {
+    "number": 85,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Check the <strong>number of different capital-letter element symbols</strong> inside every single row of both columns!",
+    "explanation": "Bullseye! Notice the clever consistency clue too: <strong><code>Oxygen gas (O₂)</code></strong> was already correctly placed under <strong>Elements</strong> — and <strong><code>Ozone (O₃)</code></strong> belongs right alongside it!",
+    "image": {
+      "src": "images/fig_39_mistake_ozone_classification.png",
+      "alt": "Two-column sorting table with Elements listing Gold (Au), Oxygen gas (O2), Carbon (C) and Compounds wrongly listing Ozone (O3) alongside Water (H2O) and Methane (CH4)",
+      "width": 840,
+      "height": 380
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "One item in the textbook sorting table above is sitting in the **wrong column**! Find it, explain why it is misplaced, and state where it belongs.",
+    "mistake": "<strong>Mistake:</strong> <strong><code>Ozone (O₃)</code></strong> is wrongly placed in the <strong><code>Compounds</code></strong> column!",
+    "correct_answer": "Move <strong><code>Ozone (O₃)</code></strong> to the <strong><code>Elements</code></strong> column. Even though each molecule has 3 bonded atoms, all 3 atoms are the <strong>exact same element (oxygen)</strong>. Only substances with two or more <em>different</em> types of atoms (like <code>H₂O</code> and <code>CH₄</code>) are compounds.",
+    "orig_number": 98,
+    "id": "s33_q85"
+  },
+  {
+    "number": 86,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count the separate pairs floating inside the circle, check whether all pairs match, and compare blue vs. red inside <em>one</em> pair!",
+    "explanation": "Spot on! Every one of the <strong>5 separate molecules</strong> contains <strong>1 blue (<code>N</code>) + 1 red (<code>O</code>)</strong> — identical <code>NO</code> molecules (<code>1:1</code> ratio), representing a single pure <strong>compound</strong> (nitric oxide)!",
+    "image": {
+      "src": "images/fig_30_five_identical_molecules_tf.png",
+      "alt": "Circular microscope view showing 5 separate identical molecules, each with 1 blue sphere bonded to 1 red sphere",
+      "width": 640,
+      "height": 500
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "The magnified circle contains **five molecules** of a single **compound**, and every molecule has a **`1 : 1` atom ratio**.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 72,
+    "id": "s33_q86"
+  },
+  {
+    "number": 87,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Look at the formula <code>NH₃</code>: how many <strong>nitrogen</strong> atoms are in <em>one</em> molecule? Use that to find the number of molecules first, then scale up hydrogen!",
+    "explanation": "Math and chemistry perfection! Always notice the cross-check: <code>150 + 450 = 600</code> matches <code>150 × 4 = 600</code>, confirming every number is locked in!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "A sealed tank holds pure **ammonia (`NH₃`)**. If the tank contains **150 nitrogen atoms** altogether, calculate:\n1. How many **ammonia molecules** are in the tank?\n2. How many **hydrogen atoms** are in the tank?\n3. How many **total atoms** are in the tank?\n\nShow every step of your reasoning!",
+    "model_answer": "<ol>\n<li><strong>Ammonia molecules:</strong> Each <code>NH₃</code> molecule contains <strong>1</strong> nitrogen atom. So 150 nitrogen atoms make <code>150 ÷ 1 =</code> <strong>150 ammonia molecules</strong>.</li>\n<li><strong>Hydrogen atoms:</strong> Each <code>NH₃</code> molecule contains <strong>3</strong> hydrogen atoms. Multiply: <code>150 × 3 =</code> <strong>450 hydrogen atoms</strong>.</li>\n<li><strong>Total atoms:</strong> Add nitrogen + hydrogen: <code>150 + 450 =</code> <strong>600 total atoms</strong> <em>(check: <code>150 × 4 atoms/molecule = 600</code>)</em>.</li>\n</ol>",
+    "orig_number": 50,
+    "id": "s33_q87"
+  },
+  {
+    "number": 88,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Read the <strong>order</strong> of words in the question super carefully: it asks for <strong>hydrogen TO carbon</strong>, not carbon to hydrogen!",
+    "explanation": "Careful reading pays off! Methane (<code>CH₄</code>) has <strong>4 hydrogen atoms</strong> (white) bonded to <strong>1 carbon atom</strong> (dark gray), so the hydrogen-to-carbon ratio is <strong><code>4 to 1</code></strong>.",
+    "image": {
+      "src": "images/fig_10_methane_cow_stove.png",
+      "alt": "Split textbook panel showing cows near a biogas dome, blue stove flame, and 3D methane molecule inset",
+      "width": 1000,
+      "height": 480
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Dark gray** = carbon (`C`), **White** = hydrogen (`H`).*\n\nThe illustration shows **methane**, a colorless fuel gas released during digestion by cows and burned in some kitchen stoves. Using the molecular model in the inset, what is the **ratio of hydrogen atoms to carbon atoms** in one methane molecule?",
+    "options": [
+      {
+        "key": "A",
+        "text": "`1 to 4`",
+        "html": "<code>1 to 4</code>"
+      },
+      {
+        "key": "B",
+        "text": "`1 to 5`",
+        "html": "<code>1 to 5</code>"
+      },
+      {
+        "key": "C",
+        "text": "`4 to 5`",
+        "html": "<code>4 to 5</code>"
+      },
+      {
+        "key": "D",
+        "text": "`4 to 1`",
+        "html": "<code>4 to 1</code>"
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 27,
+    "id": "s33_q88"
+  },
+  {
+    "number": 89,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Ask the key Section 3.3 test question: Can an <strong>element</strong> be broken down into simpler substances?",
+    "explanation": "Sharp lab logic! Splitting one pure substance into two different simpler substances (a silvery liquid + a colorless gas) is direct proof that the starting powder was a <strong>compound</strong> — elements cannot be broken down into simpler substances!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "In a lab, a student heats a **pure, unknown yellow powder** in a sealed test tube. After a few minutes, a silvery liquid coats the glass sides and a colorless gas collects inside an attached jar. What can the student **definitely** conclude about the original yellow powder?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It was an element because it stayed yellow before heating.",
+        "html": "It was an element because it stayed yellow before heating."
+      },
+      {
+        "key": "B",
+        "text": "It must be iron oxide (`Fe₂O₃`).",
+        "html": "It must be iron oxide (<code>Fe₂O₃</code>)."
+      },
+      {
+        "key": "C",
+        "text": "It was a compound because it could be broken down into simpler substances.",
+        "html": "It was a compound because it could be broken down into simpler substances."
+      },
+      {
+        "key": "D",
+        "text": "The silvery liquid must be water (`H₂O`).",
+        "html": "The silvery liquid must be water (<code>H₂O</code>)."
+      }
+    ],
+    "answer": "C",
+    "answerKeys": [
+      "C"
+    ],
+    "multi": false,
+    "orig_number": 28,
+    "id": "s33_q89"
+  },
+  {
+    "number": 90,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Classify each jar one by one before reading the choices: <strong>Jar 1</strong> = mix of 3 different particles; <strong>Jar 2</strong> = identical red-red pairs; <strong>Jar 3</strong> = identical gray-red pairs.",
+    "explanation": "Master-level classification! <strong>Jar 1</strong> models air — a mix of unbonded molecules of different substances (<strong>A</strong>). <strong>Jar 2</strong> contains only <code>O₂</code> pairs — one element, oxygen (<strong>E</strong>). <strong>Jar 3</strong> contains only <code>CO</code> molecules — a pure compound with a <code>1:1</code> carbon-to-oxygen ratio (<strong>C</strong>).",
+    "image": {
+      "src": "images/fig_17_two_sample_jars.png",
+      "alt": "Three sealed glass jars labeled Jar 1, Jar 2, and Jar 3 with magnified particle zoom circles",
+      "width": 1020,
+      "height": 495
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Blue** = nitrogen (`N`), **Red** = oxygen (`O`), **Dark gray** = carbon (`C`).*\n\nInspect the magnified particle circles above **Jar 1** (`N₂`, `O₂`, and `CO₂` mixed), **Jar 2** (`O₂` only), and **Jar 3** (`CO` only). Which statements are **TRUE**? *(Select ALL that apply.)*",
+    "options": [
+      {
+        "key": "A",
+        "text": "Jar 1 resembles **air** — it is a mixture of different substances, not a single element or compound.",
+        "html": "Jar 1 resembles <strong>air</strong> — it is a mixture of different substances, not a single element or compound."
+      },
+      {
+        "key": "B",
+        "text": "Jar 2 contains a compound because every particle has two spheres bonded together.",
+        "html": "Jar 2 contains a compound because every particle has two spheres bonded together."
+      },
+      {
+        "key": "C",
+        "text": "Jar 3 contains a pure compound made of two different elements in a `1:1` ratio.",
+        "html": "Jar 3 contains a pure compound made of two different elements in a <code>1:1</code> ratio."
+      },
+      {
+        "key": "D",
+        "text": "All three jars contain compounds only.",
+        "html": "All three jars contain compounds only."
+      },
+      {
+        "key": "E",
+        "text": "Jar 2 contains a pure element whose atoms travel in pairs.",
+        "html": "Jar 2 contains a pure element whose atoms travel in pairs."
+      }
+    ],
+    "answer": "A, C, E",
+    "answerKeys": [
+      "A",
+      "C",
+      "E"
+    ],
+    "multi": true,
+    "orig_number": 39,
+    "id": "s33_q90"
+  },
+  {
+    "number": 91,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Look at the formula <strong><code>HgO</code></strong>. Only two elements exist inside that powder — one forms the dark/silvery liquid deposit on the glass, so which element must form the gas?",
+    "explanation": "Spot on! <code>HgO</code> contains only mercury (<code>Hg</code>) and oxygen (<code>O</code>). When broken down by heat, mercury forms the silvery/dark deposit on the cool tube wall, and <strong>oxygen (<code>O₂</code>)</strong> escapes as gas bubbles collected over water!",
+    "image": {
+      "src": "images/fig_11_heating_hgo_apparatus.png",
+      "alt": "Diagram of Bunsen burner heating reddish-orange powder in a test tube, collecting gas bubbles over water",
+      "width": 950,
+      "height": 520
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "A scientist heats a **reddish-orange powder** in the apparatus above. Dark/silvery drops appear on the cooler upper glass wall, and gas bubbles collect inside the inverted tube over water. Later, the scientist learns the starting powder was **mercuric oxide (`HgO`)**. Which gas collected in the inverted tube?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Hydrogen (`H₂`)",
+        "html": "Hydrogen (<code>H₂</code>)"
+      },
+      {
+        "key": "B",
+        "text": "Oxygen (`O₂`)",
+        "html": "Oxygen (<code>O₂</code>)"
+      },
+      {
+        "key": "C",
+        "text": "Carbon dioxide (`CO₂`)",
+        "html": "Carbon dioxide (<code>CO₂</code>)"
+      },
+      {
+        "key": "D",
+        "text": "Mercury gas (`Hg`) mixed with water",
+        "html": "Mercury gas (<code>Hg</code>) mixed with water"
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 29,
+    "id": "s33_q91"
+  },
+  {
+    "number": 92,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Separate two different questions: (1) What is the atom ratio inside <em>one</em> molecule? (That gives the chemical formula.) (2) How many spheres are drawn altogether inside the whole circle?",
+    "explanation": "Bravo! Showing 3 separate molecules does <strong>not</strong> change water's chemical formula — each molecule is still <code>2 H : 1 O</code>, so the formula is always <strong><code>H₂O</code></strong>. Meanwhile, counting every sphere across all 3 molecules gives <code>3 × 3 = 9</code> total atoms (<code>6 H + 3 O</code>)!",
+    "image": {
+      "src": "images/fig_06_three_water_molecules_beaker.png",
+      "alt": "Magnified circular view inside a drop of water showing 3 separate identical water molecules",
+      "width": 760,
+      "height": 500
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "*Color key: **Red** = oxygen (`O`), **White** = hydrogen (`H`).*\n\nThe diagram zooms into a tiny drop of water and shows **3 separate water molecules**. What is the **correct chemical formula** of this compound, and how many **total atoms** are drawn inside the circle?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Formula: `H₂O`; 9 atoms total shown",
+        "html": "Formula: <code>H₂O</code>; 9 atoms total shown"
+      },
+      {
+        "key": "B",
+        "text": "Formula: `H₆O₃`; 9 atoms total shown",
+        "html": "Formula: <code>H₆O₃</code>; 9 atoms total shown"
+      },
+      {
+        "key": "C",
+        "text": "Formula: `H₂O`; 3 atoms total shown",
+        "html": "Formula: <code>H₂O</code>; 3 atoms total shown"
+      },
+      {
+        "key": "D",
+        "text": "Formula: `H₃O₆`; 9 atoms total shown",
+        "html": "Formula: <code>H₃O₆</code>; 9 atoms total shown"
+      }
+    ],
+    "answer": "A",
+    "answerKeys": [
+      "A"
+    ],
+    "multi": false,
+    "orig_number": 16,
+    "id": "s33_q92"
+  },
+  {
+    "number": 93,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Count how many atoms are in <strong>one</strong> molecule first (<code>CH₄</code>), then think about what a chemical formula represents vs. what a sample count represents!",
+    "explanation": "Crystal clear! You separated <em>formula of one unit</em> (<code>CH₄</code>) from <em>total spheres in a multi-molecule drawing</em> (<code>15</code> atoms)!",
+    "image": {
+      "src": "images/fig_25_methane_space_filling_frq.png",
+      "alt": "Glossy 3D space-filling model of methane showing 1 dark gray sphere bonded to 4 white spheres",
+      "width": 620,
+      "height": 420
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "*Color key: **Dark gray** = carbon (`C`), **White** = hydrogen (`H`).*\n\n1. Count the atoms of each element in the model above, name the compound, and write its **chemical formula**.\n2. Suppose a textbook illustrator draws **3 separate copies** of this exact molecule floating inside a balloon. Explain why the chemical formula written in the caption must **still be `CH₄`** and **NOT `C₃H₁₂`** — and calculate the **total number of atoms** drawn inside the balloon.",
+    "model_answer": "<ol>\n<li><strong>Count, name, formula:</strong> <strong>1 carbon atom</strong> (dark gray) and <strong>4 hydrogen atoms</strong> (white); compound name = <strong>methane</strong>; chemical formula = <strong><code>CH₄</code></strong>.</li>\n<li><strong>Why still <code>CH₄</code> (not <code>C₃H₁₂</code>):</strong> A chemical formula shows the <strong>fixed ratio of atoms inside one molecule</strong> of the compound (<code>1 C : 4 H</code>), NOT the total number of atoms in the whole balloon. Drawing 3 separate methane molecules gives 3 copies of <code>CH₄</code>, so the formula stays <strong><code>CH₄</code></strong>.</li>\n<li><strong>Total atoms inside the balloon:</strong> Each molecule has <code>1 + 4 = 5</code> atoms, so 3 molecules contain <code>3 × 5 =</code> <strong>15 total atoms</strong> (<code>3 C + 12 H</code>).</li>\n</ol>",
+    "orig_number": 57,
+    "id": "s33_q93"
+  },
+  {
+    "number": 94,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Look right at the letter <strong><code>N</code></strong> — does \"no number written\" mean <code>0</code> atoms or <code>1</code> atom?",
+    "explanation": "Classic trap defeated! Always mentally write in every invisible <code>1</code> (<code>N¹O₂</code> in your head — never on paper!) before adding up total atoms in a molecule!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "**Student Atom Count:** *\"One molecule of nitrogen dioxide (**`NO₂`**) contains **2 atoms total**, because the only number written in the formula is **`2`**.\"*",
+    "student_table_flag": false,
+    "question": "Find the mistake and calculate the true total number of atoms in one `NO₂` molecule.",
+    "mistake": "<strong>Mistake:</strong> The student forgot to count the <strong>omitted <code>1</code> after <code>N</code></strong> (nitrogen)!",
+    "correct_answer": "One molecule of <strong><code>NO₂</code></strong> contains <strong>1 nitrogen atom + 2 oxygen atoms = 3 atoms total</strong>.",
+    "orig_number": 99,
+    "id": "s33_q94"
+  },
+  {
+    "number": 95,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Does a compound's atom ratio change when you take a larger sample, or does the ratio stay <em>fixed</em>?",
+    "explanation": "Spot on! Because every compound has a <strong>fixed ratio</strong>, a <code>1:1</code> ratio (<code>AgCl</code>) means however many silver atoms you have, there must be the <strong>exact same number</strong> of chlorine atoms — <code>500</code>!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "The chemical formula for **silver chloride** is **`AgCl`**, meaning there is **1 silver atom for every 1 chlorine atom**. Suppose a pure sample of silver chloride contains **500 silver atoms**. How many **chlorine atoms** must be bonded in that sample?",
+    "options": [
+      {
+        "key": "A",
+        "text": "250 chlorine atoms",
+        "html": "250 chlorine atoms"
+      },
+      {
+        "key": "B",
+        "text": "500 chlorine atoms",
+        "html": "500 chlorine atoms"
+      },
+      {
+        "key": "C",
+        "text": "1,000 chlorine atoms",
+        "html": "1,000 chlorine atoms"
+      },
+      {
+        "key": "D",
+        "text": "It is impossible to know because ratios change with sample size.",
+        "html": "It is impossible to know because ratios change with sample size."
+      }
+    ],
+    "answer": "B",
+    "answerKeys": [
+      "B"
+    ],
+    "multi": false,
+    "orig_number": 20,
+    "id": "s33_q95"
+  },
+  {
+    "number": 96,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "How many conditions changed between the original trial and the repeat trial?",
+    "explanation": "Textbook experimental design! Changing <strong>only one variable</strong> (removing baking soda) while holding everything else constant directly isolates whether baking soda was needed to make bubbles form.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "True/False",
+    "statement": "If you repeat the Break Down Water activity **without** adding baking soda — keeping the cup, water volume, paper clips, and 9-volt battery identical — you are running a fair test to check whether baking soda was necessary.",
+    "is_true": true,
+    "raw_answer": "TRUE",
+    "correction": null,
+    "orig_number": 70,
+    "id": "s33_q96"
+  },
+  {
+    "number": 97,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think about <code>CO₂</code> and <code>H₂O</code> — whether you have one drop or one ocean of water, the <code>2</code> in <code>H₂O</code> never changes! Why?",
+    "explanation": "Right on! Subscripts show the fixed <strong>ratio of atoms</strong> of each element combined in one molecule/unit of the compound — <code>2</code> hydrogen atoms for every <code>1</code> oxygen atom in <code>H₂O</code>, no matter how big your sample is.",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "MCQ",
+    "prompt": "What do the **subscript numbers** in a compound's chemical formula show?",
+    "options": [
+      {
+        "key": "A",
+        "text": "The total number of separate molecules inside a container",
+        "html": "The total number of separate molecules inside a container"
+      },
+      {
+        "key": "B",
+        "text": "The exact size (diameter) of each atom in the molecule",
+        "html": "The exact size (diameter) of each atom in the molecule"
+      },
+      {
+        "key": "C",
+        "text": "The alphabetical order of the elements in the compound",
+        "html": "The alphabetical order of the elements in the compound"
+      },
+      {
+        "key": "D",
+        "text": "The ratio (number) of atoms of each element in the compound",
+        "html": "The ratio (number) of atoms of each element in the compound"
+      }
+    ],
+    "answer": "D",
+    "answerKeys": [
+      "D"
+    ],
+    "multi": false,
+    "orig_number": 18,
+    "id": "s33_q97"
+  },
+  {
+    "number": 98,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Try checking formulas with subscripts summing to <code>5</code> — think of <code>1 + 4 = 5</code> and <code>2 + 3 = 5</code>!",
+    "explanation": "Clever detective work! Notice how completely different compounds (<code>CH₄</code> gas vs. <code>Fe₂O₃</code> rust vs. <code>Al₂O₃</code> white solid) can share the same total atom count (<code>5</code>) while having totally different elements and ratios (<code>1:4</code> vs. <code>2:3</code>)!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "**Reverse Formula Detective!** A compound contains **EXACTLY 5 atoms total** in one molecule or formula unit.\n\nName **two completely different compounds** from Section 3.3 that match this clue. For **each** compound, write its **name**, its **chemical formula**, and the **exact atom breakdown** that sums to `5`.",
+    "model_answer": "<strong>Any TWO of these three Section 3.3 compounds earn full credit:</strong>\n<ol>\n<li><strong>Methane — <code>CH₄</code>:</strong> <code>1</code> carbon atom + <code>4</code> hydrogen atoms = <strong>5 atoms</strong>.</li>\n<li><strong>Iron oxide (rust) — <code>Fe₂O₃</code>:</strong> <code>2</code> iron atoms + <code>3</code> oxygen atoms = <strong>5 atoms</strong>.</li>\n<li><strong>Aluminum oxide — <code>Al₂O₃</code>:</strong> <code>2</code> aluminum atoms + <code>3</code> oxygen atoms = <strong>5 atoms</strong>.</li>\n</ol>",
+    "orig_number": 58,
+    "id": "s33_q98"
+  },
+  {
+    "number": 99,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Hard",
+    "hint": "Compare the height of the gas pockets in <strong>Tube A</strong> and <strong>Tube B</strong> with the formula of water (<code>H₂O</code>)!",
+    "explanation": "Great eyes! Because every <code>H₂O</code> molecule has <strong>2 hydrogen atoms for every 1 oxygen atom</strong>, breaking water down produces <strong>twice as much hydrogen gas (<code>H₂</code>)</strong> as oxygen gas (<code>O₂</code>). The bigger gas pocket is always <code>H₂</code>!",
+    "image": {
+      "src": "images/fig_33_mistake_electrolysis_labels.png",
+      "alt": "Water electrolysis diagram where Tube A has twice as much gas space as Tube B, yet Tube A is wrongly labeled O2 and Tube B is wrongly labeled H2",
+      "width": 960,
+      "height": 580
+    },
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Find the Mistake",
+    "student_answer": "",
+    "student_table_flag": false,
+    "question": "Look carefully at the gas volumes **and** the labels inside the electrolysis diagram above! Find the mistake and fix it with a clear explanation.",
+    "mistake": "<strong>Mistake:</strong> The gas labels <strong><code>O₂</code> and <code>H₂</code> are swapped!</strong>",
+    "correct_answer": "<strong>Tube A</strong> (which holds <strong>twice</strong> as much gas) should be labeled <strong><code>H₂</code> (hydrogen)</strong>, and <strong>Tube B</strong> (which holds half as much gas) should be labeled <strong><code>O₂</code> (oxygen)</strong>.",
+    "orig_number": 82,
+    "id": "s33_q99"
+  },
+  {
+    "number": 100,
+    "section": "3.3",
+    "section_title": "Compounds",
+    "lp": "LP1",
+    "level": "Medium",
+    "hint": "Think of pairs from Section 3.3 like water & hydrogen peroxide, sugar & acetic acid, or ethanol & acetic acid!",
+    "explanation": "Fantastic big-picture answer! Backing up your explanation with two concrete pairs proves that even a tiny set of elements (<code>H</code> + <code>O</code>, or <code>C</code> + <code>H</code> + <code>O</code>) can create astonishing variety!",
+    "image": null,
+    "table_markdown": null,
+    "table_html": null,
+    "type": "Written",
+    "prompt": "Even though scientists know **more than 110 elements**, the world around you contains **millions** of different substances. Explain why, and support your explanation with **two pairs of different compounds** that are each made from the **same elements**.",
+    "model_answer": "Elements act like building blocks (or letters of an alphabet). The <strong>more than 110 elements</strong> can combine in huge numbers of different combinations, fixed ratios, and molecular arrangements to form millions of distinct compounds.\n\n<strong>Two valid pairs of different compounds made from the same elements (any 2 pairs):</strong>\n<ul>\n<li><strong>Water (<code>H₂O</code>)</strong> and <strong>hydrogen peroxide (<code>H₂O₂</code>)</strong> — both contain only hydrogen and oxygen.</li>\n<li><strong>Sugar (<code>C₁₂H₂₂O₁₁</code>)</strong> and <strong>acetic acid (<code>C₂H₄O₂</code>)</strong> — both contain only carbon, hydrogen, and oxygen <em>(or ethanol and acetic acid; or glucose and acetic acid)</em>.</li>\n<li><strong>Carbon monoxide (<code>CO</code>)</strong> and <strong>carbon dioxide (<code>CO₂</code>)</strong> — both contain only carbon and oxygen <em>(or <code>NO</code> and <code>NO₂</code>)</em>.</li>\n</ul>",
+    "orig_number": 54,
+    "id": "s33_q100"
   }
 ]

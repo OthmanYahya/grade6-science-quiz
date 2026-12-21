@@ -99,6 +99,10 @@
   --sec-32-accent: #4A5D8A;       /* Archival Dusty Indigo */
   --sec-32-bg: #EDEFF7;
   --sec-32-border: #4A5D8A;
+
+  --sec-33-accent: #5E6B2D;       /* Archival Olive Moss */
+  --sec-33-bg: #F1F4E7;
+  --sec-33-border: #5E6B2D;
   
   /* Assessment Feedback (Color + Icon/Label required) */
   --feedback-correct-ink: #14492E;
@@ -415,6 +419,12 @@ code {
   border-color: var(--sec-32-accent);
   color: var(--sec-32-accent);
   background: var(--sec-32-bg);
+}
+
+.specimen-tag.sec-33 {
+  border-color: var(--sec-33-accent);
+  color: var(--sec-33-accent);
+  background: var(--sec-33-bg);
 }
 
 .specimen-tag.level-hard {
@@ -1213,6 +1223,10 @@ code {
 
 .section-card-32 {
   border-top: 6px solid var(--sec-32-accent);
+}
+
+.section-card-33 {
+  border-top: 6px solid var(--sec-33-accent);
 }
 
 .section-card-header {
