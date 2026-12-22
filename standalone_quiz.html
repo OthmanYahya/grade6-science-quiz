@@ -1104,23 +1104,29 @@ code {
   .bottom-action-bar .progress-text {
     font-size: 0.88rem;
   }
-  /* On narrow phones the three nowrap items overflow the bar and clip the
-     Next button; wrap the progress onto its own centered row instead. */
+  /* Long in-card labels ("Check my correction & reveal solution →") must wrap
+     instead of poking past the card on phones. */
+  .field-plate .btn-action, .results-card .btn-action {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ≤420px the three-in-a-row bar can no longer fit: wrap progress below and
+   stretch Prev/Next to fill the row. Above 420 the classic one-row bar fits. */
+@media (max-width: 420px) {
   .action-bar-inner {
     flex-wrap: wrap;
   }
   .action-bar-left, .action-bar-right {
     flex: 1 1 auto;
   }
+  .action-bar-left .btn-action, .action-bar-right .btn-action {
+    flex: 1 1 auto;
+  }
   .action-bar-progress {
     order: 3;
     flex-basis: 100%;
-  }
-  /* Long in-card labels ("Check my correction & reveal solution →") must wrap
-     instead of poking past the card on phones. */
-  .field-plate .btn-action, .results-card .btn-action {
-    white-space: normal;
-    text-align: center;
   }
 }
 
