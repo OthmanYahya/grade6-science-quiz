@@ -75,7 +75,7 @@
   /* Deep Archival Inks */
   --ink-primary: #1E2A25;
   --ink-secondary: #4A564F;
-  --ink-muted: #6B7871;
+  --ink-muted: #5F6B65;
   --ink-border: #D1C8B4;
   --ink-border-dark: #8E9890;
   --ink-rule: #DDD4C0;
@@ -97,7 +97,7 @@
   --sec-22-bg: #F6EDF3;
   --sec-22-border: #6B2D5C;
 
-  --sec-23-accent: #A86518;       /* Warm Amber Ochre */
+  --sec-23-accent: #98600F;       /* Warm Amber Ochre */
   --sec-23-bg: #FAF3E6;
   --sec-23-border: #A86518;
 
@@ -141,6 +141,11 @@
   --stamp-shadow: 2px 2px 0px var(--ink-primary);
   --stamp-shadow-sm: 1px 1px 0px var(--ink-primary);
   --stamp-shadow-hover: 3px 3px 0px var(--ink-primary);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-enter: 240ms;
 }
 
 /* --- Base & Reset --- */
@@ -150,13 +155,23 @@
   padding: 0;
 }
 
+:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 html {
   font-size: var(--font-size-base);
   background-color: var(--paper-bg);
   color: var(--ink-primary);
   font-family: var(--font-body);
   line-height: var(--line-height-base);
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   /* Keep iPad Safari's overscroll from turning into a page reload (home view). */
   overscroll-behavior-y: contain;
@@ -204,7 +219,7 @@ code {
   font-family: var(--font-mono);
   font-size: 0.9em;
   background: var(--paper-card-alt);
-  padding: 2px 5px;
+  padding: 2px 4px;
   border: 1px solid var(--ink-border);
 }
 
@@ -212,11 +227,8 @@ code {
 .masthead {
   border-bottom: 2px solid var(--ink-primary);
   background: var(--paper-sheet);
-  padding: 18px 20px 14px;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  box-shadow: 0 2px 0 var(--paper-bg);
+  padding: 16px 20px 12px;
+  position: relative;
 }
 
 .masthead-inner {
@@ -231,16 +243,16 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0;
   color: var(--ink-muted);
   border-bottom: 1px dashed var(--ink-border);
-  padding-bottom: 6px;
+  padding-bottom: 8px;
+  gap: 12px;
 }
 
 .catalog-badge {
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-secondary);
 }
 
@@ -251,16 +263,16 @@ code {
 .notebook-title {
   font-family: var(--font-serif);
   font-size: 1.85rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   color: var(--ink-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .notebook-subtitle {
   font-size: 0.95rem;
   color: var(--ink-secondary);
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 /* Top Navigation Tabs (Ledger style tabs) */
@@ -273,7 +285,11 @@ code {
 
 @media (max-width: 600px) {
   .masthead {
-    padding: 10px 14px 8px;
+    padding: 12px 16px 8px;
+  }
+  .masthead-meta {
+    font-size: 0.72rem;
+    gap: 8px;
   }
   .notebook-title {
     font-size: 1.4rem;
@@ -285,32 +301,28 @@ code {
     gap: 4px;
   }
   .nav-tab {
-    padding: 6px 8px;
+    padding: 8px 12px;
     font-size: 0.82rem;
     min-height: 40px;
     gap: 4px;
-  }
-  .tab-icon {
-    width: 14px;
-    height: 14px;
   }
 }
 
 .nav-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: var(--touch-target-min);
-  padding: 8px 14px;
+  padding: 8px 16px;
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-secondary);
   background: var(--paper-card);
   border: 1.5px solid var(--ink-border);
   border-bottom: 2px solid var(--ink-border);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   user-select: none;
 }
 
@@ -328,8 +340,8 @@ code {
 }
 
 .tab-icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 
@@ -361,7 +373,7 @@ code {
 .field-plate {
   background: var(--paper-sheet);
   border: 1.5px solid var(--ink-primary);
-  padding: 24px 22px;
+  padding: 24px;
   position: relative;
   box-shadow: var(--stamp-shadow);
 }
@@ -376,12 +388,11 @@ code {
 .specimen-tag {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0;
   padding: 4px 8px;
   border: 1px solid var(--ink-border-dark);
   background: var(--paper-card-alt);
@@ -442,52 +453,72 @@ code {
   border-color: #B56722;
 }
 
+.specimen-tag.tag-plain {
+  background: var(--paper-sheet);
+}
+
+.specimen-tag.tag-plain-white {
+  background: #FFFFFF;
+}
+
 /* Big Question Numeral in Margin / Header */
 .numeral-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 16px;
   border-bottom: 1px dashed var(--ink-border);
-  padding-bottom: 10px;
+  padding-bottom: 12px;
 }
 
 .question-big-num {
   font-family: var(--font-serif);
   font-size: 2.3rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .question-tags-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
 }
 
 /* --- Question Content Blocks --- */
 .question-prompt-text {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--ink-primary);
-  line-height: 1.5;
-  margin-bottom: 18px;
+  line-height: 1.45;
+  margin-bottom: 20px;
 }
 
 .prompt-lead-in {
   display: block;
+  font-family: var(--font-body);
   font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--ink-muted);
   margin-bottom: 4px;
 }
 
+.prompt-statement {
+  font-weight: 400;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
 /* Student's Wrong Answer Plate (Find the Mistake) */
 .student-attempt-box {
-  background: #FCF7F2;
+  background: var(--paper-card);
   border: 1.5px dashed var(--sec-13-accent);
   padding: 16px;
   margin-bottom: 20px;
@@ -495,31 +526,29 @@ code {
 }
 
 .student-attempt-header {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--sec-13-accent);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .student-attempt-text {
   font-family: var(--font-serif);
   font-size: 1.1rem;
-  font-style: italic;
   color: var(--ink-primary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* Diagrams & Figures in Archival Frame */
 .archival-figure-frame {
-  margin: 18px 0;
+  margin: 20px 0;
   border: 1px solid var(--ink-border-dark);
   background: #FFFFFF;
-  padding: 10px;
+  padding: 12px;
   display: inline-block;
   width: 100%;
 }
@@ -532,6 +561,11 @@ code {
   text-align: center;
   background: #FAF9F6;
   border: 1px solid var(--ink-border);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.archival-figure-interactive:hover {
+  border-color: var(--ink-primary);
 }
 
 .archival-figure-img {
@@ -540,11 +574,6 @@ code {
   max-height: 380px;
   display: inline-block;
   vertical-align: middle;
-  transition: transform 0.15s ease;
-}
-
-.archival-figure-interactive:hover .archival-figure-img {
-  transform: scale(1.015);
 }
 
 .figure-inspect-hint {
@@ -554,10 +583,9 @@ code {
   background: rgba(30, 42, 37, 0.85);
   color: #FFFFFF;
   font-size: 0.75rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 400;
+  padding: 4px 8px;
+  letter-spacing: 0;
   pointer-events: none;
 }
 
@@ -567,14 +595,13 @@ code {
   font-size: 0.9rem;
   color: var(--ink-secondary);
   text-align: center;
-  font-style: italic;
 }
 
 /* Specimen Table Styling */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
-  margin: 18px 0;
+  margin: 20px 0;
   border: 1.5px solid var(--ink-primary);
   background: #FFFFFF;
 }
@@ -590,14 +617,14 @@ code {
   background: var(--paper-card-alt);
   color: var(--ink-primary);
   font-family: var(--font-serif);
-  font-weight: 700;
-  padding: 10px 12px;
+  font-weight: 600;
+  padding: 8px 12px;
   border-bottom: 2px solid var(--ink-primary);
   border-right: 1px solid var(--ink-border);
 }
 
 .specimen-table td {
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--ink-border);
   border-right: 1px solid var(--ink-border);
   color: var(--ink-primary);
@@ -618,14 +645,14 @@ code {
 .mcq-options-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin: 20px 0;
 }
 
 .mcq-option-btn {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
   min-height: var(--touch-target-min);
   padding: 12px 16px;
   background: var(--paper-card);
@@ -637,14 +664,13 @@ code {
   text-align: left;
   cursor: pointer;
   box-shadow: var(--stamp-shadow-sm);
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   width: 100%;
 }
 
 .mcq-option-btn:hover:not(:disabled) {
   background: var(--paper-sheet);
   box-shadow: var(--stamp-shadow);
-  transform: translateY(-1px);
 }
 
 .mcq-option-btn:active:not(:disabled) {
@@ -661,7 +687,7 @@ code {
   justify-content: center;
   font-family: var(--font-serif);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--paper-sheet);
   border: 1.5px solid var(--ink-primary);
   color: var(--ink-primary);
@@ -669,17 +695,26 @@ code {
 
 .mcq-text-content {
   flex: 1;
-  padding-top: 3px;
+  padding-top: 2px;
 }
 
 .mcq-feedback-status {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  padding: 3px 8px;
-  border-radius: 0;
-  text-transform: uppercase;
+  font-weight: 400;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+.mcq-feedback-status.is-correct {
+  color: var(--feedback-correct-ink);
+}
+
+.mcq-feedback-status.is-wrong {
+  color: var(--feedback-wrong-ink);
 }
 
 /* MCQ Selected / Correct / Wrong states */
@@ -724,7 +759,7 @@ code {
 .tf-buttons-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 16px;
   margin: 20px 0;
 }
 
@@ -733,22 +768,44 @@ code {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 58px;
-  padding: 14px;
+  gap: 4px;
+  min-height: 56px;
+  padding: 12px 16px;
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--paper-card);
   border: 2px solid var(--ink-primary);
   color: var(--ink-primary);
   cursor: pointer;
   box-shadow: var(--stamp-shadow);
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
 .tf-choice-btn:hover:not(:disabled) {
   background: var(--paper-sheet);
-  box-shadow: var(--stamp-shadow-hover);
+}
+
+.tf-choice-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.tf-result-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.tf-result-note.is-correct {
+  color: var(--feedback-correct-ink);
+}
+
+.tf-result-note.is-wrong {
+  color: var(--feedback-wrong-ink);
 }
 
 .tf-choice-btn.state-correct {
@@ -771,13 +828,13 @@ code {
 
 /* Student Input for Find the Mistake & Written */
 .student-input-container {
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .student-textarea {
   width: 100%;
-  min-height: 110px;
-  padding: 14px;
+  min-height: 112px;
+  padding: 12px 16px;
   font-family: var(--font-body);
   font-size: 1.05rem;
   color: var(--ink-primary);
@@ -795,35 +852,37 @@ code {
 
 /* Revealed Solution Box */
 .solution-reveal-plate {
-  margin-top: 22px;
-  padding: 18px;
-  background: #FAF7EE;
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--paper-card);
   border: 1.5px solid var(--ink-primary);
-  border-left: 6px solid var(--sec-12-accent);
+  border-left: 4px solid var(--sec-12-accent);
   position: relative;
-  animation: fadeInCalm 0.25s ease-out;
+  animation: riseIn var(--dur-enter) var(--ease);
 }
 
 .solution-reveal-plate.for-false {
   border-left-color: var(--sec-13-accent);
 }
 
-@keyframes fadeInCalm {
-  from { opacity: 0; transform: translateY(4px); }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .solution-reveal-plate, .mcq-option-btn, .nav-tab {
-    animation: none !important;
-    transition: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 .solution-section-title {
   font-family: var(--font-serif);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-primary);
   margin-bottom: 8px;
   display: flex;
@@ -834,15 +893,15 @@ code {
 .solution-correction-highlight {
   background: var(--feedback-wrong-bg);
   border: 1px solid var(--feedback-wrong-border);
-  padding: 10px 14px;
-  margin: 10px 0 14px;
+  padding: 12px 16px;
+  margin: 12px 0;
   color: var(--feedback-wrong-ink);
-  font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .solution-explanation-text {
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--ink-primary);
   margin-top: 8px;
@@ -850,16 +909,15 @@ code {
 
 /* Self-Check Buttons: I got it / Partly / Not yet */
 .self-check-container {
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px dashed var(--ink-border);
 }
 
 .self-check-prompt {
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--ink-muted);
   margin-bottom: 8px;
 }
@@ -872,25 +930,53 @@ code {
 
 .self-btn {
   min-height: var(--touch-target-min);
-  padding: 8px 10px;
+  padding: 8px 12px;
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 400;
   cursor: pointer;
   border: 1.5px solid var(--ink-primary);
   background: var(--paper-sheet);
   box-shadow: var(--stamp-shadow-sm);
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 4px;
   text-align: center;
 }
 
 .self-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--stamp-shadow);
+  background: var(--paper-card);
+}
+
+.self-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.self-btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.self-btn-note {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.self-btn.got-it.selected:hover {
+  background: var(--feedback-correct-ink);
+}
+
+.self-btn.partly.selected:hover {
+  background: var(--feedback-partly-ink);
+}
+
+.self-btn.not-yet.selected:hover {
+  background: var(--feedback-wrong-ink);
 }
 
 .self-btn.got-it {
@@ -922,23 +1008,23 @@ code {
 
 /* --- Taped-On Field Note (Hint) --- */
 .taped-note-container {
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .hint-trigger-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 6px 14px;
+  min-height: 44px;
+  padding: 8px 16px;
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-secondary);
   background: var(--paper-card);
   border: 1.5px dashed var(--ink-border-dark);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .hint-trigger-btn:hover {
@@ -950,9 +1036,9 @@ code {
 .taped-field-note {
   position: relative;
   background: #FCFBF5;
-  border: 1.5px solid #C8BEA7;
-  padding: 20px 18px 16px;
-  margin-top: 14px;
+  border: 1.5px solid var(--ink-border);
+  padding: 20px 20px 16px;
+  margin-top: 16px;
   transform: rotate(-0.3deg);
   box-shadow: 1px 2px 4px rgba(60, 50, 40, 0.08);
 }
@@ -961,11 +1047,11 @@ code {
 .taped-field-note::before {
   content: "";
   position: absolute;
-  top: -9px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 85px;
-  height: 18px;
+  width: 84px;
+  height: 16px;
   background: var(--paper-tape);
   border-left: 1px dashed rgba(160, 150, 130, 0.5);
   border-right: 1px dashed rgba(160, 150, 130, 0.5);
@@ -973,22 +1059,21 @@ code {
 }
 
 .taped-note-header {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--ink-muted);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .taped-note-content {
   font-family: var(--font-serif);
   font-size: 1.05rem;
   color: var(--ink-primary);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 /* --- Sticky Bottom Action Bar (Mobile First) --- */
@@ -1006,7 +1091,15 @@ code {
 
 @media (max-width: 600px) {
   .bottom-action-bar {
-    padding: 8px 10px;
+    padding: 8px 12px;
+  }
+  .bottom-action-bar .btn-action {
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    gap: 4px;
+  }
+  .bottom-action-bar .progress-text {
+    font-size: 0.88rem;
   }
 }
 
@@ -1025,6 +1118,11 @@ code {
   gap: 8px;
 }
 
+.action-bar-progress {
+  text-align: center;
+  flex-shrink: 0;
+}
+
 /* Primary and Secondary Action Buttons */
 .btn-action {
   display: inline-flex;
@@ -1032,13 +1130,14 @@ code {
   justify-content: center;
   gap: 8px;
   min-height: var(--touch-target-min);
-  padding: 10px 18px;
+  padding: 8px 16px;
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
   user-select: none;
-  transition: all 0.15s ease;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   text-decoration: none;
   border: 1.5px solid var(--ink-primary);
 }
@@ -1050,9 +1149,8 @@ code {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2D3E37;
+  background: #2A3A33;
   box-shadow: var(--stamp-shadow);
-  transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -1064,13 +1162,64 @@ code {
 .btn-secondary:hover:not(:disabled) {
   background: var(--paper-sheet);
   box-shadow: var(--stamp-shadow);
-  transform: translateY(-1px);
+}
+
+.btn-action:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .btn-action:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-card-action {
+  width: 100%;
+  margin-top: 16px;
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  box-shadow: var(--stamp-shadow-sm);
+}
+
+.btn-card-action:hover:not(:disabled) {
+  background: var(--paper-sheet);
+  box-shadow: var(--stamp-shadow);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--ink-border-dark);
+  color: var(--ink-muted);
+  box-shadow: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  box-shadow: none;
+}
+
+.link-btn-quiet {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.link-btn-quiet:hover {
+  color: var(--ink-primary);
 }
 
 /* Progress Rail / Counter */
@@ -1083,8 +1232,10 @@ code {
 .progress-text {
   font-family: var(--font-serif);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-rail {
@@ -1097,33 +1248,48 @@ code {
 .progress-fill {
   height: 100%;
   background: var(--sec-12-accent);
-  transition: width 0.2s ease;
 }
 
 /* --- Desktop Side Rail (Field Journal Navigator) --- */
 .journal-side-rail {
   background: var(--paper-card);
   border: 1.5px solid var(--ink-primary);
-  padding: 18px;
+  padding: 20px;
   box-shadow: var(--stamp-shadow-sm);
 }
 
 .side-rail-title {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
   border-bottom: 1px dashed var(--ink-border);
   padding-bottom: 8px;
   margin-bottom: 12px;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.side-rail-title > span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.side-rail-progress {
+  margin-bottom: 16px;
+}
+
+.side-rail-footer {
+  margin-top: 20px;
+  border-top: 1px dashed var(--ink-border);
+  padding-top: 16px;
 }
 
 .question-nav-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  gap: 4px;
   max-height: 400px;
   overflow-y: auto;
   padding: 4px;
@@ -1137,12 +1303,12 @@ code {
   justify-content: center;
   font-family: var(--font-serif);
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--paper-sheet);
   border: 1px solid var(--ink-border-dark);
   color: var(--ink-secondary);
   cursor: pointer;
-  transition: all 0.1s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
 .nav-dot-btn:hover {
@@ -1154,7 +1320,7 @@ code {
   background: var(--ink-primary);
   color: var(--paper-sheet);
   border-color: var(--ink-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .nav-dot-btn.answered-correct {
@@ -1173,7 +1339,26 @@ code {
 .home-workspace {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
+}
+
+.section-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--ink-border);
+}
+
+#sections-heading {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin: 0;
 }
 
 .section-choice-row {
@@ -1191,19 +1376,23 @@ code {
 .section-choice-card {
   background: var(--paper-sheet);
   border: 2px solid var(--ink-primary);
-  padding: 22px;
+  padding: 24px;
   position: relative;
   box-shadow: var(--stamp-shadow);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .section-choice-card:hover {
-  transform: translateY(-2px);
   box-shadow: var(--stamp-shadow-hover);
+}
+
+.section-choice-card:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .section-card-12 {
@@ -1242,19 +1431,21 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 .section-code {
   font-family: var(--font-serif);
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .section-card-title {
   font-family: var(--font-serif);
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-primary);
   margin-bottom: 8px;
   line-height: 1.25;
@@ -1263,22 +1454,26 @@ code {
 .section-card-desc {
   font-size: 0.95rem;
   color: var(--ink-secondary);
-  line-height: 1.45;
+  line-height: 1.5;
   margin-bottom: 16px;
 }
 
 .section-stats-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px 8px;
   font-size: 0.85rem;
   color: var(--ink-muted);
+}
+
+.section-stats-list span {
+  white-space: nowrap;
 }
 
 .mode-selection-deck {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 16px;
 }
 
 @media (min-width: 768px) {
@@ -1290,33 +1485,37 @@ code {
 .mode-action-card {
   background: var(--paper-card);
   border: 1.5px solid var(--ink-primary);
-  padding: 20px 18px;
+  padding: 20px;
   box-shadow: var(--stamp-shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
 .mode-action-card:hover {
   background: var(--paper-sheet);
-  transform: translateY(-2px);
   box-shadow: var(--stamp-shadow);
+}
+
+.mode-action-card:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .mode-card-title {
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 700;
-  margin: 6px 0 6px;
+  font-weight: 600;
+  margin: 8px 0;
   color: var(--ink-primary);
 }
 
 .mode-card-desc {
   font-size: 0.92rem;
   color: var(--ink-secondary);
-  line-height: 1.45;
+  line-height: 1.5;
   margin-bottom: 16px;
 }
 
@@ -1324,20 +1523,22 @@ code {
 .progress-ledger {
   background: var(--paper-sheet);
   border: 1.5px solid var(--ink-primary);
-  padding: 20px 22px;
+  padding: 20px 24px;
   box-shadow: var(--stamp-shadow-sm);
 }
 
 .ledger-header {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 600;
   border-bottom: 1px dashed var(--ink-border);
   padding-bottom: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .ledger-grid {
@@ -1355,21 +1556,25 @@ code {
 .ledger-cell {
   background: var(--paper-card);
   border: 1px solid var(--ink-border);
-  padding: 12px 14px;
+  padding: 12px 16px;
 }
 
 .ledger-cell-num {
   font-family: var(--font-serif);
   font-size: 1.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-primary);
-  line-height: 1;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-cell-num.is-alert {
+  color: var(--sec-13-accent);
 }
 
 .ledger-cell-label {
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   color: var(--ink-muted);
   margin-top: 4px;
 }
@@ -1387,8 +1592,10 @@ code {
 .setup-title {
   font-family: var(--font-serif);
   font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 6px;
+  font-weight: 600;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  line-height: 1.15;
 }
 
 .setup-desc {
@@ -1396,21 +1603,58 @@ code {
   color: var(--ink-secondary);
   margin-bottom: 24px;
   border-bottom: 1px dashed var(--ink-border);
-  padding-bottom: 12px;
+  padding-bottom: 16px;
 }
 
 .form-group {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+}
+
+.form-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 8px;
+}
+
+.form-helper {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin: 0 0 12px;
+}
+
+.form-inline-actions {
+  font-size: 0.85rem;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.form-error {
+  color: var(--feedback-wrong-ink);
+  font-size: 0.85rem;
+  margin-top: 8px;
 }
 
 .form-label {
   display: block;
   font-weight: 700;
   font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   color: var(--ink-secondary);
   margin-bottom: 8px;
+}
+
+.setup-actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+}
+
+.setup-actions .btn-primary {
+  flex: 1;
 }
 
 .option-pill-group {
@@ -1421,17 +1665,21 @@ code {
 
 .pill-option {
   flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   min-height: var(--touch-target-min);
-  padding: 8px 14px;
+  padding: 8px 16px;
   background: var(--paper-card);
   border: 1.5px solid var(--ink-border-dark);
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-primary);
   cursor: pointer;
   text-align: center;
-  transition: all 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 
 .pill-option:hover {
@@ -1447,26 +1695,27 @@ code {
 }
 
 .pill-option .pill-check {
-  display: inline-block;
-  margin-right: 4px;
-  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 400;
 }
 
 .subtle-link-btn {
   background: none;
   border: none;
-  padding: 2px 6px;
-  font-family: var(--font-serif);
-  font-size: 0.88rem;
-  font-weight: 700;
+  padding: 4px 8px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
   text-decoration: underline;
+  text-underline-offset: 2px;
   cursor: pointer;
-  color: var(--ink-primary);
-  transition: opacity 0.15s ease;
+  color: var(--ink-secondary);
+  transition: color var(--dur-fast) var(--ease);
 }
 
 .subtle-link-btn:hover {
-  opacity: 0.7;
+  color: var(--ink-primary);
 }
 
 /* --- Mock Exam Timer & Bar --- */
@@ -1474,10 +1723,23 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   background: var(--paper-card-alt);
   border: 1.5px solid var(--ink-primary);
-  padding: 10px 16px;
-  margin-bottom: 18px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.exam-answered-count {
+  margin-left: 8px;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+.untimed-note {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
 }
 
 .timer-display {
@@ -1492,12 +1754,6 @@ code {
 
 .timer-warning {
   color: var(--feedback-wrong-ink);
-  animation: pulseTimer 1s infinite alternate;
-}
-
-@keyframes pulseTimer {
-  from { opacity: 0.7; }
-  to { opacity: 1; }
 }
 
 /* --- Exam Results Screen --- */
@@ -1506,8 +1762,43 @@ code {
   margin: 0 auto;
   background: var(--paper-sheet);
   border: 2px solid var(--ink-primary);
-  padding: 32px 26px;
+  padding: 32px 24px;
   box-shadow: var(--stamp-shadow);
+}
+
+.results-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  margin-top: 8px;
+  line-height: 1.15;
+}
+
+.results-subtitle {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.results-section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 24px;
+  line-height: 1.25;
+}
+
+.results-note {
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  margin-top: 8px;
+}
+
+.results-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .score-hero-box {
@@ -1521,34 +1812,51 @@ code {
 .score-big-num {
   font-family: var(--font-serif);
   font-size: 3.5rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .score-grade-text {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-secondary);
-  margin-top: 6px;
+  margin-top: 8px;
+}
+
+.score-points-note {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-top: 8px;
 }
 
 .results-breakdown-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 20px 0;
+  margin: 16px 0 24px;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .results-breakdown-table th,
 .results-breakdown-table td {
-  padding: 10px 12px;
+  padding: 12px;
   border-bottom: 1px solid var(--ink-border);
   text-align: left;
 }
 
+.results-breakdown-table th:not(:first-child),
+.results-breakdown-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
 .results-breakdown-table th {
   font-family: var(--font-serif);
+  font-weight: 600;
   background: var(--paper-card-alt);
+  border-bottom: 2px solid var(--ink-primary);
 }
 
 /* --- Modal / Lightbox --- */
@@ -1585,32 +1893,37 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 12px 16px;
   border-bottom: 1.5px solid var(--ink-primary);
   background: var(--paper-card);
 }
 
 .modal-fig-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--ink-secondary);
 }
 
 .modal-close-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 38px;
-  padding: 6px 12px;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
   font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-primary);
   background: var(--paper-sheet);
   border: 1.5px solid var(--ink-primary);
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.modal-close-btn:hover {
+  background: var(--paper-card);
 }
 
 .modal-plate-body {
@@ -1627,7 +1940,7 @@ code {
 }
 
 .modal-plate-footer {
-  padding: 12px 18px;
+  padding: 12px 16px;
   border-top: 1px solid var(--ink-border);
   background: var(--paper-card);
 }
@@ -1635,8 +1948,166 @@ code {
 .modal-caption-text {
   font-family: var(--font-serif);
   font-size: 0.95rem;
-  font-style: italic;
   color: var(--ink-secondary);
+}
+
+
+/* --- View Helpers (Field Notebook Polish) --- */
+.empty-state-plate {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.empty-state-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.empty-state-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+
+.empty-state-text {
+  color: var(--ink-secondary);
+  max-width: 440px;
+  margin: 0 auto 20px;
+}
+
+.mistakes-workspace {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.mistakes-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mistakes-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  margin-top: 8px;
+  line-height: 1.15;
+}
+
+.mistakes-desc {
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.mistakes-filters {
+  margin-bottom: 24px;
+}
+
+.mistakes-practice-all {
+  margin-bottom: 20px;
+}
+
+.mistakes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mistake-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mistake-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mistake-item-prompt {
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.mistake-item-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .mistake-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mistake-item-actions {
+    justify-content: flex-end;
+  }
+}
+
+.selfcheck-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.selfcheck-answer {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--ink-border);
+}
+
+.selfcheck-answer-text {
+  white-space: pre-wrap;
+}
+
+.selfcheck-empty {
+  color: var(--ink-muted);
+}
+
+.mock-selfcheck-item {
+  margin-top: 16px;
+}
+
+.reveal-action-row {
+  margin-top: 8px;
+}
+
+.multi-check-row {
+  margin-top: 16px;
+}
+
+.solution-line {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.solution-line.is-correct {
+  color: var(--feedback-correct-ink);
+}
+
+.model-answer-text {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.selfcheck-line {
+  margin: 8px 0;
+  line-height: 1.5;
 }
 
 </style>
@@ -1650,8 +2121,8 @@ code {
   <header class="masthead">
     <div class="masthead-inner">
       <div class="masthead-meta">
-        <span class="catalog-badge">FIELD NOTEBOOK · VOL. 1</span>
-        <span class="meta-date">GRADE 6 SCIENCE REVIEW</span>
+        <span class="catalog-badge">Field notebook · Vol. 1</span>
+        <span class="meta-date">Grade 6 science review</span>
       </div>
       <div class="masthead-main">
         <h1 class="notebook-title">
@@ -1663,28 +2134,28 @@ code {
       <!-- Top Navigation Tabs -->
       <nav class="top-nav" aria-label="Main Navigation">
         <button type="button" class="nav-tab active" data-view="home" id="tab-home">
-          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 9.5L10 3l7 6.5V17a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
             <path d="M7 18v-7h6v7"/>
           </svg>
           <span>Index</span>
         </button>
         <button type="button" class="nav-tab" data-view="practice-setup" id="tab-practice">
-          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 4h12v12H4z"/>
             <path d="M8 8l4 4m0-4l-4 4"/>
           </svg>
           <span>Practice</span>
         </button>
         <button type="button" class="nav-tab" data-view="mock-setup" id="tab-mock">
-          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="10" cy="10" r="7"/>
             <path d="M10 6v4l3 2"/>
           </svg>
           <span>Mock Exam</span>
         </button>
         <button type="button" class="nav-tab" data-view="mistakes" id="tab-mistakes">
-          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="tab-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2l3 3-9 9H3v-3l9-9z"/>
             <path d="M14 4l2 2"/>
           </svg>
@@ -1703,10 +2174,10 @@ code {
   <div id="image-modal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="modal-fig-caption">
     <div class="modal-plate">
       <div class="modal-plate-header">
-        <span class="modal-fig-label">EXAMINATION SPECIMEN FIGURE</span>
+        <span class="modal-fig-label">Examination specimen figure</span>
         <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close enlarged figure">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"/>
+          <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"/>
           </svg>
           <span>Close</span>
         </button>
@@ -1799,6 +2270,14 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
   const modalImg = document.getElementById('modal-img');
   const modalCaption = document.getElementById('modal-fig-caption');
   const modalCloseBtn = document.getElementById('modal-close-btn');
+
+  // --- Line Icons (one set, 18px, 1.5 stroke) ---
+  const ICON_CHECK = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4L16 6"/></svg>';
+  const ICON_X = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+  const ICON_PARTLY = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M7 10h6"/></svg>';
+  const ICON_INFO = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 6.5h.01"/></svg>';
+  const ICON_PLUS_NOTE = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h6m-3-3v6"/><rect x="3" y="3" width="14" height="14" rx="2"/></svg>';
+  const ICON_CLOCK = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>';
 
   // --- Utilities ---
   function announce(message) {
@@ -2076,7 +2555,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       state.mock.timerInterval = null;
     }
     state.currentView = viewName;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
 
     // Update active top tab
     document.querySelectorAll('.nav-tab').forEach((tab) => {
@@ -2133,28 +2612,18 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       <div class="home-workspace">
         <!-- Section Selection Cards -->
         <section aria-labelledby="sections-heading">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; padding-bottom:8px; border-bottom:1px dashed var(--ink-border);">
-            <h2 id="sections-heading" style="font-family:var(--font-serif); font-size:1.15rem; color:var(--ink-secondary); margin:0;">
+          <div class="section-list-header">
+            <h2 id="sections-heading">
               Exam Curriculum: ${SECTION_IDS.length} Sections (${state.allQuestions.length} Questions Total)
             </h2>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <span class="specimen-tag sec-12">1.2 Classifying</span>
-              <span class="specimen-tag sec-13">1.3 Heredity</span>
-              <span class="specimen-tag sec-21">2.1 Nervous</span>
-              <span class="specimen-tag sec-22">2.2 Immune</span>
-              <span class="specimen-tag sec-23">2.3 Excretory</span>
-              <span class="specimen-tag sec-31">3.1 Matter &amp; Atoms</span>
-              <span class="specimen-tag sec-32">3.2 Periodic Table</span>
-              <span class="specimen-tag sec-33">3.3 Compounds</span>
-            </div>
           </div>
           <div class="section-choice-row">
             <!-- Section 1.2 -->
             <div class="section-choice-card section-card-12" id="card-sec-12" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-12">SECTION 1.2</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-12">Section 1.2</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_12_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2165,7 +2634,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>36 MCQ</span> · <span>24 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 1.2
                 </button>
               </div>
@@ -2175,8 +2644,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="section-choice-card section-card-13" id="card-sec-13" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-13">SECTION 1.3</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-13">Section 1.3</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_13_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2187,7 +2656,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>36 MCQ</span> · <span>24 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 1.3
                 </button>
               </div>
@@ -2197,8 +2666,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="section-choice-card section-card-21" id="card-sec-21" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-21">SECTION 2.1</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-21">Section 2.1</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_21_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2209,7 +2678,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>30 MCQ</span> · <span>20 True/False</span> · <span>15 Find Mistake</span> · <span>35 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 2.1
                 </button>
               </div>
@@ -2219,8 +2688,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="section-choice-card section-card-22" id="card-sec-22" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-22">SECTION 2.2</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-22">Section 2.2</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_22_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2231,7 +2700,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>30 MCQ</span> · <span>20 True/False</span> · <span>15 Find Mistake</span> · <span>35 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 2.2
                 </button>
               </div>
@@ -2241,8 +2710,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="section-choice-card section-card-23" id="card-sec-23" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-23">SECTION 2.3</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-23">Section 2.3</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_23_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2253,7 +2722,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>30 MCQ</span> · <span>20 True/False</span> · <span>15 Find Mistake</span> · <span>35 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 2.3
                 </button>
               </div>
@@ -2263,8 +2732,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="section-choice-card section-card-31" id="card-sec-31" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-31">SECTION 3.1</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-31">Section 3.1</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_31_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2275,7 +2744,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 3.1
                 </button>
               </div>
@@ -2285,8 +2754,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="section-choice-card section-card-32" id="card-sec-32" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-32">SECTION 3.2</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-32">Section 3.2</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_32_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2297,7 +2766,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 3.2
                 </button>
               </div>
@@ -2307,8 +2776,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="section-choice-card section-card-33" id="card-sec-33" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-33">SECTION 3.3</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-33">Section 3.3</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_33_TITLE}</h3>
                 <p class="section-card-desc">
@@ -2319,7 +2788,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
                 <div class="section-stats-list">
                   <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 3.3
                 </button>
               </div>
@@ -2334,13 +2803,13 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <!-- Practice Mode -->
             <div class="mode-action-card" id="card-mode-practice" tabindex="0" role="button">
               <div>
-                <span class="specimen-tag">MODE 1</span>
+                <span class="specimen-tag">Mode 1</span>
                 <h3 class="mode-card-title">Practice Mode</h3>
                 <p class="mode-card-desc">
                   Step-by-step questions with instant feedback, model explanations, free hints, and custom random sets (20, 40, 60, or 100 questions from your chosen sections).
                 </p>
               </div>
-              <button type="button" class="btn-action btn-secondary" style="width:100%;">
+              <button type="button" class="btn-action btn-secondary btn-block">
                 Configure Practice →
               </button>
             </div>
@@ -2348,13 +2817,13 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <!-- Mock Exam -->
             <div class="mode-action-card" id="card-mode-mock" tabindex="0" role="button">
               <div>
-                <span class="specimen-tag">MODE 2</span>
+                <span class="specimen-tag">Mode 2</span>
                 <h3 class="mode-card-title">Mock Exam</h3>
                 <p class="mode-card-desc">
                   Timed or untimed exam test (20, 40, 60, or 100 questions). Hints off, answers scored at the end with a full breakdown.
                 </p>
               </div>
-              <button type="button" class="btn-action btn-secondary" style="width:100%;">
+              <button type="button" class="btn-action btn-secondary btn-block">
                 Start Mock Exam →
               </button>
             </div>
@@ -2362,13 +2831,13 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <!-- My Mistakes -->
             <div class="mode-action-card" id="card-mode-mistakes" tabindex="0" role="button">
               <div>
-                <span class="specimen-tag">MODE 3</span>
+                <span class="specimen-tag">Mode 3</span>
                 <h3 class="mode-card-title">My Mistakes</h3>
                 <p class="mode-card-desc">
                   Targeted retry notebook of every question answered incorrectly or marked "not yet".
                 </p>
               </div>
-              <button type="button" class="btn-action btn-secondary" style="width:100%;">
+              <button type="button" class="btn-action btn-secondary btn-block">
                 Review Mistakes (${mistakesCount}) →
               </button>
             </div>
@@ -2378,27 +2847,27 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         <!-- Progress Summary Ledger -->
         <section class="progress-ledger" aria-labelledby="ledger-title">
           <div class="ledger-header">
-            <span id="ledger-title">STUDENT PROGRESS LEDGER</span>
-            <button type="button" id="btn-reset-progress" style="background:none; border:none; font-family:var(--font-body); font-size:0.8rem; color:var(--ink-muted); cursor:pointer; text-decoration:underline;">
-              Reset Saved Progress
+            <span id="ledger-title">Student progress ledger</span>
+            <button type="button" id="btn-reset-progress" class="link-btn-quiet">
+              Reset saved progress
             </button>
           </div>
           <div class="ledger-grid">
             <div class="ledger-cell">
               <div class="ledger-cell-num">${totalAnswered} / ${state.allQuestions.length}</div>
-              <div class="ledger-cell-label">Questions Attempted</div>
+              <div class="ledger-cell-label">Questions attempted</div>
             </div>
             <div class="ledger-cell">
               <div class="ledger-cell-num">${correctCount}</div>
-              <div class="ledger-cell-label">Questions Mastered</div>
+              <div class="ledger-cell-label">Questions mastered</div>
             </div>
             <div class="ledger-cell">
-              <div class="ledger-cell-num" style="color:var(--sec-13-accent);">${mistakesCount}</div>
-              <div class="ledger-cell-label">Mistakes To Retry</div>
+              <div class="ledger-cell-num is-alert">${mistakesCount}</div>
+              <div class="ledger-cell-label">Mistakes to retry</div>
             </div>
             <div class="ledger-cell">
               <div class="ledger-cell-num">${hintsCount}</div>
-              <div class="ledger-cell-label">Hints Consulted</div>
+              <div class="ledger-cell-label">Hints consulted</div>
             </div>
           </div>
         </section>
@@ -2451,89 +2920,89 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
     appRoot.innerHTML = `
       <div class="setup-form-card">
-        <span class="specimen-tag">MODE 1 CONFIGURATION</span>
-        <h2 class="setup-title" style="margin-top:6px;">Practice Session Setup</h2>
+        <span class="specimen-tag">Mode 1 configuration</span>
+        <h2 class="setup-title">Practice Session Setup</h2>
         <p class="setup-desc">
-          Choose which sections to include, pick your set length, and test your knowledge with free hints and instant feedback.
+          Choose sections and set length. Every question includes free hints and instant feedback.
         </p>
 
         <!-- Section Multi-Select Picker -->
         <div class="form-group">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-            <label class="form-label" style="margin-bottom:0;">1. Choose Sections to Include</label>
-            <div style="font-size:0.85rem; display:flex; gap:10px; align-items:center;">
+          <div class="form-group-head">
+            <label class="form-label">1. Choose sections to include</label>
+            <div class="form-inline-actions">
               <button type="button" id="practice-select-all-secs" class="subtle-link-btn">
-                Select All
+                Select all
               </button>
-              <span style="color:var(--ink-border-dark);">|</span>
+              <span aria-hidden="true" style="color:var(--ink-border-dark);">|</span>
               <button type="button" id="practice-clear-all-secs" class="subtle-link-btn">
                 Clear
               </button>
             </div>
           </div>
-          <p style="font-size:0.85rem; color:var(--ink-secondary); margin-top:0; margin-bottom:10px;">
-            Tap sections to toggle them into your practice session:
+          <p class="form-helper">
+            Tap sections to toggle them into your practice session
           </p>
           <div class="option-pill-group" id="practice-group-sec">
             <button type="button" class="pill-option active" data-sec="1.2">
-              <span class="pill-check">✓</span> 1.2 Classifying (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 1.2 Classifying (100)
             </button>
             <button type="button" class="pill-option active" data-sec="1.3">
-              <span class="pill-check">✓</span> 1.3 Heredity (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 1.3 Heredity (100)
             </button>
             <button type="button" class="pill-option active" data-sec="2.1">
-              <span class="pill-check">✓</span> 2.1 Nervous System (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 2.1 Nervous System (100)
             </button>
             <button type="button" class="pill-option active" data-sec="2.2">
-              <span class="pill-check">✓</span> 2.2 Immune System (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 2.2 Immune System (100)
             </button>
             <button type="button" class="pill-option active" data-sec="2.3">
-              <span class="pill-check">✓</span> 2.3 Excretory System (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 2.3 Excretory System (100)
             </button>
             <button type="button" class="pill-option active" data-sec="3.1">
-              <span class="pill-check">✓</span> 3.1 Atoms &amp; Molecules (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 3.1 Atoms &amp; Molecules (100)
             </button>
             <button type="button" class="pill-option active" data-sec="3.2">
-              <span class="pill-check">✓</span> 3.2 Periodic Table (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 3.2 Periodic Table (100)
             </button>
             <button type="button" class="pill-option active" data-sec="3.3">
-              <span class="pill-check">✓</span> 3.3 Compounds (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 3.3 Compounds (100)
             </button>
           </div>
-          <div id="practice-sec-error" style="color:var(--feedback-wrong-ink); font-size:0.85rem; margin-top:6px; display:none; font-weight:700;">
-            Please select at least one section.
+          <div id="practice-sec-error" class="form-error" style="display:none;">
+            Select at least one section
           </div>
         </div>
 
         <!-- Practice Set Length (Count Picker) -->
         <div class="form-group">
-          <label class="form-label">2. Practice Set Length</label>
+          <label class="form-label">2. Practice set length</label>
           <div class="option-pill-group" id="practice-group-count">
-            <button type="button" class="pill-option active" data-val="20">20 Questions (Quick)</button>
-            <button type="button" class="pill-option" data-val="40">40 Questions (Standard)</button>
-            <button type="button" class="pill-option" data-val="60">60 Questions (Comprehensive)</button>
-            <button type="button" class="pill-option" data-val="100">100 Questions (Mastery Set)</button>
-            <button type="button" class="pill-option" data-val="all">All Matching Questions</button>
+            <button type="button" class="pill-option active" data-val="20">20 questions (quick)</button>
+            <button type="button" class="pill-option" data-val="40">40 questions (standard)</button>
+            <button type="button" class="pill-option" data-val="60">60 questions (comprehensive)</button>
+            <button type="button" class="pill-option" data-val="100">100 questions (mastery set)</button>
+            <button type="button" class="pill-option" data-val="all">All matching questions</button>
           </div>
         </div>
 
         <!-- Question Type Picker -->
         <div class="form-group">
-          <label class="form-label">3. Question Format</label>
+          <label class="form-label">3. Question format</label>
           <div class="option-pill-group" id="practice-group-type">
-            <button type="button" class="pill-option active" data-val="all">All Formats</button>
-            <button type="button" class="pill-option" data-val="MCQ">Multiple Choice</button>
+            <button type="button" class="pill-option active" data-val="all">All formats</button>
+            <button type="button" class="pill-option" data-val="MCQ">Multiple choice</button>
             <button type="button" class="pill-option" data-val="True/False">True / False</button>
-            <button type="button" class="pill-option" data-val="Find the Mistake">Find Mistake</button>
+            <button type="button" class="pill-option" data-val="Find the Mistake">Find mistake</button>
             <button type="button" class="pill-option" data-val="Written">Written</button>
           </div>
         </div>
 
         <!-- Level Picker -->
         <div class="form-group">
-          <label class="form-label">4. Difficulty Level</label>
+          <label class="form-label">4. Difficulty level</label>
           <div class="option-pill-group" id="practice-group-level">
-            <button type="button" class="pill-option active" data-val="all">All Levels</button>
+            <button type="button" class="pill-option active" data-val="all">All levels</button>
             <button type="button" class="pill-option" data-val="Medium">Medium</button>
             <button type="button" class="pill-option" data-val="Hard">Hard</button>
           </div>
@@ -2541,16 +3010,16 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
         <!-- Question Order -->
         <div class="form-group">
-          <label class="form-label">5. Question Order</label>
+          <label class="form-label">5. Question order</label>
           <div class="option-pill-group" id="practice-group-order">
-            <button type="button" class="pill-option active" data-val="random">Randomized Shuffle (Recommended)</button>
-            <button type="button" class="pill-option" data-val="sequential">Sequential (Topic Order)</button>
+            <button type="button" class="pill-option active" data-val="random">Randomized shuffle (recommended)</button>
+            <button type="button" class="pill-option" data-val="sequential">Sequential (topic order)</button>
           </div>
         </div>
 
-        <div style="margin-top:30px; display:flex; gap:12px;">
-          <button type="button" id="btn-start-practice" class="btn-action btn-primary" style="flex:1;">
-            Begin Practice Session →
+        <div class="setup-actions">
+          <button type="button" id="btn-start-practice" class="btn-action btn-primary">
+            Begin practice session →
           </button>
           <button type="button" id="btn-cancel-setup" class="btn-action btn-secondary">
             Cancel
@@ -2573,7 +3042,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           if (!check) {
             check = document.createElement('span');
             check.className = 'pill-check';
-            check.textContent = '✓ ';
+            check.setAttribute('aria-hidden', 'true');
+            check.innerHTML = ICON_CHECK;
             btn.prepend(check);
           }
         } else {
@@ -2665,7 +3135,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     }
 
     if (filtered.length === 0) {
-      alert('No questions match this filter combination. Try selecting more sections or All Levels.');
+      alert('No questions match these filters. Select more sections or All levels.');
       return;
     }
 
@@ -2745,10 +3215,10 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="question-big-num">Q${idx + 1}</div>
             <div class="question-tags-group">
               <span class="specimen-tag ${secTagClass}">SEC ${q.section}</span>
-              <span class="specimen-tag">${q.type.toUpperCase()}</span>
+              <span class="specimen-tag">${q.type}</span>
               <span class="specimen-tag">${q.lp}</span>
-              <span class="specimen-tag ${isHard ? 'level-hard' : ''}">${q.level.toUpperCase()}</span>
-              <span class="specimen-tag" style="background:var(--paper-sheet);">ITEM #${q.number}</span>
+              <span class="specimen-tag ${isHard ? 'level-hard' : ''}">${q.level}</span>
+              <span class="specimen-tag tag-plain">ITEM #${q.number}</span>
             </div>
           </div>
 
@@ -2771,10 +3241,10 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         <!-- Side Rail: Progress & Question Navigation (Desktop) -->
         <aside class="journal-side-rail" aria-label="Question Navigation">
           <div class="side-rail-title">
-            <span>PRACTICE QUESTIONS</span>
+            <span>Practice questions</span>
             <span>${idx + 1} / ${qList.length}</span>
           </div>
-          <div class="progress-rail-container" style="margin-bottom:14px;">
+          <div class="progress-rail-container side-rail-progress">
             <div class="progress-rail">
               <div class="progress-fill" style="width: ${((idx + 1) / qList.length) * 100}%;"></div>
             </div>
@@ -2795,9 +3265,9 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             }).join('')}
           </div>
 
-          <div style="margin-top:20px; border-top:1px dashed var(--ink-border); padding-top:14px;">
-            <button type="button" id="btn-exit-practice" class="btn-action btn-secondary" style="width:100%;">
-              ← Finish Session
+          <div class="side-rail-footer">
+            <button type="button" id="btn-exit-practice" class="btn-action btn-secondary btn-block">
+              ← Finish session
             </button>
           </div>
         </aside>
@@ -2811,12 +3281,12 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
               ← Previous
             </button>
           </div>
-          <div class="progress-rail-container" style="text-align:center;">
+          <div class="progress-rail-container action-bar-progress">
             <span class="progress-text">${idx + 1} of ${qList.length}</span>
           </div>
           <div class="action-bar-right">
             <button type="button" id="btn-next-q" class="btn-action btn-primary">
-              ${idx === qList.length - 1 ? 'Finish →' : 'Next Question →'}
+              ${idx === qList.length - 1 ? 'Finish →' : 'Next question →'}
             </button>
           </div>
         </div>
@@ -2874,7 +3344,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         state.practice.currentIndex++;
         renderPracticeQuestionView();
       } else {
-        alert('You have completed all questions in this practice set!');
+        alert('You have completed all questions in this practice set.');
         setView('home');
       }
     });
@@ -2939,10 +3409,10 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
               const isCorrectOpt = q.multi ? (q.answerKeys || []).includes(opt.key) : opt.key === q.answer;
               if (isCorrectOpt) {
                 stateClass = 'state-correct';
-                statusBadge = '<span class="mcq-feedback-status" style="color:var(--feedback-correct-ink);">[✓] Correct</span>';
+                statusBadge = `<span class="mcq-feedback-status is-correct">${ICON_CHECK}Correct</span>`;
               } else if (isSelected) {
                 stateClass = 'state-wrong';
-                statusBadge = '<span class="mcq-feedback-status" style="color:var(--feedback-wrong-ink);">[✗] Incorrect</span>';
+                statusBadge = `<span class="mcq-feedback-status is-wrong">${ICON_X}Incorrect</span>`;
               } else {
                 stateClass = 'state-dimmed';
               }
@@ -2960,9 +3430,9 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           }).join('')}
         </div>
         ${q.multi && mode === 'practice' && !ansState.answered ? `
-          <div style="margin-top:14px;">
+          <div class="multi-check-row">
             <button type="button" id="btn-check-multi" class="btn-action btn-primary" ${pickedKeys.length === 0 ? 'disabled' : ''}>
-              Check Selected Answers →
+              Check selected answers →
             </button>
           </div>
         ` : ''}
@@ -2985,20 +3455,20 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       }
 
       html += `
-        <div class="question-prompt-text" style="font-weight:400; font-family:var(--font-serif); font-size:1.25rem;">
-          <span class="prompt-lead-in">Statement to Evaluate:</span>
+        <div class="question-prompt-text prompt-statement">
+          <span class="prompt-lead-in">Statement to evaluate:</span>
           "${renderMarkdown(q.statement)}"
         </div>
         <div class="tf-buttons-row">
           <button type="button" class="tf-choice-btn ${trueClass}" data-choice="True">
-            <span>TRUE</span>
-            ${isAnswered && q.is_true ? '<span style="font-size:0.75rem; color:var(--feedback-correct-ink);">[✓] Correct Answer</span>' : ''}
-            ${isAnswered && !q.is_true && ansState.selected === 'True' ? '<span style="font-size:0.75rem; color:var(--feedback-wrong-ink);">[✗] Incorrect</span>' : ''}
+            <span>True</span>
+            ${isAnswered && q.is_true ? `<span class="tf-result-note is-correct">${ICON_CHECK}Correct answer</span>` : ''}
+            ${isAnswered && !q.is_true && ansState.selected === 'True' ? `<span class="tf-result-note is-wrong">${ICON_X}Incorrect</span>` : ''}
           </button>
           <button type="button" class="tf-choice-btn ${falseClass}" data-choice="False">
-            <span>FALSE</span>
-            ${isAnswered && !q.is_true ? '<span style="font-size:0.75rem; color:var(--feedback-correct-ink);">[✓] Correct Answer</span>' : ''}
-            ${isAnswered && q.is_true && ansState.selected === 'False' ? '<span style="font-size:0.75rem; color:var(--feedback-wrong-ink);">[✗] Incorrect</span>' : ''}
+            <span>False</span>
+            ${isAnswered && !q.is_true ? `<span class="tf-result-note is-correct">${ICON_CHECK}Correct answer</span>` : ''}
+            ${isAnswered && q.is_true && ansState.selected === 'False' ? `<span class="tf-result-note is-wrong">${ICON_X}Incorrect</span>` : ''}
           </button>
         </div>
       `;
@@ -3007,11 +3477,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         ${q.student_answer ? `
           <div class="student-attempt-box">
             <div class="student-attempt-header">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="10" cy="10" r="8"/>
-                <path d="M10 6v4m0 4h.01"/>
-              </svg>
-              <span>Student's Work (Contains a Mistake):</span>
+              ${ICON_INFO}
+              <span>Student's work (contains a mistake):</span>
             </div>
             <div class="student-attempt-text">
               "${renderMarkdown(q.student_answer)}"
@@ -3026,31 +3493,31 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         ` : ''}
 
         <div class="student-input-container">
-          <label class="form-label" for="mistake-input-${q.id}">Your Correction (Identify the mistake and write what is correct):</label>
-          <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Type what was wrong and how to fix it...">${escapeHtml(ansState.studentText || '')}</textarea>
+          <label class="form-label" for="mistake-input-${q.id}">Your correction (identify the mistake and write what is correct)</label>
+          <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Describe the mistake and write the correct version">${escapeHtml(ansState.studentText || '')}</textarea>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
-          <button type="button" id="btn-reveal-mistake" class="btn-action btn-primary" style="margin-top:6px;">
-            Check My Correction &amp; Reveal Solution →
+          <button type="button" id="btn-reveal-mistake" class="btn-action btn-primary reveal-action-row">
+            Check my correction &amp; reveal solution →
           </button>
         ` : ''}
       `;
     } else if (q.type === 'Written') {
       html += `
         <div class="question-prompt-text">
-          <span class="prompt-lead-in">Written Question:</span>
+          <span class="prompt-lead-in">Written question:</span>
           ${renderMarkdown(q.prompt)}
         </div>
 
         <div class="student-input-container">
-          <label class="form-label" for="written-input-${q.id}">Your Written Answer:</label>
-          <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your full explanation here before checking the model answer...">${escapeHtml(ansState.studentText || '')}</textarea>
+          <label class="form-label" for="written-input-${q.id}">Your written answer</label>
+          <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your explanation before checking the model answer">${escapeHtml(ansState.studentText || '')}</textarea>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
-          <button type="button" id="btn-reveal-written" class="btn-action btn-primary" style="margin-top:6px;">
-            Compare with Model Answer →
+          <button type="button" id="btn-reveal-written" class="btn-action btn-primary reveal-action-row">
+            Compare with model answer →
           </button>
         ` : ''}
       `;
@@ -3066,11 +3533,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     if (!ansState.hintOpened) {
       return `
         <button type="button" class="hint-trigger-btn" id="btn-open-hint">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M7 10h6m-3-3v6"/>
-            <rect x="3" y="3" width="14" height="14" rx="2"/>
-          </svg>
-          <span>Consult Field Note (Hint)</span>
+          ${ICON_PLUS_NOTE}
+          <span>Consult field note (hint)</span>
         </button>
       `;
     }
@@ -3078,11 +3542,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     return `
       <div class="taped-field-note" role="region" aria-label="Field Note Hint">
         <div class="taped-note-header">
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="10" cy="10" r="7"/>
-            <path d="M10 8v5M10 5.5h.01"/>
-          </svg>
-          <span>OBSERVATION HINT · FIELD NOTE</span>
+          ${ICON_INFO}
+          <span>Observation hint · Field note</span>
         </div>
         <div class="taped-note-content">
           ${renderMarkdown(q.hint)}
@@ -3101,9 +3562,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       html += `
         <div class="solution-reveal-plate">
           <div class="solution-section-title">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 10l4 4L16 6"/>
-            </svg>
+            ${ICON_CHECK}
             <span>${q.multi ? `Correct Answers: Options ${q.answer}` : `Correct Answer: Option ${q.answer}`}</span>
           </div>
           <p class="solution-explanation-text">
@@ -3116,7 +3575,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       html += `
         <div class="solution-reveal-plate ${isFalse ? 'for-false' : ''}">
           <div class="solution-section-title">
-            <span>Statement is: <strong>${q.is_true ? 'TRUE' : 'FALSE'}</strong></span>
+            <span>Statement is: <strong>${q.is_true ? 'True' : 'False'}</strong></span>
           </div>
           ${isFalse ? `
             <div class="solution-correction-highlight">
@@ -3124,7 +3583,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             </div>
           ` : ''}
           <p class="solution-explanation-text">
-            <strong>Scientific Explanation:</strong> ${renderMarkdown(q.explanation)}
+            <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
           </p>
         </div>
       `;
@@ -3132,16 +3591,16 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       html += `
         <div class="solution-reveal-plate">
           <div class="solution-section-title">
-            <span>Solution &amp; Scientific Review</span>
+            <span>Solution &amp; scientific review</span>
           </div>
-          <div style="margin-bottom:10px;">
+          <div class="solution-line">
             <strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}
           </div>
-          <div style="margin-bottom:10px; color:var(--feedback-correct-ink);">
+          <div class="solution-line is-correct">
             <strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}
           </div>
           <p class="solution-explanation-text">
-            <strong>Scientific Explanation:</strong> ${renderMarkdown(q.explanation)}
+            <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
           </p>
           ${renderSelfCheckButtons(q, ansState)}
         </div>
@@ -3152,11 +3611,11 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           <div class="solution-section-title">
             <span>Model Science Answer</span>
           </div>
-          <div style="margin-bottom:12px; font-size:1.05rem; line-height:1.5;">
+          <div class="model-answer-text">
             ${renderMarkdown(q.model_answer)}
           </div>
           <p class="solution-explanation-text">
-            <strong>Scientific Explanation:</strong> ${renderMarkdown(q.explanation)}
+            <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
           </p>
           ${renderSelfCheckButtons(q, ansState)}
         </div>
@@ -3170,19 +3629,19 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     const sel = ansState.status;
     return `
       <div class="self-check-container">
-        <div class="self-check-prompt">Rate Your Answer:</div>
+        <div class="self-check-prompt">Rate your answer</div>
         <div class="self-check-buttons-row">
           <button type="button" class="self-btn got-it ${sel === 'got_it' ? 'selected' : ''}" data-grade="got_it">
-            <span>[✓] I got it</span>
-            <small style="font-size:0.75rem; font-weight:400;">Full understanding</small>
+            <span class="self-btn-label">${ICON_CHECK}I got it</span>
+            <small class="self-btn-note">Full understanding</small>
           </button>
           <button type="button" class="self-btn partly ${sel === 'partly' ? 'selected' : ''}" data-grade="partly">
-            <span>[〜] Partly</span>
-            <small style="font-size:0.75rem; font-weight:400;">Needs review</small>
+            <span class="self-btn-label">${ICON_PARTLY}Partly</span>
+            <small class="self-btn-note">Needs review</small>
           </button>
           <button type="button" class="self-btn not-yet ${sel === 'not_yet' ? 'selected' : ''}" data-grade="not_yet">
-            <span>[✗] Not yet</span>
-            <small style="font-size:0.75rem; font-weight:400;">Save to mistakes</small>
+            <span class="self-btn-label">${ICON_X}Not yet</span>
+            <small class="self-btn-note">Save to mistakes</small>
           </button>
         </div>
       </div>
@@ -3254,7 +3713,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
         if (isCorrect) {
           removeMistake(q.id);
-          announce(`Correct! Option ${key}. Explanation revealed.`);
+          announce(`Correct. Option ${key}. Explanation revealed.`);
         } else {
           addMistake(q.id);
           announce(`Incorrect. Option ${key}. Correct answer is ${q.answer}. Explanation revealed.`);
@@ -3284,7 +3743,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
         if (isCorrect) {
           removeMistake(q.id);
-          announce(`Correct! Options ${q.answer}. Explanation revealed.`);
+          announce(`Correct. Options ${q.answer}. Explanation revealed.`);
         } else {
           addMistake(q.id);
           announce(`Incorrect. Correct answers are ${q.answer}. Explanation revealed.`);
@@ -3321,7 +3780,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
         if (isCorrect) {
           removeMistake(q.id);
-          announce(`Correct! Statement is ${choice}.`);
+          announce(`Correct. Statement is ${choice}.`);
         } else {
           addMistake(q.id);
           announce(`Incorrect. Statement is ${q.is_true ? 'True' : 'False'}.`);
@@ -3375,7 +3834,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           announce(`Marked as ${grade}. Added to My Mistakes.`);
         } else {
           removeMistake(q.id);
-          announce('Marked as understood!');
+          announce('Marked as understood.');
         }
         saveProgress();
         renderPracticeQuestionView();
@@ -3411,62 +3870,62 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
     appRoot.innerHTML = `
       <div class="setup-form-card">
-        <span class="specimen-tag">MODE 2 CONFIGURATION</span>
-        <h2 class="setup-title" style="margin-top:6px;">Mock Science Exam Setup</h2>
+        <span class="specimen-tag">Mode 2 configuration</span>
+        <h2 class="setup-title">Mock Science Exam Setup</h2>
         <p class="setup-desc">
-          Test conditions: hints are disabled, answers are hidden during the exam, and a full score breakdown is provided upon submission.
+          Test conditions: hints are off, answers stay hidden during the exam, and a full score breakdown appears after you submit.
         </p>
 
         <!-- Section Picker -->
         <div class="form-group">
-          <label class="form-label">1. Choose Section</label>
+          <label class="form-label">1. Choose section</label>
           <div class="option-pill-group" id="mock-group-sec">
-            <button type="button" class="pill-option active" data-val="all">All Sections (Balanced)</button>
-            <button type="button" class="pill-option" data-val="1.2">1.2 Classifying Only</button>
-            <button type="button" class="pill-option" data-val="1.3">1.3 Heredity Only</button>
-            <button type="button" class="pill-option" data-val="2.1">2.1 Nervous System Only</button>
-            <button type="button" class="pill-option" data-val="2.2">2.2 Immune System Only</button>
-            <button type="button" class="pill-option" data-val="2.3">2.3 Excretory System Only</button>
-            <button type="button" class="pill-option" data-val="3.1">3.1 Atoms &amp; Molecules Only</button>
-            <button type="button" class="pill-option" data-val="3.2">3.2 Periodic Table Only</button>
-            <button type="button" class="pill-option" data-val="3.3">3.3 Compounds Only</button>
+            <button type="button" class="pill-option active" data-val="all">All sections (balanced)</button>
+            <button type="button" class="pill-option" data-val="1.2">1.2 Classifying</button>
+            <button type="button" class="pill-option" data-val="1.3">1.3 Heredity</button>
+            <button type="button" class="pill-option" data-val="2.1">2.1 Nervous system</button>
+            <button type="button" class="pill-option" data-val="2.2">2.2 Immune system</button>
+            <button type="button" class="pill-option" data-val="2.3">2.3 Excretory system</button>
+            <button type="button" class="pill-option" data-val="3.1">3.1 Atoms &amp; molecules</button>
+            <button type="button" class="pill-option" data-val="3.2">3.2 Periodic table</button>
+            <button type="button" class="pill-option" data-val="3.3">3.3 Compounds</button>
           </div>
         </div>
 
         <!-- Question Count Picker -->
         <div class="form-group">
-          <label class="form-label">2. Exam Length</label>
+          <label class="form-label">2. Exam length</label>
           <div class="option-pill-group" id="mock-group-count">
-            <button type="button" class="pill-option active" data-val="20">20 Questions (Standard)</button>
-            <button type="button" class="pill-option" data-val="40">40 Questions (Deep Review)</button>
-            <button type="button" class="pill-option" data-val="60">60 Questions (Full Simulation)</button>
-            <button type="button" class="pill-option" data-val="100">100 Questions (Mastery Exam)</button>
+            <button type="button" class="pill-option active" data-val="20">20 questions (standard)</button>
+            <button type="button" class="pill-option" data-val="40">40 questions (deep review)</button>
+            <button type="button" class="pill-option" data-val="60">60 questions (full simulation)</button>
+            <button type="button" class="pill-option" data-val="100">100 questions (mastery exam)</button>
           </div>
         </div>
 
         <!-- Timer Picker -->
         <div class="form-group">
-          <label class="form-label">3. Exam Timer</label>
+          <label class="form-label">3. Exam timer</label>
           <div class="option-pill-group" id="mock-group-timer">
             <button type="button" class="pill-option active" data-val="standard" id="mock-pill-timer-std">
-              Timed (Recommended: 15 min)
+              Timed (recommended: 15 min)
             </button>
-            <button type="button" class="pill-option" data-val="none">No Timer (Untimed)</button>
+            <button type="button" class="pill-option" data-val="none">No timer (untimed)</button>
           </div>
         </div>
 
         <!-- Question Order -->
         <div class="form-group">
-          <label class="form-label">4. Question Order</label>
+          <label class="form-label">4. Question order</label>
           <div class="option-pill-group" id="mock-group-order">
-            <button type="button" class="pill-option active" data-val="random">Randomized Shuffle (Recommended)</button>
-            <button type="button" class="pill-option" data-val="sequential">Sequential (Topic Order)</button>
+            <button type="button" class="pill-option active" data-val="random">Randomized shuffle (recommended)</button>
+            <button type="button" class="pill-option" data-val="sequential">Sequential (topic order)</button>
           </div>
         </div>
 
-        <div style="margin-top:30px; display:flex; gap:12px;">
-          <button type="button" id="btn-start-mock" class="btn-action btn-primary" style="flex:1;">
-            Begin Mock Exam →
+        <div class="setup-actions">
+          <button type="button" id="btn-start-mock" class="btn-action btn-primary">
+            Begin mock exam →
           </button>
           <button type="button" id="btn-cancel-mock" class="btn-action btn-secondary">
             Cancel
@@ -3492,7 +3951,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       const stdPill = document.getElementById('mock-pill-timer-std');
       if (stdPill) {
         const mins = getRecommendedMinutes(selCount);
-        stdPill.textContent = `Timed (Recommended: ${formatTimerLabel(mins)})`;
+        stdPill.textContent = `Timed (recommended: ${formatTimerLabel(mins)})`;
       }
     });
     setupPillGroup('mock-group-timer', val => {
@@ -3545,7 +4004,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         if (state.mock.secondsRemaining <= 0) {
           clearInterval(state.mock.timerInterval);
           state.mock.timerInterval = null;
-          alert('Time is up for this mock exam! Submitting your answers now.');
+          alert('Time is up for this mock exam. Submitting your answers now.');
           submitMockExam();
         }
       }, 1000);
@@ -3615,19 +4074,16 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       <!-- Exam Masthead Bar with Timer -->
       <div class="exam-masthead-bar">
         <div>
-          <span class="specimen-tag" style="background:#FFFFFF;">MOCK EXAM · HINTS OFF</span>
-          <span style="margin-left:8px; font-weight:700; font-size:0.95rem;">Answered: ${answeredTotal} / ${qList.length}</span>
+          <span class="specimen-tag tag-plain-white">Mock exam · Hints off</span>
+          <span class="exam-answered-count">Answered: ${answeredTotal} / ${qList.length}</span>
         </div>
         ${state.mock.timerDuration > 0 ? `
           <div class="timer-display" aria-label="Time remaining">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="10" cy="10" r="7"/>
-              <path d="M10 6v4l3 2"/>
-            </svg>
+            ${ICON_CLOCK}
             <span id="exam-timer-text">--:--</span>
           </div>
         ` : `
-          <div style="font-size:0.85rem; color:var(--ink-secondary); font-weight:700;">UNTIMED EXAM</div>
+          <div class="untimed-note">Untimed exam</div>
         `}
       </div>
 
@@ -3638,9 +4094,9 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             <div class="question-big-num">Q${idx + 1}</div>
             <div class="question-tags-group">
               <span class="specimen-tag ${secTagClass}">SEC ${q.section}</span>
-              <span class="specimen-tag">${q.type.toUpperCase()}</span>
+              <span class="specimen-tag">${q.type}</span>
               <span class="specimen-tag">${q.lp}</span>
-              <span class="specimen-tag" style="background:var(--paper-sheet);">ITEM #${q.number}</span>
+              <span class="specimen-tag tag-plain">ITEM #${q.number}</span>
             </div>
           </div>
 
@@ -3652,10 +4108,10 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         <!-- Side Rail: Exam Navigator -->
         <aside class="journal-side-rail" aria-label="Exam Question Navigator">
           <div class="side-rail-title">
-            <span>EXAM QUESTIONS</span>
+            <span>Exam questions</span>
             <span>${idx + 1} / ${qList.length}</span>
           </div>
-          <div class="progress-rail-container" style="margin-bottom:14px;">
+          <div class="progress-rail-container side-rail-progress">
             <div class="progress-rail">
               <div class="progress-fill" style="width: ${((idx + 1) / qList.length) * 100}%;"></div>
             </div>
@@ -3675,9 +4131,9 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             }).join('')}
           </div>
 
-          <div style="margin-top:20px; border-top:1px dashed var(--ink-border); padding-top:14px;">
-            <button type="button" id="btn-finish-mock" class="btn-action btn-primary" style="width:100%;">
-              Submit Exam Now →
+          <div class="side-rail-footer">
+            <button type="button" id="btn-finish-mock" class="btn-action btn-primary btn-block">
+              Submit exam now →
             </button>
           </div>
         </aside>
@@ -3691,13 +4147,13 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
               ← Previous
             </button>
           </div>
-          <div class="progress-rail-container" style="text-align:center;">
+          <div class="progress-rail-container action-bar-progress">
             <span class="progress-text">${idx + 1} of ${qList.length}</span>
           </div>
           <div class="action-bar-right">
             ${idx === qList.length - 1 ? `
               <button type="button" id="mock-btn-submit" class="btn-action btn-primary">
-                Review &amp; Submit →
+                Review &amp; submit →
               </button>
             ` : `
               <button type="button" id="mock-btn-next" class="btn-action btn-primary">
@@ -3794,7 +4250,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
     const msg = answered < total
       ? `You have answered ${answered} of ${total} questions.\nAre you sure you want to finish and submit the exam?`
-      : `You have answered all ${total} questions!\nReady to submit and view your score breakdown?`;
+      : `You have answered all ${total} questions.\nReady to submit and view your score breakdown?`;
 
     if (confirm(msg)) {
       submitMockExam();
@@ -3907,11 +4363,11 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
     appRoot.innerHTML = `
       <div class="results-card">
-        <span class="specimen-tag">OFFICIAL MOCK EXAM SCORE REPORT</span>
-        <h2 style="font-family:var(--font-serif); font-size:1.85rem; margin-top:8px;">
+        <span class="specimen-tag">Official mock exam score report</span>
+        <h2 class="results-title">
           Assessment Summary
         </h2>
-        <p style="color:var(--ink-secondary); font-size:0.95rem;">
+        <p class="results-subtitle">
           Grade 6 Science · ${state.mock.section === 'all' ? `Comprehensive Exam (All ${SECTION_IDS.length} Sections)` : `Section ${state.mock.section} Review`}
         </p>
 
@@ -3919,14 +4375,14 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         <div class="score-hero-box">
           <div class="score-big-num">${percentage}%</div>
           <div class="score-grade-text">${assessmentBand}</div>
-          <p style="font-size:0.9rem; color:var(--ink-muted); margin-top:6px;">
+          <p class="score-points-note">
             ${totalPoints} points out of ${qList.length} total questions
           </p>
         </div>
 
         <!-- Breakdown by Question Type -->
-        <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin-top:20px;">
-          Breakdown by Question Type
+        <h3 class="results-section-heading">
+          Breakdown by question type
         </h3>
         <table class="results-breakdown-table">
           <thead>
@@ -3961,8 +4417,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         </table>
 
         <!-- Breakdown by Section -->
-        <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin-top:24px;">
-          Breakdown by Section
+        <h3 class="results-section-heading">
+          Breakdown by section
         </h3>
         <table class="results-breakdown-table">
           <thead>
@@ -3996,10 +4452,10 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
         ${subjectiveList.length > 0 ? `
           <!-- Self-Check for Written & Find the Mistake questions -->
-          <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin-top:24px;">
-            Self-Check: Written &amp; Find the Mistake
+          <h3 class="results-section-heading">
+            Self-check: Written &amp; Find the Mistake
           </h3>
-          <p style="color:var(--ink-secondary); font-size:0.92rem; margin-top:4px;">
+          <p class="results-note">
             Current total: <strong>${totalPoints} / ${qList.length} points (${percentage}%)</strong>. Compare your responses with the answer key and rate each one. Ungraded responses count as "Not yet"; your score updates immediately.
           </p>
           ${subjectiveList.map(({ q, i }) => {
@@ -4010,35 +4466,35 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             if (q.type === 'Find the Mistake') {
               contextHtml = `
                 ${q.table_html || ''}
-                ${q.student_answer ? `<p style="margin:6px 0;"><strong>Student's Work:</strong> ${renderMarkdown(q.student_answer)}</p>` : ''}
-                ${q.question ? `<p style="margin:6px 0;">${renderMarkdown(q.question)}</p>` : ''}
+                ${q.student_answer ? `<p class="selfcheck-line"><strong>Student's work:</strong> ${renderMarkdown(q.student_answer)}</p>` : ''}
+                ${q.question ? `<p class="selfcheck-line">${renderMarkdown(q.question)}</p>` : ''}
               `;
             } else {
               contextHtml = `
                 ${q.table_html || ''}
-                <p style="margin:6px 0;">${renderMarkdown(q.prompt)}</p>
+                <p class="selfcheck-line">${renderMarkdown(q.prompt)}</p>
               `;
             }
             const keyHtml = q.type === 'Find the Mistake'
               ? `
-                <p style="margin:6px 0;"><strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}</p>
-                <p style="margin:6px 0;"><strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}</p>
+                <p class="selfcheck-line"><strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}</p>
+                <p class="selfcheck-line"><strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}</p>
               `
-              : `<p style="margin:6px 0;"><strong>Model Answer:</strong> ${renderMarkdown(q.model_answer)}</p>`;
+              : `<p class="selfcheck-line"><strong>Model answer:</strong> ${renderMarkdown(q.model_answer)}</p>`;
             return `
-              <div class="solution-reveal-plate mock-selfcheck-item" data-qid="${q.id}" style="margin-top:14px;">
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <div class="solution-reveal-plate mock-selfcheck-item" data-qid="${q.id}">
+                <div class="selfcheck-tags">
                   <span class="specimen-tag">Q${i + 1}</span>
-                  <span class="specimen-tag">${q.type.toUpperCase()}</span>
+                  <span class="specimen-tag">${q.type}</span>
                   <span class="specimen-tag">SEC ${q.section}</span>
                   <span class="specimen-tag">ITEM #${q.number}</span>
                 </div>
                 ${contextHtml}
-                <div style="margin:8px 0; padding:8px 10px; background:#FFFFFF; border:1px solid var(--ink-border);">
-                  <strong>Your Answer:</strong>
+                <div class="selfcheck-answer">
+                  <strong>Your answer:</strong>
                   ${studentText
-                    ? `<span style="white-space:pre-wrap;">${escapeHtml(studentText)}</span>`
-                    : '<em style="color:var(--ink-muted);">No answer written.</em>'}
+                    ? `<span class="selfcheck-answer-text">${escapeHtml(studentText)}</span>`
+                    : '<span class="selfcheck-empty">No answer written</span>'}
                 </div>
                 ${keyHtml}
                 <p class="solution-explanation-text"><strong>Explanation:</strong> ${renderMarkdown(q.explanation)}</p>
@@ -4048,12 +4504,12 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           }).join('')}
         ` : ''}
 
-        <div style="margin-top:28px; display:flex; flex-direction:column; gap:10px;">
-          <button type="button" id="btn-review-exam-mistakes" class="btn-action btn-primary" style="width:100%;">
-            Practice Missed Questions in "My Mistakes" →
+        <div class="results-actions">
+          <button type="button" id="btn-review-exam-mistakes" class="btn-action btn-primary btn-block">
+            Practice missed questions in My Mistakes →
           </button>
-          <button type="button" id="btn-return-home-from-mock" class="btn-action btn-secondary" style="width:100%;">
-            Return to Notebook Index
+          <button type="button" id="btn-return-home-from-mock" class="btn-action btn-secondary btn-block">
+            Return to notebook index
           </button>
         </div>
       </div>
@@ -4100,28 +4556,28 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     }
 
     appRoot.innerHTML = `
-      <div style="max-width:800px; margin:0 auto;">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <div class="mistakes-workspace">
+        <div class="mistakes-header">
           <div>
-            <span class="specimen-tag">MODE 3</span>
-            <h2 style="font-family:var(--font-serif); font-size:1.85rem; margin-top:4px;">
+            <span class="specimen-tag">Mode 3</span>
+            <h2 class="mistakes-title">
               My Mistakes Notebook
             </h2>
           </div>
           ${mistakeQuestions.length > 0 ? `
-            <button type="button" id="btn-clear-mistakes" style="font-size:0.85rem; background:none; border:none; text-decoration:underline; color:var(--ink-muted); cursor:pointer;">
-              Clear All Mistakes
+            <button type="button" id="btn-clear-mistakes" class="link-btn-quiet">
+              Clear all mistakes
             </button>
           ` : ''}
         </div>
-        <p style="color:var(--ink-secondary); font-size:1rem; margin-bottom:20px;">
+        <p class="mistakes-desc">
           Every question answered incorrectly or marked "not yet" is saved here until you master it.
         </p>
 
         <!-- Filter Pills -->
-        <div class="option-pill-group" style="margin-bottom:24px;">
+        <div class="option-pill-group mistakes-filters">
           <button type="button" class="pill-option ${filter === 'all' ? 'active' : ''}" data-filter="all">
-            All Sections (${mistakeIds.length})
+            All sections (${mistakeIds.length})
           </button>
           <button type="button" class="pill-option ${filter === '1.2' ? 'active' : ''}" data-filter="1.2">
             Section 1.2 (${mistakeIds.filter(id => id.startsWith('s12')).length})
@@ -4150,49 +4606,49 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         </div>
 
         ${mistakeQuestions.length === 0 ? `
-          <div class="field-plate" style="text-align:center; padding:48px 24px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--sec-12-accent)" stroke-width="2" style="margin:0 auto 12px;" aria-hidden="true">
+          <div class="field-plate empty-state-plate">
+            <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="var(--sec-12-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
               <path d="M22 4L12 14.01l-3-3"/>
             </svg>
-            <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--ink-primary); margin-bottom:8px;">
-              Your Field Notebook is Clear!
+            <h3 class="empty-state-title">
+              Your field notebook is clear
             </h3>
-            <p style="color:var(--ink-secondary); max-width:440px; margin:0 auto 20px;">
+            <p class="empty-state-text">
               You have no active mistakes saved. As you practice or take mock exams, any questions you miss will be collected here for retry.
             </p>
             <button type="button" id="btn-goto-practice" class="btn-action btn-primary">
-              Start a Practice Session →
+              Start a practice session →
             </button>
           </div>
         ` : `
-          <div style="margin-bottom:20px;">
-            <button type="button" id="btn-practice-all-mistakes" class="btn-action btn-primary" style="width:100%; min-height:52px; font-size:1.1rem;">
-              Practice These ${mistakeQuestions.length} Mistakes Now →
+          <div class="mistakes-practice-all">
+            <button type="button" id="btn-practice-all-mistakes" class="btn-action btn-primary btn-block">
+              Practice these ${mistakeQuestions.length} mistakes now →
             </button>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="mistakes-list">
             ${mistakeQuestions.map((q) => {
               const secClass = `sec-${q.section.replace('.', '')}`;
               return `
-                <div class="field-plate-alt" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div class="field-plate-alt mistake-item">
                   <div>
-                    <div style="display:flex; gap:6px; margin-bottom:6px;">
+                    <div class="mistake-item-tags">
                       <span class="specimen-tag ${secClass}">SEC ${q.section}</span>
                       <span class="specimen-tag">Q${q.number}</span>
                       <span class="specimen-tag">${q.type}</span>
                     </div>
-                    <div style="font-size:0.95rem; font-weight:700; color:var(--ink-primary);">
+                    <div class="mistake-item-prompt">
                       ${renderMarkdown(q.prompt || q.statement || q.question || q.student_answer || 'Inspect question')}
                     </div>
                   </div>
-                  <div style="display:flex; gap:8px; flex-shrink:0;">
+                  <div class="mistake-item-actions">
                     <button type="button" class="btn-action btn-secondary btn-retry-single" data-qid="${q.id}">
                       Retry
                     </button>
-                    <button type="button" class="btn-action btn-remove-mistake" data-qid="${q.id}" style="background:none; border:1px solid var(--ink-border-dark); color:var(--ink-muted);" title="Mark as mastered and remove">
-                      ✓ Mastered
+                    <button type="button" class="btn-action btn-ghost btn-remove-mistake" data-qid="${q.id}" title="Mark as mastered and remove">
+                      ${ICON_CHECK}Mastered
                     </button>
                   </div>
                 </div>

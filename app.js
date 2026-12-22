@@ -71,6 +71,14 @@
   const modalCaption = document.getElementById('modal-fig-caption');
   const modalCloseBtn = document.getElementById('modal-close-btn');
 
+  // --- Line Icons (one set, 18px, 1.5 stroke) ---
+  const ICON_CHECK = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4L16 6"/></svg>';
+  const ICON_X = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+  const ICON_PARTLY = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M7 10h6"/></svg>';
+  const ICON_INFO = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 6.5h.01"/></svg>';
+  const ICON_PLUS_NOTE = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h6m-3-3v6"/><rect x="3" y="3" width="14" height="14" rx="2"/></svg>';
+  const ICON_CLOCK = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>';
+
   // --- Utilities ---
   function announce(message) {
     if (srAnnouncer) {
@@ -347,7 +355,7 @@
       state.mock.timerInterval = null;
     }
     state.currentView = viewName;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
 
     // Update active top tab
     document.querySelectorAll('.nav-tab').forEach((tab) => {
@@ -404,28 +412,18 @@
       <div class="home-workspace">
         <!-- Section Selection Cards -->
         <section aria-labelledby="sections-heading">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; padding-bottom:8px; border-bottom:1px dashed var(--ink-border);">
-            <h2 id="sections-heading" style="font-family:var(--font-serif); font-size:1.15rem; color:var(--ink-secondary); margin:0;">
+          <div class="section-list-header">
+            <h2 id="sections-heading">
               Exam Curriculum: ${SECTION_IDS.length} Sections (${state.allQuestions.length} Questions Total)
             </h2>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              <span class="specimen-tag sec-12">1.2 Classifying</span>
-              <span class="specimen-tag sec-13">1.3 Heredity</span>
-              <span class="specimen-tag sec-21">2.1 Nervous</span>
-              <span class="specimen-tag sec-22">2.2 Immune</span>
-              <span class="specimen-tag sec-23">2.3 Excretory</span>
-              <span class="specimen-tag sec-31">3.1 Matter &amp; Atoms</span>
-              <span class="specimen-tag sec-32">3.2 Periodic Table</span>
-              <span class="specimen-tag sec-33">3.3 Compounds</span>
-            </div>
           </div>
           <div class="section-choice-row">
             <!-- Section 1.2 -->
             <div class="section-choice-card section-card-12" id="card-sec-12" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-12">SECTION 1.2</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-12">Section 1.2</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_12_TITLE}</h3>
                 <p class="section-card-desc">
@@ -436,7 +434,7 @@
                 <div class="section-stats-list">
                   <span>36 MCQ</span> · <span>24 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 1.2
                 </button>
               </div>
@@ -446,8 +444,8 @@
             <div class="section-choice-card section-card-13" id="card-sec-13" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-13">SECTION 1.3</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-13">Section 1.3</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_13_TITLE}</h3>
                 <p class="section-card-desc">
@@ -458,7 +456,7 @@
                 <div class="section-stats-list">
                   <span>36 MCQ</span> · <span>24 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 1.3
                 </button>
               </div>
@@ -468,8 +466,8 @@
             <div class="section-choice-card section-card-21" id="card-sec-21" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-21">SECTION 2.1</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-21">Section 2.1</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_21_TITLE}</h3>
                 <p class="section-card-desc">
@@ -480,7 +478,7 @@
                 <div class="section-stats-list">
                   <span>30 MCQ</span> · <span>20 True/False</span> · <span>15 Find Mistake</span> · <span>35 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 2.1
                 </button>
               </div>
@@ -490,8 +488,8 @@
             <div class="section-choice-card section-card-22" id="card-sec-22" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-22">SECTION 2.2</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-22">Section 2.2</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_22_TITLE}</h3>
                 <p class="section-card-desc">
@@ -502,7 +500,7 @@
                 <div class="section-stats-list">
                   <span>30 MCQ</span> · <span>20 True/False</span> · <span>15 Find Mistake</span> · <span>35 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 2.2
                 </button>
               </div>
@@ -512,8 +510,8 @@
             <div class="section-choice-card section-card-23" id="card-sec-23" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-23">SECTION 2.3</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-23">Section 2.3</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_23_TITLE}</h3>
                 <p class="section-card-desc">
@@ -524,7 +522,7 @@
                 <div class="section-stats-list">
                   <span>30 MCQ</span> · <span>20 True/False</span> · <span>15 Find Mistake</span> · <span>35 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 2.3
                 </button>
               </div>
@@ -534,8 +532,8 @@
             <div class="section-choice-card section-card-31" id="card-sec-31" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-31">SECTION 3.1</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-31">Section 3.1</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_31_TITLE}</h3>
                 <p class="section-card-desc">
@@ -546,7 +544,7 @@
                 <div class="section-stats-list">
                   <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 3.1
                 </button>
               </div>
@@ -556,8 +554,8 @@
             <div class="section-choice-card section-card-32" id="card-sec-32" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-32">SECTION 3.2</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-32">Section 3.2</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_32_TITLE}</h3>
                 <p class="section-card-desc">
@@ -568,7 +566,7 @@
                 <div class="section-stats-list">
                   <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 3.2
                 </button>
               </div>
@@ -578,8 +576,8 @@
             <div class="section-choice-card section-card-33" id="card-sec-33" tabindex="0" role="button">
               <div>
                 <div class="section-card-header">
-                  <span class="specimen-tag sec-33">SECTION 3.3</span>
-                  <span class="specimen-tag">100 QUESTIONS</span>
+                  <span class="specimen-tag sec-33">Section 3.3</span>
+                  <span class="specimen-tag">100 questions</span>
                 </div>
                 <h3 class="section-card-title">${SEC_33_TITLE}</h3>
                 <p class="section-card-desc">
@@ -590,7 +588,7 @@
                 <div class="section-stats-list">
                   <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
                 </div>
-                <button type="button" class="btn-action btn-primary" style="margin-top:14px; width:100%;">
+                <button type="button" class="btn-action btn-card-action">
                   Practice Section 3.3
                 </button>
               </div>
@@ -605,13 +603,13 @@
             <!-- Practice Mode -->
             <div class="mode-action-card" id="card-mode-practice" tabindex="0" role="button">
               <div>
-                <span class="specimen-tag">MODE 1</span>
+                <span class="specimen-tag">Mode 1</span>
                 <h3 class="mode-card-title">Practice Mode</h3>
                 <p class="mode-card-desc">
                   Step-by-step questions with instant feedback, model explanations, free hints, and custom random sets (20, 40, 60, or 100 questions from your chosen sections).
                 </p>
               </div>
-              <button type="button" class="btn-action btn-secondary" style="width:100%;">
+              <button type="button" class="btn-action btn-secondary btn-block">
                 Configure Practice →
               </button>
             </div>
@@ -619,13 +617,13 @@
             <!-- Mock Exam -->
             <div class="mode-action-card" id="card-mode-mock" tabindex="0" role="button">
               <div>
-                <span class="specimen-tag">MODE 2</span>
+                <span class="specimen-tag">Mode 2</span>
                 <h3 class="mode-card-title">Mock Exam</h3>
                 <p class="mode-card-desc">
                   Timed or untimed exam test (20, 40, 60, or 100 questions). Hints off, answers scored at the end with a full breakdown.
                 </p>
               </div>
-              <button type="button" class="btn-action btn-secondary" style="width:100%;">
+              <button type="button" class="btn-action btn-secondary btn-block">
                 Start Mock Exam →
               </button>
             </div>
@@ -633,13 +631,13 @@
             <!-- My Mistakes -->
             <div class="mode-action-card" id="card-mode-mistakes" tabindex="0" role="button">
               <div>
-                <span class="specimen-tag">MODE 3</span>
+                <span class="specimen-tag">Mode 3</span>
                 <h3 class="mode-card-title">My Mistakes</h3>
                 <p class="mode-card-desc">
                   Targeted retry notebook of every question answered incorrectly or marked "not yet".
                 </p>
               </div>
-              <button type="button" class="btn-action btn-secondary" style="width:100%;">
+              <button type="button" class="btn-action btn-secondary btn-block">
                 Review Mistakes (${mistakesCount}) →
               </button>
             </div>
@@ -649,27 +647,27 @@
         <!-- Progress Summary Ledger -->
         <section class="progress-ledger" aria-labelledby="ledger-title">
           <div class="ledger-header">
-            <span id="ledger-title">STUDENT PROGRESS LEDGER</span>
-            <button type="button" id="btn-reset-progress" style="background:none; border:none; font-family:var(--font-body); font-size:0.8rem; color:var(--ink-muted); cursor:pointer; text-decoration:underline;">
-              Reset Saved Progress
+            <span id="ledger-title">Student progress ledger</span>
+            <button type="button" id="btn-reset-progress" class="link-btn-quiet">
+              Reset saved progress
             </button>
           </div>
           <div class="ledger-grid">
             <div class="ledger-cell">
               <div class="ledger-cell-num">${totalAnswered} / ${state.allQuestions.length}</div>
-              <div class="ledger-cell-label">Questions Attempted</div>
+              <div class="ledger-cell-label">Questions attempted</div>
             </div>
             <div class="ledger-cell">
               <div class="ledger-cell-num">${correctCount}</div>
-              <div class="ledger-cell-label">Questions Mastered</div>
+              <div class="ledger-cell-label">Questions mastered</div>
             </div>
             <div class="ledger-cell">
-              <div class="ledger-cell-num" style="color:var(--sec-13-accent);">${mistakesCount}</div>
-              <div class="ledger-cell-label">Mistakes To Retry</div>
+              <div class="ledger-cell-num is-alert">${mistakesCount}</div>
+              <div class="ledger-cell-label">Mistakes to retry</div>
             </div>
             <div class="ledger-cell">
               <div class="ledger-cell-num">${hintsCount}</div>
-              <div class="ledger-cell-label">Hints Consulted</div>
+              <div class="ledger-cell-label">Hints consulted</div>
             </div>
           </div>
         </section>
@@ -722,89 +720,89 @@
 
     appRoot.innerHTML = `
       <div class="setup-form-card">
-        <span class="specimen-tag">MODE 1 CONFIGURATION</span>
-        <h2 class="setup-title" style="margin-top:6px;">Practice Session Setup</h2>
+        <span class="specimen-tag">Mode 1 configuration</span>
+        <h2 class="setup-title">Practice Session Setup</h2>
         <p class="setup-desc">
-          Choose which sections to include, pick your set length, and test your knowledge with free hints and instant feedback.
+          Choose sections and set length. Every question includes free hints and instant feedback.
         </p>
 
         <!-- Section Multi-Select Picker -->
         <div class="form-group">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-            <label class="form-label" style="margin-bottom:0;">1. Choose Sections to Include</label>
-            <div style="font-size:0.85rem; display:flex; gap:10px; align-items:center;">
+          <div class="form-group-head">
+            <label class="form-label">1. Choose sections to include</label>
+            <div class="form-inline-actions">
               <button type="button" id="practice-select-all-secs" class="subtle-link-btn">
-                Select All
+                Select all
               </button>
-              <span style="color:var(--ink-border-dark);">|</span>
+              <span aria-hidden="true" style="color:var(--ink-border-dark);">|</span>
               <button type="button" id="practice-clear-all-secs" class="subtle-link-btn">
                 Clear
               </button>
             </div>
           </div>
-          <p style="font-size:0.85rem; color:var(--ink-secondary); margin-top:0; margin-bottom:10px;">
-            Tap sections to toggle them into your practice session:
+          <p class="form-helper">
+            Tap sections to toggle them into your practice session
           </p>
           <div class="option-pill-group" id="practice-group-sec">
             <button type="button" class="pill-option active" data-sec="1.2">
-              <span class="pill-check">✓</span> 1.2 Classifying (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 1.2 Classifying (100)
             </button>
             <button type="button" class="pill-option active" data-sec="1.3">
-              <span class="pill-check">✓</span> 1.3 Heredity (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 1.3 Heredity (100)
             </button>
             <button type="button" class="pill-option active" data-sec="2.1">
-              <span class="pill-check">✓</span> 2.1 Nervous System (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 2.1 Nervous System (100)
             </button>
             <button type="button" class="pill-option active" data-sec="2.2">
-              <span class="pill-check">✓</span> 2.2 Immune System (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 2.2 Immune System (100)
             </button>
             <button type="button" class="pill-option active" data-sec="2.3">
-              <span class="pill-check">✓</span> 2.3 Excretory System (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 2.3 Excretory System (100)
             </button>
             <button type="button" class="pill-option active" data-sec="3.1">
-              <span class="pill-check">✓</span> 3.1 Atoms &amp; Molecules (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 3.1 Atoms &amp; Molecules (100)
             </button>
             <button type="button" class="pill-option active" data-sec="3.2">
-              <span class="pill-check">✓</span> 3.2 Periodic Table (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 3.2 Periodic Table (100)
             </button>
             <button type="button" class="pill-option active" data-sec="3.3">
-              <span class="pill-check">✓</span> 3.3 Compounds (100)
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 3.3 Compounds (100)
             </button>
           </div>
-          <div id="practice-sec-error" style="color:var(--feedback-wrong-ink); font-size:0.85rem; margin-top:6px; display:none; font-weight:700;">
-            Please select at least one section.
+          <div id="practice-sec-error" class="form-error" style="display:none;">
+            Select at least one section
           </div>
         </div>
 
         <!-- Practice Set Length (Count Picker) -->
         <div class="form-group">
-          <label class="form-label">2. Practice Set Length</label>
+          <label class="form-label">2. Practice set length</label>
           <div class="option-pill-group" id="practice-group-count">
-            <button type="button" class="pill-option active" data-val="20">20 Questions (Quick)</button>
-            <button type="button" class="pill-option" data-val="40">40 Questions (Standard)</button>
-            <button type="button" class="pill-option" data-val="60">60 Questions (Comprehensive)</button>
-            <button type="button" class="pill-option" data-val="100">100 Questions (Mastery Set)</button>
-            <button type="button" class="pill-option" data-val="all">All Matching Questions</button>
+            <button type="button" class="pill-option active" data-val="20">20 questions (quick)</button>
+            <button type="button" class="pill-option" data-val="40">40 questions (standard)</button>
+            <button type="button" class="pill-option" data-val="60">60 questions (comprehensive)</button>
+            <button type="button" class="pill-option" data-val="100">100 questions (mastery set)</button>
+            <button type="button" class="pill-option" data-val="all">All matching questions</button>
           </div>
         </div>
 
         <!-- Question Type Picker -->
         <div class="form-group">
-          <label class="form-label">3. Question Format</label>
+          <label class="form-label">3. Question format</label>
           <div class="option-pill-group" id="practice-group-type">
-            <button type="button" class="pill-option active" data-val="all">All Formats</button>
-            <button type="button" class="pill-option" data-val="MCQ">Multiple Choice</button>
+            <button type="button" class="pill-option active" data-val="all">All formats</button>
+            <button type="button" class="pill-option" data-val="MCQ">Multiple choice</button>
             <button type="button" class="pill-option" data-val="True/False">True / False</button>
-            <button type="button" class="pill-option" data-val="Find the Mistake">Find Mistake</button>
+            <button type="button" class="pill-option" data-val="Find the Mistake">Find mistake</button>
             <button type="button" class="pill-option" data-val="Written">Written</button>
           </div>
         </div>
 
         <!-- Level Picker -->
         <div class="form-group">
-          <label class="form-label">4. Difficulty Level</label>
+          <label class="form-label">4. Difficulty level</label>
           <div class="option-pill-group" id="practice-group-level">
-            <button type="button" class="pill-option active" data-val="all">All Levels</button>
+            <button type="button" class="pill-option active" data-val="all">All levels</button>
             <button type="button" class="pill-option" data-val="Medium">Medium</button>
             <button type="button" class="pill-option" data-val="Hard">Hard</button>
           </div>
@@ -812,16 +810,16 @@
 
         <!-- Question Order -->
         <div class="form-group">
-          <label class="form-label">5. Question Order</label>
+          <label class="form-label">5. Question order</label>
           <div class="option-pill-group" id="practice-group-order">
-            <button type="button" class="pill-option active" data-val="random">Randomized Shuffle (Recommended)</button>
-            <button type="button" class="pill-option" data-val="sequential">Sequential (Topic Order)</button>
+            <button type="button" class="pill-option active" data-val="random">Randomized shuffle (recommended)</button>
+            <button type="button" class="pill-option" data-val="sequential">Sequential (topic order)</button>
           </div>
         </div>
 
-        <div style="margin-top:30px; display:flex; gap:12px;">
-          <button type="button" id="btn-start-practice" class="btn-action btn-primary" style="flex:1;">
-            Begin Practice Session →
+        <div class="setup-actions">
+          <button type="button" id="btn-start-practice" class="btn-action btn-primary">
+            Begin practice session →
           </button>
           <button type="button" id="btn-cancel-setup" class="btn-action btn-secondary">
             Cancel
@@ -844,7 +842,8 @@
           if (!check) {
             check = document.createElement('span');
             check.className = 'pill-check';
-            check.textContent = '✓ ';
+            check.setAttribute('aria-hidden', 'true');
+            check.innerHTML = ICON_CHECK;
             btn.prepend(check);
           }
         } else {
@@ -936,7 +935,7 @@
     }
 
     if (filtered.length === 0) {
-      alert('No questions match this filter combination. Try selecting more sections or All Levels.');
+      alert('No questions match these filters. Select more sections or All levels.');
       return;
     }
 
@@ -1016,10 +1015,10 @@
             <div class="question-big-num">Q${idx + 1}</div>
             <div class="question-tags-group">
               <span class="specimen-tag ${secTagClass}">SEC ${q.section}</span>
-              <span class="specimen-tag">${q.type.toUpperCase()}</span>
+              <span class="specimen-tag">${q.type}</span>
               <span class="specimen-tag">${q.lp}</span>
-              <span class="specimen-tag ${isHard ? 'level-hard' : ''}">${q.level.toUpperCase()}</span>
-              <span class="specimen-tag" style="background:var(--paper-sheet);">ITEM #${q.number}</span>
+              <span class="specimen-tag ${isHard ? 'level-hard' : ''}">${q.level}</span>
+              <span class="specimen-tag tag-plain">ITEM #${q.number}</span>
             </div>
           </div>
 
@@ -1042,10 +1041,10 @@
         <!-- Side Rail: Progress & Question Navigation (Desktop) -->
         <aside class="journal-side-rail" aria-label="Question Navigation">
           <div class="side-rail-title">
-            <span>PRACTICE QUESTIONS</span>
+            <span>Practice questions</span>
             <span>${idx + 1} / ${qList.length}</span>
           </div>
-          <div class="progress-rail-container" style="margin-bottom:14px;">
+          <div class="progress-rail-container side-rail-progress">
             <div class="progress-rail">
               <div class="progress-fill" style="width: ${((idx + 1) / qList.length) * 100}%;"></div>
             </div>
@@ -1066,9 +1065,9 @@
             }).join('')}
           </div>
 
-          <div style="margin-top:20px; border-top:1px dashed var(--ink-border); padding-top:14px;">
-            <button type="button" id="btn-exit-practice" class="btn-action btn-secondary" style="width:100%;">
-              ← Finish Session
+          <div class="side-rail-footer">
+            <button type="button" id="btn-exit-practice" class="btn-action btn-secondary btn-block">
+              ← Finish session
             </button>
           </div>
         </aside>
@@ -1082,12 +1081,12 @@
               ← Previous
             </button>
           </div>
-          <div class="progress-rail-container" style="text-align:center;">
+          <div class="progress-rail-container action-bar-progress">
             <span class="progress-text">${idx + 1} of ${qList.length}</span>
           </div>
           <div class="action-bar-right">
             <button type="button" id="btn-next-q" class="btn-action btn-primary">
-              ${idx === qList.length - 1 ? 'Finish →' : 'Next Question →'}
+              ${idx === qList.length - 1 ? 'Finish →' : 'Next question →'}
             </button>
           </div>
         </div>
@@ -1145,7 +1144,7 @@
         state.practice.currentIndex++;
         renderPracticeQuestionView();
       } else {
-        alert('You have completed all questions in this practice set!');
+        alert('You have completed all questions in this practice set.');
         setView('home');
       }
     });
@@ -1210,10 +1209,10 @@
               const isCorrectOpt = q.multi ? (q.answerKeys || []).includes(opt.key) : opt.key === q.answer;
               if (isCorrectOpt) {
                 stateClass = 'state-correct';
-                statusBadge = '<span class="mcq-feedback-status" style="color:var(--feedback-correct-ink);">[✓] Correct</span>';
+                statusBadge = `<span class="mcq-feedback-status is-correct">${ICON_CHECK}Correct</span>`;
               } else if (isSelected) {
                 stateClass = 'state-wrong';
-                statusBadge = '<span class="mcq-feedback-status" style="color:var(--feedback-wrong-ink);">[✗] Incorrect</span>';
+                statusBadge = `<span class="mcq-feedback-status is-wrong">${ICON_X}Incorrect</span>`;
               } else {
                 stateClass = 'state-dimmed';
               }
@@ -1231,9 +1230,9 @@
           }).join('')}
         </div>
         ${q.multi && mode === 'practice' && !ansState.answered ? `
-          <div style="margin-top:14px;">
+          <div class="multi-check-row">
             <button type="button" id="btn-check-multi" class="btn-action btn-primary" ${pickedKeys.length === 0 ? 'disabled' : ''}>
-              Check Selected Answers →
+              Check selected answers →
             </button>
           </div>
         ` : ''}
@@ -1256,20 +1255,20 @@
       }
 
       html += `
-        <div class="question-prompt-text" style="font-weight:400; font-family:var(--font-serif); font-size:1.25rem;">
-          <span class="prompt-lead-in">Statement to Evaluate:</span>
+        <div class="question-prompt-text prompt-statement">
+          <span class="prompt-lead-in">Statement to evaluate:</span>
           "${renderMarkdown(q.statement)}"
         </div>
         <div class="tf-buttons-row">
           <button type="button" class="tf-choice-btn ${trueClass}" data-choice="True">
-            <span>TRUE</span>
-            ${isAnswered && q.is_true ? '<span style="font-size:0.75rem; color:var(--feedback-correct-ink);">[✓] Correct Answer</span>' : ''}
-            ${isAnswered && !q.is_true && ansState.selected === 'True' ? '<span style="font-size:0.75rem; color:var(--feedback-wrong-ink);">[✗] Incorrect</span>' : ''}
+            <span>True</span>
+            ${isAnswered && q.is_true ? `<span class="tf-result-note is-correct">${ICON_CHECK}Correct answer</span>` : ''}
+            ${isAnswered && !q.is_true && ansState.selected === 'True' ? `<span class="tf-result-note is-wrong">${ICON_X}Incorrect</span>` : ''}
           </button>
           <button type="button" class="tf-choice-btn ${falseClass}" data-choice="False">
-            <span>FALSE</span>
-            ${isAnswered && !q.is_true ? '<span style="font-size:0.75rem; color:var(--feedback-correct-ink);">[✓] Correct Answer</span>' : ''}
-            ${isAnswered && q.is_true && ansState.selected === 'False' ? '<span style="font-size:0.75rem; color:var(--feedback-wrong-ink);">[✗] Incorrect</span>' : ''}
+            <span>False</span>
+            ${isAnswered && !q.is_true ? `<span class="tf-result-note is-correct">${ICON_CHECK}Correct answer</span>` : ''}
+            ${isAnswered && q.is_true && ansState.selected === 'False' ? `<span class="tf-result-note is-wrong">${ICON_X}Incorrect</span>` : ''}
           </button>
         </div>
       `;
@@ -1278,11 +1277,8 @@
         ${q.student_answer ? `
           <div class="student-attempt-box">
             <div class="student-attempt-header">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="10" cy="10" r="8"/>
-                <path d="M10 6v4m0 4h.01"/>
-              </svg>
-              <span>Student's Work (Contains a Mistake):</span>
+              ${ICON_INFO}
+              <span>Student's work (contains a mistake):</span>
             </div>
             <div class="student-attempt-text">
               "${renderMarkdown(q.student_answer)}"
@@ -1297,31 +1293,31 @@
         ` : ''}
 
         <div class="student-input-container">
-          <label class="form-label" for="mistake-input-${q.id}">Your Correction (Identify the mistake and write what is correct):</label>
-          <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Type what was wrong and how to fix it...">${escapeHtml(ansState.studentText || '')}</textarea>
+          <label class="form-label" for="mistake-input-${q.id}">Your correction (identify the mistake and write what is correct)</label>
+          <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Describe the mistake and write the correct version">${escapeHtml(ansState.studentText || '')}</textarea>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
-          <button type="button" id="btn-reveal-mistake" class="btn-action btn-primary" style="margin-top:6px;">
-            Check My Correction &amp; Reveal Solution →
+          <button type="button" id="btn-reveal-mistake" class="btn-action btn-primary reveal-action-row">
+            Check my correction &amp; reveal solution →
           </button>
         ` : ''}
       `;
     } else if (q.type === 'Written') {
       html += `
         <div class="question-prompt-text">
-          <span class="prompt-lead-in">Written Question:</span>
+          <span class="prompt-lead-in">Written question:</span>
           ${renderMarkdown(q.prompt)}
         </div>
 
         <div class="student-input-container">
-          <label class="form-label" for="written-input-${q.id}">Your Written Answer:</label>
-          <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your full explanation here before checking the model answer...">${escapeHtml(ansState.studentText || '')}</textarea>
+          <label class="form-label" for="written-input-${q.id}">Your written answer</label>
+          <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your explanation before checking the model answer">${escapeHtml(ansState.studentText || '')}</textarea>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
-          <button type="button" id="btn-reveal-written" class="btn-action btn-primary" style="margin-top:6px;">
-            Compare with Model Answer →
+          <button type="button" id="btn-reveal-written" class="btn-action btn-primary reveal-action-row">
+            Compare with model answer →
           </button>
         ` : ''}
       `;
@@ -1337,11 +1333,8 @@
     if (!ansState.hintOpened) {
       return `
         <button type="button" class="hint-trigger-btn" id="btn-open-hint">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M7 10h6m-3-3v6"/>
-            <rect x="3" y="3" width="14" height="14" rx="2"/>
-          </svg>
-          <span>Consult Field Note (Hint)</span>
+          ${ICON_PLUS_NOTE}
+          <span>Consult field note (hint)</span>
         </button>
       `;
     }
@@ -1349,11 +1342,8 @@
     return `
       <div class="taped-field-note" role="region" aria-label="Field Note Hint">
         <div class="taped-note-header">
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="10" cy="10" r="7"/>
-            <path d="M10 8v5M10 5.5h.01"/>
-          </svg>
-          <span>OBSERVATION HINT · FIELD NOTE</span>
+          ${ICON_INFO}
+          <span>Observation hint · Field note</span>
         </div>
         <div class="taped-note-content">
           ${renderMarkdown(q.hint)}
@@ -1372,9 +1362,7 @@
       html += `
         <div class="solution-reveal-plate">
           <div class="solution-section-title">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 10l4 4L16 6"/>
-            </svg>
+            ${ICON_CHECK}
             <span>${q.multi ? `Correct Answers: Options ${q.answer}` : `Correct Answer: Option ${q.answer}`}</span>
           </div>
           <p class="solution-explanation-text">
@@ -1387,7 +1375,7 @@
       html += `
         <div class="solution-reveal-plate ${isFalse ? 'for-false' : ''}">
           <div class="solution-section-title">
-            <span>Statement is: <strong>${q.is_true ? 'TRUE' : 'FALSE'}</strong></span>
+            <span>Statement is: <strong>${q.is_true ? 'True' : 'False'}</strong></span>
           </div>
           ${isFalse ? `
             <div class="solution-correction-highlight">
@@ -1395,7 +1383,7 @@
             </div>
           ` : ''}
           <p class="solution-explanation-text">
-            <strong>Scientific Explanation:</strong> ${renderMarkdown(q.explanation)}
+            <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
           </p>
         </div>
       `;
@@ -1403,16 +1391,16 @@
       html += `
         <div class="solution-reveal-plate">
           <div class="solution-section-title">
-            <span>Solution &amp; Scientific Review</span>
+            <span>Solution &amp; scientific review</span>
           </div>
-          <div style="margin-bottom:10px;">
+          <div class="solution-line">
             <strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}
           </div>
-          <div style="margin-bottom:10px; color:var(--feedback-correct-ink);">
+          <div class="solution-line is-correct">
             <strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}
           </div>
           <p class="solution-explanation-text">
-            <strong>Scientific Explanation:</strong> ${renderMarkdown(q.explanation)}
+            <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
           </p>
           ${renderSelfCheckButtons(q, ansState)}
         </div>
@@ -1423,11 +1411,11 @@
           <div class="solution-section-title">
             <span>Model Science Answer</span>
           </div>
-          <div style="margin-bottom:12px; font-size:1.05rem; line-height:1.5;">
+          <div class="model-answer-text">
             ${renderMarkdown(q.model_answer)}
           </div>
           <p class="solution-explanation-text">
-            <strong>Scientific Explanation:</strong> ${renderMarkdown(q.explanation)}
+            <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
           </p>
           ${renderSelfCheckButtons(q, ansState)}
         </div>
@@ -1441,19 +1429,19 @@
     const sel = ansState.status;
     return `
       <div class="self-check-container">
-        <div class="self-check-prompt">Rate Your Answer:</div>
+        <div class="self-check-prompt">Rate your answer</div>
         <div class="self-check-buttons-row">
           <button type="button" class="self-btn got-it ${sel === 'got_it' ? 'selected' : ''}" data-grade="got_it">
-            <span>[✓] I got it</span>
-            <small style="font-size:0.75rem; font-weight:400;">Full understanding</small>
+            <span class="self-btn-label">${ICON_CHECK}I got it</span>
+            <small class="self-btn-note">Full understanding</small>
           </button>
           <button type="button" class="self-btn partly ${sel === 'partly' ? 'selected' : ''}" data-grade="partly">
-            <span>[〜] Partly</span>
-            <small style="font-size:0.75rem; font-weight:400;">Needs review</small>
+            <span class="self-btn-label">${ICON_PARTLY}Partly</span>
+            <small class="self-btn-note">Needs review</small>
           </button>
           <button type="button" class="self-btn not-yet ${sel === 'not_yet' ? 'selected' : ''}" data-grade="not_yet">
-            <span>[✗] Not yet</span>
-            <small style="font-size:0.75rem; font-weight:400;">Save to mistakes</small>
+            <span class="self-btn-label">${ICON_X}Not yet</span>
+            <small class="self-btn-note">Save to mistakes</small>
           </button>
         </div>
       </div>
@@ -1525,7 +1513,7 @@
 
         if (isCorrect) {
           removeMistake(q.id);
-          announce(`Correct! Option ${key}. Explanation revealed.`);
+          announce(`Correct. Option ${key}. Explanation revealed.`);
         } else {
           addMistake(q.id);
           announce(`Incorrect. Option ${key}. Correct answer is ${q.answer}. Explanation revealed.`);
@@ -1555,7 +1543,7 @@
 
         if (isCorrect) {
           removeMistake(q.id);
-          announce(`Correct! Options ${q.answer}. Explanation revealed.`);
+          announce(`Correct. Options ${q.answer}. Explanation revealed.`);
         } else {
           addMistake(q.id);
           announce(`Incorrect. Correct answers are ${q.answer}. Explanation revealed.`);
@@ -1592,7 +1580,7 @@
 
         if (isCorrect) {
           removeMistake(q.id);
-          announce(`Correct! Statement is ${choice}.`);
+          announce(`Correct. Statement is ${choice}.`);
         } else {
           addMistake(q.id);
           announce(`Incorrect. Statement is ${q.is_true ? 'True' : 'False'}.`);
@@ -1646,7 +1634,7 @@
           announce(`Marked as ${grade}. Added to My Mistakes.`);
         } else {
           removeMistake(q.id);
-          announce('Marked as understood!');
+          announce('Marked as understood.');
         }
         saveProgress();
         renderPracticeQuestionView();
@@ -1682,62 +1670,62 @@
 
     appRoot.innerHTML = `
       <div class="setup-form-card">
-        <span class="specimen-tag">MODE 2 CONFIGURATION</span>
-        <h2 class="setup-title" style="margin-top:6px;">Mock Science Exam Setup</h2>
+        <span class="specimen-tag">Mode 2 configuration</span>
+        <h2 class="setup-title">Mock Science Exam Setup</h2>
         <p class="setup-desc">
-          Test conditions: hints are disabled, answers are hidden during the exam, and a full score breakdown is provided upon submission.
+          Test conditions: hints are off, answers stay hidden during the exam, and a full score breakdown appears after you submit.
         </p>
 
         <!-- Section Picker -->
         <div class="form-group">
-          <label class="form-label">1. Choose Section</label>
+          <label class="form-label">1. Choose section</label>
           <div class="option-pill-group" id="mock-group-sec">
-            <button type="button" class="pill-option active" data-val="all">All Sections (Balanced)</button>
-            <button type="button" class="pill-option" data-val="1.2">1.2 Classifying Only</button>
-            <button type="button" class="pill-option" data-val="1.3">1.3 Heredity Only</button>
-            <button type="button" class="pill-option" data-val="2.1">2.1 Nervous System Only</button>
-            <button type="button" class="pill-option" data-val="2.2">2.2 Immune System Only</button>
-            <button type="button" class="pill-option" data-val="2.3">2.3 Excretory System Only</button>
-            <button type="button" class="pill-option" data-val="3.1">3.1 Atoms &amp; Molecules Only</button>
-            <button type="button" class="pill-option" data-val="3.2">3.2 Periodic Table Only</button>
-            <button type="button" class="pill-option" data-val="3.3">3.3 Compounds Only</button>
+            <button type="button" class="pill-option active" data-val="all">All sections (balanced)</button>
+            <button type="button" class="pill-option" data-val="1.2">1.2 Classifying</button>
+            <button type="button" class="pill-option" data-val="1.3">1.3 Heredity</button>
+            <button type="button" class="pill-option" data-val="2.1">2.1 Nervous system</button>
+            <button type="button" class="pill-option" data-val="2.2">2.2 Immune system</button>
+            <button type="button" class="pill-option" data-val="2.3">2.3 Excretory system</button>
+            <button type="button" class="pill-option" data-val="3.1">3.1 Atoms &amp; molecules</button>
+            <button type="button" class="pill-option" data-val="3.2">3.2 Periodic table</button>
+            <button type="button" class="pill-option" data-val="3.3">3.3 Compounds</button>
           </div>
         </div>
 
         <!-- Question Count Picker -->
         <div class="form-group">
-          <label class="form-label">2. Exam Length</label>
+          <label class="form-label">2. Exam length</label>
           <div class="option-pill-group" id="mock-group-count">
-            <button type="button" class="pill-option active" data-val="20">20 Questions (Standard)</button>
-            <button type="button" class="pill-option" data-val="40">40 Questions (Deep Review)</button>
-            <button type="button" class="pill-option" data-val="60">60 Questions (Full Simulation)</button>
-            <button type="button" class="pill-option" data-val="100">100 Questions (Mastery Exam)</button>
+            <button type="button" class="pill-option active" data-val="20">20 questions (standard)</button>
+            <button type="button" class="pill-option" data-val="40">40 questions (deep review)</button>
+            <button type="button" class="pill-option" data-val="60">60 questions (full simulation)</button>
+            <button type="button" class="pill-option" data-val="100">100 questions (mastery exam)</button>
           </div>
         </div>
 
         <!-- Timer Picker -->
         <div class="form-group">
-          <label class="form-label">3. Exam Timer</label>
+          <label class="form-label">3. Exam timer</label>
           <div class="option-pill-group" id="mock-group-timer">
             <button type="button" class="pill-option active" data-val="standard" id="mock-pill-timer-std">
-              Timed (Recommended: 15 min)
+              Timed (recommended: 15 min)
             </button>
-            <button type="button" class="pill-option" data-val="none">No Timer (Untimed)</button>
+            <button type="button" class="pill-option" data-val="none">No timer (untimed)</button>
           </div>
         </div>
 
         <!-- Question Order -->
         <div class="form-group">
-          <label class="form-label">4. Question Order</label>
+          <label class="form-label">4. Question order</label>
           <div class="option-pill-group" id="mock-group-order">
-            <button type="button" class="pill-option active" data-val="random">Randomized Shuffle (Recommended)</button>
-            <button type="button" class="pill-option" data-val="sequential">Sequential (Topic Order)</button>
+            <button type="button" class="pill-option active" data-val="random">Randomized shuffle (recommended)</button>
+            <button type="button" class="pill-option" data-val="sequential">Sequential (topic order)</button>
           </div>
         </div>
 
-        <div style="margin-top:30px; display:flex; gap:12px;">
-          <button type="button" id="btn-start-mock" class="btn-action btn-primary" style="flex:1;">
-            Begin Mock Exam →
+        <div class="setup-actions">
+          <button type="button" id="btn-start-mock" class="btn-action btn-primary">
+            Begin mock exam →
           </button>
           <button type="button" id="btn-cancel-mock" class="btn-action btn-secondary">
             Cancel
@@ -1763,7 +1751,7 @@
       const stdPill = document.getElementById('mock-pill-timer-std');
       if (stdPill) {
         const mins = getRecommendedMinutes(selCount);
-        stdPill.textContent = `Timed (Recommended: ${formatTimerLabel(mins)})`;
+        stdPill.textContent = `Timed (recommended: ${formatTimerLabel(mins)})`;
       }
     });
     setupPillGroup('mock-group-timer', val => {
@@ -1816,7 +1804,7 @@
         if (state.mock.secondsRemaining <= 0) {
           clearInterval(state.mock.timerInterval);
           state.mock.timerInterval = null;
-          alert('Time is up for this mock exam! Submitting your answers now.');
+          alert('Time is up for this mock exam. Submitting your answers now.');
           submitMockExam();
         }
       }, 1000);
@@ -1886,19 +1874,16 @@
       <!-- Exam Masthead Bar with Timer -->
       <div class="exam-masthead-bar">
         <div>
-          <span class="specimen-tag" style="background:#FFFFFF;">MOCK EXAM · HINTS OFF</span>
-          <span style="margin-left:8px; font-weight:700; font-size:0.95rem;">Answered: ${answeredTotal} / ${qList.length}</span>
+          <span class="specimen-tag tag-plain-white">Mock exam · Hints off</span>
+          <span class="exam-answered-count">Answered: ${answeredTotal} / ${qList.length}</span>
         </div>
         ${state.mock.timerDuration > 0 ? `
           <div class="timer-display" aria-label="Time remaining">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="10" cy="10" r="7"/>
-              <path d="M10 6v4l3 2"/>
-            </svg>
+            ${ICON_CLOCK}
             <span id="exam-timer-text">--:--</span>
           </div>
         ` : `
-          <div style="font-size:0.85rem; color:var(--ink-secondary); font-weight:700;">UNTIMED EXAM</div>
+          <div class="untimed-note">Untimed exam</div>
         `}
       </div>
 
@@ -1909,9 +1894,9 @@
             <div class="question-big-num">Q${idx + 1}</div>
             <div class="question-tags-group">
               <span class="specimen-tag ${secTagClass}">SEC ${q.section}</span>
-              <span class="specimen-tag">${q.type.toUpperCase()}</span>
+              <span class="specimen-tag">${q.type}</span>
               <span class="specimen-tag">${q.lp}</span>
-              <span class="specimen-tag" style="background:var(--paper-sheet);">ITEM #${q.number}</span>
+              <span class="specimen-tag tag-plain">ITEM #${q.number}</span>
             </div>
           </div>
 
@@ -1923,10 +1908,10 @@
         <!-- Side Rail: Exam Navigator -->
         <aside class="journal-side-rail" aria-label="Exam Question Navigator">
           <div class="side-rail-title">
-            <span>EXAM QUESTIONS</span>
+            <span>Exam questions</span>
             <span>${idx + 1} / ${qList.length}</span>
           </div>
-          <div class="progress-rail-container" style="margin-bottom:14px;">
+          <div class="progress-rail-container side-rail-progress">
             <div class="progress-rail">
               <div class="progress-fill" style="width: ${((idx + 1) / qList.length) * 100}%;"></div>
             </div>
@@ -1946,9 +1931,9 @@
             }).join('')}
           </div>
 
-          <div style="margin-top:20px; border-top:1px dashed var(--ink-border); padding-top:14px;">
-            <button type="button" id="btn-finish-mock" class="btn-action btn-primary" style="width:100%;">
-              Submit Exam Now →
+          <div class="side-rail-footer">
+            <button type="button" id="btn-finish-mock" class="btn-action btn-primary btn-block">
+              Submit exam now →
             </button>
           </div>
         </aside>
@@ -1962,13 +1947,13 @@
               ← Previous
             </button>
           </div>
-          <div class="progress-rail-container" style="text-align:center;">
+          <div class="progress-rail-container action-bar-progress">
             <span class="progress-text">${idx + 1} of ${qList.length}</span>
           </div>
           <div class="action-bar-right">
             ${idx === qList.length - 1 ? `
               <button type="button" id="mock-btn-submit" class="btn-action btn-primary">
-                Review &amp; Submit →
+                Review &amp; submit →
               </button>
             ` : `
               <button type="button" id="mock-btn-next" class="btn-action btn-primary">
@@ -2065,7 +2050,7 @@
 
     const msg = answered < total
       ? `You have answered ${answered} of ${total} questions.\nAre you sure you want to finish and submit the exam?`
-      : `You have answered all ${total} questions!\nReady to submit and view your score breakdown?`;
+      : `You have answered all ${total} questions.\nReady to submit and view your score breakdown?`;
 
     if (confirm(msg)) {
       submitMockExam();
@@ -2178,11 +2163,11 @@
 
     appRoot.innerHTML = `
       <div class="results-card">
-        <span class="specimen-tag">OFFICIAL MOCK EXAM SCORE REPORT</span>
-        <h2 style="font-family:var(--font-serif); font-size:1.85rem; margin-top:8px;">
+        <span class="specimen-tag">Official mock exam score report</span>
+        <h2 class="results-title">
           Assessment Summary
         </h2>
-        <p style="color:var(--ink-secondary); font-size:0.95rem;">
+        <p class="results-subtitle">
           Grade 6 Science · ${state.mock.section === 'all' ? `Comprehensive Exam (All ${SECTION_IDS.length} Sections)` : `Section ${state.mock.section} Review`}
         </p>
 
@@ -2190,14 +2175,14 @@
         <div class="score-hero-box">
           <div class="score-big-num">${percentage}%</div>
           <div class="score-grade-text">${assessmentBand}</div>
-          <p style="font-size:0.9rem; color:var(--ink-muted); margin-top:6px;">
+          <p class="score-points-note">
             ${totalPoints} points out of ${qList.length} total questions
           </p>
         </div>
 
         <!-- Breakdown by Question Type -->
-        <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin-top:20px;">
-          Breakdown by Question Type
+        <h3 class="results-section-heading">
+          Breakdown by question type
         </h3>
         <table class="results-breakdown-table">
           <thead>
@@ -2232,8 +2217,8 @@
         </table>
 
         <!-- Breakdown by Section -->
-        <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin-top:24px;">
-          Breakdown by Section
+        <h3 class="results-section-heading">
+          Breakdown by section
         </h3>
         <table class="results-breakdown-table">
           <thead>
@@ -2267,10 +2252,10 @@
 
         ${subjectiveList.length > 0 ? `
           <!-- Self-Check for Written & Find the Mistake questions -->
-          <h3 style="font-family:var(--font-serif); font-size:1.25rem; margin-top:24px;">
-            Self-Check: Written &amp; Find the Mistake
+          <h3 class="results-section-heading">
+            Self-check: Written &amp; Find the Mistake
           </h3>
-          <p style="color:var(--ink-secondary); font-size:0.92rem; margin-top:4px;">
+          <p class="results-note">
             Current total: <strong>${totalPoints} / ${qList.length} points (${percentage}%)</strong>. Compare your responses with the answer key and rate each one. Ungraded responses count as "Not yet"; your score updates immediately.
           </p>
           ${subjectiveList.map(({ q, i }) => {
@@ -2281,35 +2266,35 @@
             if (q.type === 'Find the Mistake') {
               contextHtml = `
                 ${q.table_html || ''}
-                ${q.student_answer ? `<p style="margin:6px 0;"><strong>Student's Work:</strong> ${renderMarkdown(q.student_answer)}</p>` : ''}
-                ${q.question ? `<p style="margin:6px 0;">${renderMarkdown(q.question)}</p>` : ''}
+                ${q.student_answer ? `<p class="selfcheck-line"><strong>Student's work:</strong> ${renderMarkdown(q.student_answer)}</p>` : ''}
+                ${q.question ? `<p class="selfcheck-line">${renderMarkdown(q.question)}</p>` : ''}
               `;
             } else {
               contextHtml = `
                 ${q.table_html || ''}
-                <p style="margin:6px 0;">${renderMarkdown(q.prompt)}</p>
+                <p class="selfcheck-line">${renderMarkdown(q.prompt)}</p>
               `;
             }
             const keyHtml = q.type === 'Find the Mistake'
               ? `
-                <p style="margin:6px 0;"><strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}</p>
-                <p style="margin:6px 0;"><strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}</p>
+                <p class="selfcheck-line"><strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}</p>
+                <p class="selfcheck-line"><strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}</p>
               `
-              : `<p style="margin:6px 0;"><strong>Model Answer:</strong> ${renderMarkdown(q.model_answer)}</p>`;
+              : `<p class="selfcheck-line"><strong>Model answer:</strong> ${renderMarkdown(q.model_answer)}</p>`;
             return `
-              <div class="solution-reveal-plate mock-selfcheck-item" data-qid="${q.id}" style="margin-top:14px;">
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <div class="solution-reveal-plate mock-selfcheck-item" data-qid="${q.id}">
+                <div class="selfcheck-tags">
                   <span class="specimen-tag">Q${i + 1}</span>
-                  <span class="specimen-tag">${q.type.toUpperCase()}</span>
+                  <span class="specimen-tag">${q.type}</span>
                   <span class="specimen-tag">SEC ${q.section}</span>
                   <span class="specimen-tag">ITEM #${q.number}</span>
                 </div>
                 ${contextHtml}
-                <div style="margin:8px 0; padding:8px 10px; background:#FFFFFF; border:1px solid var(--ink-border);">
-                  <strong>Your Answer:</strong>
+                <div class="selfcheck-answer">
+                  <strong>Your answer:</strong>
                   ${studentText
-                    ? `<span style="white-space:pre-wrap;">${escapeHtml(studentText)}</span>`
-                    : '<em style="color:var(--ink-muted);">No answer written.</em>'}
+                    ? `<span class="selfcheck-answer-text">${escapeHtml(studentText)}</span>`
+                    : '<span class="selfcheck-empty">No answer written</span>'}
                 </div>
                 ${keyHtml}
                 <p class="solution-explanation-text"><strong>Explanation:</strong> ${renderMarkdown(q.explanation)}</p>
@@ -2319,12 +2304,12 @@
           }).join('')}
         ` : ''}
 
-        <div style="margin-top:28px; display:flex; flex-direction:column; gap:10px;">
-          <button type="button" id="btn-review-exam-mistakes" class="btn-action btn-primary" style="width:100%;">
-            Practice Missed Questions in "My Mistakes" →
+        <div class="results-actions">
+          <button type="button" id="btn-review-exam-mistakes" class="btn-action btn-primary btn-block">
+            Practice missed questions in My Mistakes →
           </button>
-          <button type="button" id="btn-return-home-from-mock" class="btn-action btn-secondary" style="width:100%;">
-            Return to Notebook Index
+          <button type="button" id="btn-return-home-from-mock" class="btn-action btn-secondary btn-block">
+            Return to notebook index
           </button>
         </div>
       </div>
@@ -2371,28 +2356,28 @@
     }
 
     appRoot.innerHTML = `
-      <div style="max-width:800px; margin:0 auto;">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <div class="mistakes-workspace">
+        <div class="mistakes-header">
           <div>
-            <span class="specimen-tag">MODE 3</span>
-            <h2 style="font-family:var(--font-serif); font-size:1.85rem; margin-top:4px;">
+            <span class="specimen-tag">Mode 3</span>
+            <h2 class="mistakes-title">
               My Mistakes Notebook
             </h2>
           </div>
           ${mistakeQuestions.length > 0 ? `
-            <button type="button" id="btn-clear-mistakes" style="font-size:0.85rem; background:none; border:none; text-decoration:underline; color:var(--ink-muted); cursor:pointer;">
-              Clear All Mistakes
+            <button type="button" id="btn-clear-mistakes" class="link-btn-quiet">
+              Clear all mistakes
             </button>
           ` : ''}
         </div>
-        <p style="color:var(--ink-secondary); font-size:1rem; margin-bottom:20px;">
+        <p class="mistakes-desc">
           Every question answered incorrectly or marked "not yet" is saved here until you master it.
         </p>
 
         <!-- Filter Pills -->
-        <div class="option-pill-group" style="margin-bottom:24px;">
+        <div class="option-pill-group mistakes-filters">
           <button type="button" class="pill-option ${filter === 'all' ? 'active' : ''}" data-filter="all">
-            All Sections (${mistakeIds.length})
+            All sections (${mistakeIds.length})
           </button>
           <button type="button" class="pill-option ${filter === '1.2' ? 'active' : ''}" data-filter="1.2">
             Section 1.2 (${mistakeIds.filter(id => id.startsWith('s12')).length})
@@ -2421,49 +2406,49 @@
         </div>
 
         ${mistakeQuestions.length === 0 ? `
-          <div class="field-plate" style="text-align:center; padding:48px 24px;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--sec-12-accent)" stroke-width="2" style="margin:0 auto 12px;" aria-hidden="true">
+          <div class="field-plate empty-state-plate">
+            <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="var(--sec-12-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
               <path d="M22 4L12 14.01l-3-3"/>
             </svg>
-            <h3 style="font-family:var(--font-serif); font-size:1.4rem; color:var(--ink-primary); margin-bottom:8px;">
-              Your Field Notebook is Clear!
+            <h3 class="empty-state-title">
+              Your field notebook is clear
             </h3>
-            <p style="color:var(--ink-secondary); max-width:440px; margin:0 auto 20px;">
+            <p class="empty-state-text">
               You have no active mistakes saved. As you practice or take mock exams, any questions you miss will be collected here for retry.
             </p>
             <button type="button" id="btn-goto-practice" class="btn-action btn-primary">
-              Start a Practice Session →
+              Start a practice session →
             </button>
           </div>
         ` : `
-          <div style="margin-bottom:20px;">
-            <button type="button" id="btn-practice-all-mistakes" class="btn-action btn-primary" style="width:100%; min-height:52px; font-size:1.1rem;">
-              Practice These ${mistakeQuestions.length} Mistakes Now →
+          <div class="mistakes-practice-all">
+            <button type="button" id="btn-practice-all-mistakes" class="btn-action btn-primary btn-block">
+              Practice these ${mistakeQuestions.length} mistakes now →
             </button>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="mistakes-list">
             ${mistakeQuestions.map((q) => {
               const secClass = `sec-${q.section.replace('.', '')}`;
               return `
-                <div class="field-plate-alt" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div class="field-plate-alt mistake-item">
                   <div>
-                    <div style="display:flex; gap:6px; margin-bottom:6px;">
+                    <div class="mistake-item-tags">
                       <span class="specimen-tag ${secClass}">SEC ${q.section}</span>
                       <span class="specimen-tag">Q${q.number}</span>
                       <span class="specimen-tag">${q.type}</span>
                     </div>
-                    <div style="font-size:0.95rem; font-weight:700; color:var(--ink-primary);">
+                    <div class="mistake-item-prompt">
                       ${renderMarkdown(q.prompt || q.statement || q.question || q.student_answer || 'Inspect question')}
                     </div>
                   </div>
-                  <div style="display:flex; gap:8px; flex-shrink:0;">
+                  <div class="mistake-item-actions">
                     <button type="button" class="btn-action btn-secondary btn-retry-single" data-qid="${q.id}">
                       Retry
                     </button>
-                    <button type="button" class="btn-action btn-remove-mistake" data-qid="${q.id}" style="background:none; border:1px solid var(--ink-border-dark); color:var(--ink-muted);" title="Mark as mastered and remove">
-                      ✓ Mastered
+                    <button type="button" class="btn-action btn-ghost btn-remove-mistake" data-qid="${q.id}" title="Mark as mastered and remove">
+                      ${ICON_CHECK}Mastered
                     </button>
                   </div>
                 </div>
