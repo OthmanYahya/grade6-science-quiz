@@ -355,16 +355,19 @@ code {
 }
 
 /* Two-column layout for desktop question flow */
+/* minmax(0,1fr): let the question card shrink below the min-width of big
+   figure images and tables instead of blowing out the page (grid 1fr alone
+   cannot). Figures/tables then scale or scroll inside the card. */
 .two-column-workspace {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
 
 @media (min-width: 900px) {
   .two-column-workspace {
-    grid-template-columns: 1fr 310px;
+    grid-template-columns: minmax(0, 1fr) 310px;
     gap: 32px;
   }
 }
@@ -924,7 +927,7 @@ code {
 
 .self-check-buttons-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -1100,6 +1103,24 @@ code {
   }
   .bottom-action-bar .progress-text {
     font-size: 0.88rem;
+  }
+  /* On narrow phones the three nowrap items overflow the bar and clip the
+     Next button; wrap the progress onto its own centered row instead. */
+  .action-bar-inner {
+    flex-wrap: wrap;
+  }
+  .action-bar-left, .action-bar-right {
+    flex: 1 1 auto;
+  }
+  .action-bar-progress {
+    order: 3;
+    flex-basis: 100%;
+  }
+  /* Long in-card labels ("Check my correction & reveal solution →") must wrap
+     instead of poking past the card on phones. */
+  .field-plate .btn-action, .results-card .btn-action {
+    white-space: normal;
+    text-align: center;
   }
 }
 
@@ -1293,6 +1314,14 @@ code {
   max-height: 400px;
   overflow-y: auto;
   padding: 4px;
+}
+
+/* shortcut: phones get prev/progress/next in the fixed bottom bar, so the
+   100-dot navigator is hidden below 900px; upgrade if mobile jump-to-Q is asked */
+@media (max-width: 899px) {
+  .question-nav-grid {
+    display: none;
+  }
 }
 
 .nav-dot-btn {
@@ -2128,6 +2157,14 @@ code {
 .selfcheck-line {
   margin: 8px 0;
   line-height: 1.5;
+}
+
+/* --- Mobile quiet links: lift small destructive/reset links to a 40px+ touch
+   target on phones (kept after the base rule so it wins the cascade). --- */
+@media (max-width: 600px) {
+  .link-btn-quiet {
+    padding: 10px 0;
+  }
 }
 
 </style>
