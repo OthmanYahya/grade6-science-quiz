@@ -2415,19 +2415,22 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     }
   }
 
+  // Callers persist once with saveProgress() after batching changes.
   function addMistake(qid) {
     if (!state.userProgress.mistakes.includes(qid)) {
       state.userProgress.mistakes.push(qid);
-      saveProgress();
+      return true;
     }
+    return false;
   }
 
   function removeMistake(qid) {
     const idx = state.userProgress.mistakes.indexOf(qid);
     if (idx > -1) {
       state.userProgress.mistakes.splice(idx, 1);
-      saveProgress();
+      return true;
     }
+    return false;
   }
 
   // Converts inline markdown (scientific italics, bold, code)
@@ -3195,6 +3198,18 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
   // =========================================================================
   // VIEW: PRACTICE QUESTIONS (One at a time, interactive)
   // =========================================================================
+  let renderedPracticeQuestions = null;
+  let lastPracticeQuestionId = null;
+
+  function practiceDotStatus(item, i, idx) {
+    if (i === idx) return 'current';
+    const itemAns = state.practice.sessionAnswers[item.id];
+    if (itemAns && itemAns.answered) {
+      return itemAns.status === 'wrong' || itemAns.status === 'not_yet' ? 'answered-wrong' : 'answered-correct';
+    }
+    return '';
+  }
+
   function renderPracticeQuestionView() {
     const qList = state.practice.questions;
     const idx = state.practice.currentIndex;
@@ -3225,11 +3240,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     const prevNavGrid = document.getElementById('practice-nav-grid');
     const savedNavScrollTop = prevNavGrid ? prevNavGrid.scrollTop : null;
 
-    // Desktop dual column: main card + side question list
-    appRoot.innerHTML = `
-      <div class="two-column-workspace">
-        <!-- Main Column: Question Plate -->
-        <div class="field-plate" id="practice-card">
+    const questionCardHtml = `
           <!-- Numeral & Specimen Metadata Row -->
           <div class="numeral-row">
             <div class="question-big-num">Q${idx + 1}</div>
@@ -3255,8 +3266,16 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           <!-- Answer & Solution Reveal Plate -->
           <div id="solution-area">
             ${renderSolutionArea(q, ansState)}
-          </div>
-        </div>
+          </div>`;
+
+    const canReuseShell = !!(prevNavGrid && renderedPracticeQuestions === qList);
+
+    if (!canReuseShell) {
+      // Desktop dual column: main card + side question list
+      appRoot.innerHTML = `
+      <div class="two-column-workspace">
+        <!-- Main Column: Question Plate -->
+        <div class="field-plate" id="practice-card">${questionCardHtml}</div>
 
         <!-- Side Rail: Progress & Question Navigation (Desktop) -->
         <aside class="journal-side-rail" aria-label="Question Navigation">
@@ -3271,14 +3290,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           </div>
           <div class="question-nav-grid" id="practice-nav-grid">
             ${qList.map((item, i) => {
-              const itemAns = state.practice.sessionAnswers[item.id];
-              let statusClass = '';
-              if (i === idx) statusClass = 'current';
-              else if (itemAns && itemAns.answered) {
-                statusClass = itemAns.status === 'wrong' || itemAns.status === 'not_yet' ? 'answered-wrong' : 'answered-correct';
-              }
               return `
-                <button type="button" class="nav-dot-btn ${statusClass}" data-index="${i}" title="Question ${i + 1} (Bank Sec ${item.section} #${item.number})">
+                <button type="button" class="nav-dot-btn ${practiceDotStatus(item, i, idx)}" data-index="${i}" title="Question ${i + 1} (Bank Sec ${item.section} #${item.number})">
                   ${i + 1}
                 </button>
               `;
@@ -3312,11 +3325,59 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
         </div>
       </nav>
     `;
+      renderedPracticeQuestions = qList;
 
-    // Restore and adjust question picker scroll position
+      // Navigation buttons (bound once per practice shell)
+      document.getElementById('btn-prev-q').addEventListener('click', () => {
+        if (state.practice.currentIndex > 0) {
+          state.practice.currentIndex--;
+          renderPracticeQuestionView();
+        }
+      });
+
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        if (state.practice.currentIndex < state.practice.questions.length - 1) {
+          state.practice.currentIndex++;
+          renderPracticeQuestionView();
+        } else {
+          alert('You have completed all questions in this practice set.');
+          setView('home');
+        }
+      });
+
+      document.getElementById('btn-exit-practice').addEventListener('click', () => setView('home'));
+
+      document.querySelectorAll('#practice-nav-grid .nav-dot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetIdx = parseInt(btn.getAttribute('data-index'), 10);
+          state.practice.currentIndex = targetIdx;
+          renderPracticeQuestionView();
+        });
+      });
+    } else {
+      document.getElementById('practice-card').innerHTML = questionCardHtml;
+      const dots = document.querySelectorAll('#practice-nav-grid .nav-dot-btn');
+      qList.forEach((item, i) => {
+        if (dots[i]) dots[i].className = `nav-dot-btn ${practiceDotStatus(item, i, idx)}`;
+      });
+      const sideCount = document.querySelector('.side-rail-title > span:last-child');
+      if (sideCount) sideCount.textContent = `${idx + 1} / ${qList.length}`;
+      const sideFill = document.querySelector('.side-rail-progress .progress-fill');
+      if (sideFill) sideFill.style.width = `${((idx + 1) / qList.length) * 100}%`;
+      const prevBtn = document.getElementById('btn-prev-q');
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      if (nextBtn) nextBtn.textContent = idx === qList.length - 1 ? 'Finish →' : 'Next question →';
+      const actionProgress = document.querySelector('.action-bar-progress .progress-text');
+      if (actionProgress) actionProgress.textContent = `${idx + 1} of ${qList.length}`;
+    }
+
+    // Restore and adjust question picker scroll position only when the question changed
     const newNavGrid = document.getElementById('practice-nav-grid');
-    if (newNavGrid) {
-      if (savedNavScrollTop !== null) {
+    const questionChanged = !canReuseShell || lastPracticeQuestionId !== q.id;
+    lastPracticeQuestionId = q.id;
+    if (newNavGrid && questionChanged) {
+      if (!canReuseShell && savedNavScrollTop !== null) {
         newNavGrid.scrollTop = savedNavScrollTop;
       }
       const currentBtn = newNavGrid.querySelector('.nav-dot-btn.current');
@@ -3350,38 +3411,6 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
     // Bind question interactions
     bindQuestionInteractions(q, ansState, 'practice');
-
-    // Navigation buttons
-    document.getElementById('btn-prev-q').addEventListener('click', () => {
-      if (state.practice.currentIndex > 0) {
-        state.practice.currentIndex--;
-        renderPracticeQuestionView();
-      }
-    });
-
-    document.getElementById('btn-next-q').addEventListener('click', () => {
-      if (state.practice.currentIndex < state.practice.questions.length - 1) {
-        state.practice.currentIndex++;
-        renderPracticeQuestionView();
-      } else {
-        alert('You have completed all questions in this practice set.');
-        setView('home');
-      }
-    });
-
-    const exitBtn = document.getElementById('btn-exit-practice');
-    if (exitBtn) {
-      exitBtn.addEventListener('click', () => setView('home'));
-    }
-
-    // Side rail dots
-    document.querySelectorAll('#practice-nav-grid .nav-dot-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetIdx = parseInt(btn.getAttribute('data-index'), 10);
-        state.practice.currentIndex = targetIdx;
-        renderPracticeQuestionView();
-      });
-    });
 
     savePracticeSnapshot();
   }
@@ -4055,6 +4084,16 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
   // =========================================================================
   // VIEW: MOCK EXAM IN PROGRESS
   // =========================================================================
+  let renderedMockQuestions = null;
+  let lastMockQuestionId = null;
+
+  function mockDotStatus(item, i, idx) {
+    if (i === idx) return 'current';
+    const itemAns = state.mock.sessionAnswers[item.id];
+    const isAnswered = itemAns && (selectedKeys(itemAns).length || (itemAns.studentText && itemAns.studentText.trim().length > 0));
+    return isAnswered ? 'answered-correct' : '';
+  }
+
   function renderMockQuestionView() {
     const qList = state.mock.questions;
     const idx = state.mock.currentIndex;
@@ -4090,7 +4129,48 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     const prevNavGrid = document.getElementById('mock-nav-grid');
     const savedNavScrollTop = prevNavGrid ? prevNavGrid.scrollTop : null;
 
-    appRoot.innerHTML = `
+    const cardHtml = `
+          <div class="numeral-row">
+            <div class="question-big-num">Q${idx + 1}</div>
+            <div class="question-tags-group">
+              <span class="specimen-tag ${secTagClass}">SEC ${q.section}</span>
+              <span class="specimen-tag">${q.type}</span>
+              <span class="specimen-tag">${q.lp}</span>
+              <span class="specimen-tag tag-plain">ITEM #${q.number}</span>
+            </div>
+          </div>
+
+          <div class="question-body-section">
+            ${renderQuestionCore(q, ansState, 'mock')}
+          </div>`;
+
+    const rightBtnHtml = idx === qList.length - 1
+      ? `
+              <button type="button" id="mock-btn-submit" class="btn-action btn-primary">
+                Review &amp; submit →
+              </button>`
+      : `
+              <button type="button" id="mock-btn-next" class="btn-action btn-primary">
+                Next →
+              </button>`;
+
+    function bindRightAction() {
+      const nextBtn = document.getElementById('mock-btn-next');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (state.mock.currentIndex < state.mock.questions.length - 1) {
+            state.mock.currentIndex++;
+            renderMockQuestionView();
+          }
+        });
+      }
+      const submitBtn = document.getElementById('mock-btn-submit');
+      if (submitBtn) submitBtn.addEventListener('click', promptMockSubmit);
+    }
+
+    const canReuseShell = !!(prevNavGrid && renderedMockQuestions === qList);
+    if (!canReuseShell) {
+      appRoot.innerHTML = `
       <!-- Exam Masthead Bar with Timer -->
       <div class="exam-masthead-bar">
         <div>
@@ -4109,21 +4189,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
       <div class="two-column-workspace">
         <!-- Main Question Plate -->
-        <div class="field-plate">
-          <div class="numeral-row">
-            <div class="question-big-num">Q${idx + 1}</div>
-            <div class="question-tags-group">
-              <span class="specimen-tag ${secTagClass}">SEC ${q.section}</span>
-              <span class="specimen-tag">${q.type}</span>
-              <span class="specimen-tag">${q.lp}</span>
-              <span class="specimen-tag tag-plain">ITEM #${q.number}</span>
-            </div>
-          </div>
-
-          <div class="question-body-section">
-            ${renderQuestionCore(q, ansState, 'mock')}
-          </div>
-        </div>
+        <div class="field-plate" id="mock-card">${cardHtml}</div>
 
         <!-- Side Rail: Exam Navigator -->
         <aside class="journal-side-rail" aria-label="Exam Question Navigator">
@@ -4138,13 +4204,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           </div>
           <div class="question-nav-grid" id="mock-nav-grid">
             ${qList.map((item, i) => {
-              const itemAns = state.mock.sessionAnswers[item.id];
-              let isAnswered = itemAns && (selectedKeys(itemAns).length || (itemAns.studentText && itemAns.studentText.trim().length > 0));
-              let statusClass = '';
-              if (i === idx) statusClass = 'current';
-              else if (isAnswered) statusClass = 'answered-correct';
               return `
-                <button type="button" class="nav-dot-btn ${statusClass}" data-index="${i}" title="Question ${i + 1} (Bank Sec ${item.section} #${item.number})">
+                <button type="button" class="nav-dot-btn ${mockDotStatus(item, i, idx)}" data-index="${i}" title="Question ${i + 1} (Bank Sec ${item.section} #${item.number})">
                   ${i + 1}
                 </button>
               `;
@@ -4170,25 +4231,54 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           <div class="progress-rail-container action-bar-progress">
             <span class="progress-text">${idx + 1} of ${qList.length}</span>
           </div>
-          <div class="action-bar-right">
-            ${idx === qList.length - 1 ? `
-              <button type="button" id="mock-btn-submit" class="btn-action btn-primary">
-                Review &amp; submit →
-              </button>
-            ` : `
-              <button type="button" id="mock-btn-next" class="btn-action btn-primary">
-                Next →
-              </button>
-            `}
+          <div class="action-bar-right">${rightBtnHtml}
           </div>
         </div>
       </nav>
     `;
+      renderedMockQuestions = qList;
 
-    // Restore and adjust question picker scroll position
+      // Navigation (bound once per exam shell)
+      document.getElementById('mock-btn-prev').addEventListener('click', () => {
+        if (state.mock.currentIndex > 0) {
+          state.mock.currentIndex--;
+          renderMockQuestionView();
+        }
+      });
+      document.getElementById('btn-finish-mock').addEventListener('click', promptMockSubmit);
+      document.querySelectorAll('#mock-nav-grid .nav-dot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mock.currentIndex = parseInt(btn.getAttribute('data-index'), 10);
+          renderMockQuestionView();
+        });
+      });
+    } else {
+      document.getElementById('mock-card').innerHTML = cardHtml;
+      const answeredCount = document.querySelector('.exam-answered-count');
+      if (answeredCount) answeredCount.textContent = `Answered: ${answeredTotal} / ${qList.length}`;
+      const dots = document.querySelectorAll('#mock-nav-grid .nav-dot-btn');
+      qList.forEach((item, i) => {
+        if (dots[i]) dots[i].className = `nav-dot-btn ${mockDotStatus(item, i, idx)}`;
+      });
+      const sideCount = document.querySelector('.side-rail-title > span:last-child');
+      if (sideCount) sideCount.textContent = `${idx + 1} / ${qList.length}`;
+      const sideFill = document.querySelector('.side-rail-progress .progress-fill');
+      if (sideFill) sideFill.style.width = `${((idx + 1) / qList.length) * 100}%`;
+      const prevBtn = document.getElementById('mock-btn-prev');
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      const actionProgress = document.querySelector('.action-bar-progress .progress-text');
+      if (actionProgress) actionProgress.textContent = `${idx + 1} of ${qList.length}`;
+      const rightBar = document.querySelector('.action-bar-right');
+      if (rightBar) rightBar.innerHTML = rightBtnHtml;
+    }
+    bindRightAction();
+
+    // Restore and adjust question picker scroll position only when the question changed
     const newNavGrid = document.getElementById('mock-nav-grid');
-    if (newNavGrid) {
-      if (savedNavScrollTop !== null) {
+    const questionChanged = !canReuseShell || lastMockQuestionId !== q.id;
+    lastMockQuestionId = q.id;
+    if (newNavGrid && questionChanged) {
+      if (!canReuseShell && savedNavScrollTop !== null) {
         newNavGrid.scrollTop = savedNavScrollTop;
       }
       const currentBtn = newNavGrid.querySelector('.nav-dot-btn.current');
@@ -4221,41 +4311,6 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
 
     // Bind core interactions (MCQ / TF / Images)
     bindQuestionInteractions(q, ansState, 'mock');
-
-    // Navigation
-    document.getElementById('mock-btn-prev').addEventListener('click', () => {
-      if (state.mock.currentIndex > 0) {
-        state.mock.currentIndex--;
-        renderMockQuestionView();
-      }
-    });
-
-    const nextBtn = document.getElementById('mock-btn-next');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        if (state.mock.currentIndex < state.mock.questions.length - 1) {
-          state.mock.currentIndex++;
-          renderMockQuestionView();
-        }
-      });
-    }
-
-    const submitBtn = document.getElementById('mock-btn-submit');
-    if (submitBtn) {
-      submitBtn.addEventListener('click', promptMockSubmit);
-    }
-
-    const finishBtn = document.getElementById('btn-finish-mock');
-    if (finishBtn) {
-      finishBtn.addEventListener('click', promptMockSubmit);
-    }
-
-    document.querySelectorAll('#mock-nav-grid .nav-dot-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.mock.currentIndex = parseInt(btn.getAttribute('data-index'), 10);
-        renderMockQuestionView();
-      });
-    });
   }
 
   function promptMockSubmit() {
@@ -4290,18 +4345,29 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
   // =========================================================================
   // VIEW: MOCK EXAM RESULTS & SCORE BREAKDOWN
   // =========================================================================
-  function renderMockResultsView() {
-    const qList = state.mock.questions;
-    let autoScore = 0;
-    let autoTotal = 0;
+  function mockOutcome(q, ans) {
+    if (q.type === 'MCQ') {
+      const picked = selectedKeys(ans);
+      const isCorrect = q.multi
+        ? picked.length === (q.answerKeys || []).length && (q.answerKeys || []).every(k => picked.includes(k))
+        : ans.selected === q.answer;
+      return isCorrect ? 'correct' : 'wrong';
+    }
+    if (q.type === 'True/False') {
+      const isCorrect = (ans.selected === 'True' || ans.selected === 'False') && ((ans.selected === 'True') === q.is_true);
+      return isCorrect ? 'correct' : 'wrong';
+    }
+    return ans.selfGrade || 'not_yet';
+  }
 
+  function computeMockResults() {
+    const qList = state.mock.questions;
     const breakdown = {
       MCQ: { correct: 0, total: 0 },
       'True/False': { correct: 0, total: 0 },
       'Find the Mistake': { correct: 0, partly: 0, wrong: 0, total: 0 },
       Written: { correct: 0, partly: 0, wrong: 0, total: 0 }
     };
-
     const secBreakdown = {
       '1.2': { correct: 0, total: 0 },
       '1.3': { correct: 0, total: 0 },
@@ -4312,66 +4378,39 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       '3.2': { correct: 0, total: 0 },
       '3.3': { correct: 0, total: 0 }
     };
+    const outcomes = [];
 
-    // Grade objective questions automatically, gather self-checks for subjective
     qList.forEach((q) => {
       const ans = state.mock.sessionAnswers[q.id] || {};
       const type = q.type;
+      const outcome = mockOutcome(q, ans);
+      outcomes.push(outcome);
       breakdown[type].total++;
       secBreakdown[q.section].total++;
 
-      if (type === 'MCQ') {
-        autoTotal++;
-        const picked = selectedKeys(ans);
-        const isCorrect = q.multi
-          ? picked.length === (q.answerKeys || []).length && (q.answerKeys || []).every(k => picked.includes(k))
-          : ans.selected === q.answer;
-        if (isCorrect) {
-          autoScore++;
-          breakdown.MCQ.correct++;
-          secBreakdown[q.section].correct++;
-          removeMistake(q.id);
-        } else {
-          addMistake(q.id);
-        }
-      } else if (type === 'True/False') {
-        autoTotal++;
-        const isCorrect = (ans.selected === 'True' || ans.selected === 'False') && ((ans.selected === 'True') === q.is_true);
-        if (isCorrect) {
-          autoScore++;
-          breakdown['True/False'].correct++;
-          secBreakdown[q.section].correct++;
-          removeMistake(q.id);
-        } else {
-          addMistake(q.id);
-        }
-      } else {
-        // Find the Mistake / Written: self grade
-        const selfGrade = ans.selfGrade || 'not_yet';
-        if (selfGrade === 'got_it') {
+      if (type === 'MCQ' || type === 'True/False') {
+        if (outcome === 'correct') {
           breakdown[type].correct++;
-          secBreakdown[q.section].correct += 1;
-          removeMistake(q.id);
-        } else if (selfGrade === 'partly') {
-          breakdown[type].partly = (breakdown[type].partly || 0) + 1;
-          secBreakdown[q.section].correct += 0.5;
-          addMistake(q.id);
-        } else {
-          breakdown[type].wrong = (breakdown[type].wrong || 0) + 1;
-          addMistake(q.id);
+          secBreakdown[q.section].correct++;
         }
+      } else if (outcome === 'got_it') {
+        breakdown[type].correct++;
+        secBreakdown[q.section].correct += 1;
+      } else if (outcome === 'partly') {
+        breakdown[type].partly++;
+        secBreakdown[q.section].correct += 0.5;
+      } else {
+        breakdown[type].wrong++;
       }
     });
 
-    // Total points calculation (including self checks)
     let totalPoints = 0;
     totalPoints += breakdown.MCQ.correct;
     totalPoints += breakdown['True/False'].correct;
-    totalPoints += breakdown['Find the Mistake'].correct + (breakdown['Find the Mistake'].partly || 0) * 0.5;
-    totalPoints += breakdown.Written.correct + (breakdown.Written.partly || 0) * 0.5;
+    totalPoints += breakdown['Find the Mistake'].correct + breakdown['Find the Mistake'].partly * 0.5;
+    totalPoints += breakdown.Written.correct + breakdown.Written.partly * 0.5;
 
     const percentage = Math.round((totalPoints / qList.length) * 100);
-
     let assessmentBand = 'Excellent Field Mastery';
     if (percentage < 60) assessmentBand = 'Needs Targeted Review';
     else if (percentage < 75) assessmentBand = 'Good Foundation - Practice Mistakes';
@@ -4380,6 +4419,59 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     const subjectiveList = qList
       .map((q, i) => ({ q, i }))
       .filter(({ q }) => q.type === 'Find the Mistake' || q.type === 'Written');
+
+    return { qList, breakdown, secBreakdown, totalPoints, percentage, assessmentBand, subjectiveList, outcomes };
+  }
+
+  function syncMockMistakes(results) {
+    let changed = false;
+    results.qList.forEach((q, i) => {
+      const outcome = results.outcomes[i];
+      const mastered = outcome === 'correct' || outcome === 'got_it';
+      if (mastered) {
+        if (removeMistake(q.id)) changed = true;
+      } else if (addMistake(q.id)) {
+        changed = true;
+      }
+    });
+    if (changed) saveProgress();
+  }
+
+  function refreshMockScoreDisplay() {
+    const res = computeMockResults();
+    const setText = (selector, text) => {
+      const el = document.querySelector(selector);
+      if (el) el.textContent = text;
+    };
+    setText('.score-big-num', `${res.percentage}%`);
+    setText('.score-grade-text', res.assessmentBand);
+    setText('.score-points-note', `${res.totalPoints} points out of ${res.qList.length} total questions`);
+    setText('#results-current-total', `${res.totalPoints} / ${res.qList.length} points (${res.percentage}%)`);
+
+    const pct = (n, d) => `${d ? Math.round((n / d) * 100) : 0}%`;
+    const b = res.breakdown;
+    const typeScores = {
+      MCQ: [b.MCQ.correct, b.MCQ.total],
+      'True/False': [b['True/False'].correct, b['True/False'].total],
+      'Find the Mistake': [b['Find the Mistake'].correct + b['Find the Mistake'].partly * 0.5, b['Find the Mistake'].total],
+      Written: [b.Written.correct + b.Written.partly * 0.5, b.Written.total]
+    };
+    Object.keys(typeScores).forEach((key) => {
+      const [score, total] = typeScores[key];
+      setText(`[data-result-score="${key}"]`, `${score} / ${total}`);
+      setText(`[data-result-pct="${key}"]`, pct(score, total));
+    });
+    Object.keys(res.secBreakdown).forEach((secId) => {
+      const s = res.secBreakdown[secId];
+      setText(`[data-section-score="${secId}"]`, `${s.correct} / ${s.total}`);
+      setText(`[data-section-pct="${secId}"]`, pct(s.correct, s.total));
+    });
+  }
+
+  function renderMockResultsView() {
+    const results = computeMockResults();
+    const { qList, breakdown, secBreakdown, totalPoints, percentage, assessmentBand, subjectiveList } = results;
+    syncMockMistakes(results);
 
     appRoot.innerHTML = `
       <div class="results-card">
@@ -4415,23 +4507,23 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           <tbody>
             <tr>
               <td><strong>Multiple Choice (MCQ)</strong></td>
-              <td>${breakdown.MCQ.correct} / ${breakdown.MCQ.total}</td>
-              <td>${breakdown.MCQ.total ? Math.round((breakdown.MCQ.correct / breakdown.MCQ.total) * 100) : 0}%</td>
+              <td data-result-score="MCQ">${breakdown.MCQ.correct} / ${breakdown.MCQ.total}</td>
+              <td data-result-pct="MCQ">${breakdown.MCQ.total ? Math.round((breakdown.MCQ.correct / breakdown.MCQ.total) * 100) : 0}%</td>
             </tr>
             <tr>
               <td><strong>True / False</strong></td>
-              <td>${breakdown['True/False'].correct} / ${breakdown['True/False'].total}</td>
-              <td>${breakdown['True/False'].total ? Math.round((breakdown['True/False'].correct / breakdown['True/False'].total) * 100) : 0}%</td>
+              <td data-result-score="True/False">${breakdown['True/False'].correct} / ${breakdown['True/False'].total}</td>
+              <td data-result-pct="True/False">${breakdown['True/False'].total ? Math.round((breakdown['True/False'].correct / breakdown['True/False'].total) * 100) : 0}%</td>
             </tr>
             <tr>
               <td><strong>Find the Mistake</strong></td>
-              <td>${breakdown['Find the Mistake'].correct + (breakdown['Find the Mistake'].partly || 0) * 0.5} / ${breakdown['Find the Mistake'].total}</td>
-              <td>${breakdown['Find the Mistake'].total ? Math.round(((breakdown['Find the Mistake'].correct + (breakdown['Find the Mistake'].partly || 0) * 0.5) / breakdown['Find the Mistake'].total) * 100) : 0}%</td>
+              <td data-result-score="Find the Mistake">${breakdown['Find the Mistake'].correct + breakdown['Find the Mistake'].partly * 0.5} / ${breakdown['Find the Mistake'].total}</td>
+              <td data-result-pct="Find the Mistake">${breakdown['Find the Mistake'].total ? Math.round(((breakdown['Find the Mistake'].correct + breakdown['Find the Mistake'].partly * 0.5) / breakdown['Find the Mistake'].total) * 100) : 0}%</td>
             </tr>
             <tr>
               <td><strong>Written Questions</strong></td>
-              <td>${breakdown.Written.correct + (breakdown.Written.partly || 0) * 0.5} / ${breakdown.Written.total}</td>
-              <td>${breakdown.Written.total ? Math.round(((breakdown.Written.correct + (breakdown.Written.partly || 0) * 0.5) / breakdown.Written.total) * 100) : 0}%</td>
+              <td data-result-score="Written">${breakdown.Written.correct + breakdown.Written.partly * 0.5} / ${breakdown.Written.total}</td>
+              <td data-result-pct="Written">${breakdown.Written.total ? Math.round(((breakdown.Written.correct + breakdown.Written.partly * 0.5) / breakdown.Written.total) * 100) : 0}%</td>
             </tr>
           </tbody>
         </table>
@@ -4463,8 +4555,8 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
               .map(sec => `
                 <tr>
                   <td><strong>Section ${sec.id} – ${sec.title}</strong></td>
-                  <td>${secBreakdown[sec.id].correct} / ${secBreakdown[sec.id].total}</td>
-                  <td>${secBreakdown[sec.id].total ? Math.round((secBreakdown[sec.id].correct / secBreakdown[sec.id].total) * 100) : 0}%</td>
+                  <td data-section-score="${sec.id}">${secBreakdown[sec.id].correct} / ${secBreakdown[sec.id].total}</td>
+                  <td data-section-pct="${sec.id}">${secBreakdown[sec.id].total ? Math.round((secBreakdown[sec.id].correct / secBreakdown[sec.id].total) * 100) : 0}%</td>
                 </tr>
               `).join('')}
           </tbody>
@@ -4476,7 +4568,7 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
             Self-check: Written &amp; Find the Mistake
           </h3>
           <p class="results-note">
-            Current total: <strong>${totalPoints} / ${qList.length} points (${percentage}%)</strong>. Compare your responses with the answer key and rate each one. Ungraded responses count as "Not yet"; your score updates immediately.
+            Current total: <strong id="results-current-total">${totalPoints} / ${qList.length} points (${percentage}%)</strong>. Compare your responses with the answer key and rate each one. Ungraded responses count as "Not yet"; your score updates immediately.
           </p>
           ${subjectiveList.map(({ q, i }) => {
             const ans = state.mock.sessionAnswers[q.id] || {};
@@ -4545,9 +4637,10 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
           state.mock.sessionAnswers[qid] = { answered: false, selected: null, studentText: '', selfGrade: null };
         }
         state.mock.sessionAnswers[qid].selfGrade = grade;
-        const scrollY = window.scrollY;
-        renderMockResultsView();
-        window.scrollTo(0, scrollY);
+        item.querySelectorAll('.self-btn').forEach((b) => b.classList.toggle('selected', b === btn));
+        const changed = grade === 'got_it' ? removeMistake(qid) : addMistake(qid);
+        if (changed) saveProgress();
+        refreshMockScoreDisplay();
         announce(`Self-check saved for ${qid}: ${grade.replace('_', ' ')}.`);
       });
     });
@@ -4690,7 +4783,10 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
     const practiceAllBtn = document.getElementById('btn-practice-all-mistakes');
     if (practiceAllBtn) {
       practiceAllBtn.addEventListener('click', () => {
-        startPracticeSession(state.mistakesFilter, 'all', 'all', 'all', false, mistakeQuestions);
+        const list = state.userProgress.mistakes
+          .map((id) => state.questionsById[id])
+          .filter((q) => q && (state.mistakesFilter === 'all' || q.section === state.mistakesFilter));
+        startPracticeSession(state.mistakesFilter, 'all', 'all', 'all', false, list);
       });
     }
 
@@ -4724,7 +4820,26 @@ window.SCIENCE_QUESTIONS = [{"id":"s12_q1","number":1,"section":"1.2","section_t
       btn.addEventListener('click', () => {
         const qid = btn.getAttribute('data-qid');
         removeMistake(qid);
-        renderMistakesView();
+        saveProgress();
+        const card = btn.closest('.mistake-item');
+        if (card) card.remove();
+        const remaining = document.querySelectorAll('.mistake-item').length;
+        if (remaining === 0) {
+          renderMistakesView();
+          return;
+        }
+        const mistakeIds = state.userProgress.mistakes;
+        document.querySelectorAll('.pill-option[data-filter]').forEach((pill) => {
+          const f = pill.getAttribute('data-filter');
+          const count = f === 'all'
+            ? mistakeIds.length
+            : mistakeIds.filter((id) => id.startsWith('s' + f.replace('.', ''))).length;
+          pill.textContent = `${f === 'all' ? 'All sections' : `Section ${f}`} (${count})`;
+        });
+        const practiceAllBtn = document.getElementById('btn-practice-all-mistakes');
+        if (practiceAllBtn) {
+          practiceAllBtn.textContent = `Practice these ${remaining} mistakes now →`;
+        }
       });
     });
   }
