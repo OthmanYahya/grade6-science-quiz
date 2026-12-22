@@ -1641,11 +1641,31 @@ code {
 .setup-actions {
   margin-top: 32px;
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .setup-actions .btn-primary {
   flex: 1;
+  min-width: 0;
+}
+
+.setup-actions .btn-secondary {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .setup-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .setup-actions .btn-primary {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .setup-actions .btn-secondary {
+    width: 100%;
+  }
 }
 
 .option-pill-group {
