@@ -835,7 +835,12 @@ code {
   margin: 20px 0;
 }
 
+.student-textarea-wrap {
+  position: relative;
+}
+
 .student-textarea {
+  display: block;
   width: 100%;
   min-height: 112px;
   padding: 12px 16px;
@@ -845,8 +850,40 @@ code {
   background: #FFFFFF;
   border: 1.5px solid var(--ink-primary);
   box-shadow: inset 1px 1px 2px rgba(0,0,0,0.06);
-  resize: vertical;
+  resize: none;
   line-height: 1.5;
+}
+
+.student-textarea-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: ns-resize;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.student-textarea-resize .icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.student-textarea-resize.is-dragging .icon,
+.student-textarea-resize:active .icon {
+  opacity: 1;
 }
 
 .student-textarea:focus {

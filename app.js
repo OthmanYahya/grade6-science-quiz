@@ -79,6 +79,7 @@
   const ICON_INFO = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 6.5h.01"/></svg>';
   const ICON_PLUS_NOTE = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h6m-3-3v6"/><rect x="3" y="3" width="14" height="14" rx="2"/></svg>';
   const ICON_CLOCK = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>';
+  const ICON_RESIZE = '<svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M16 4L4 16M16 9L9 16M16 14L14 16"/></svg>';
 
   // --- Utilities ---
   function announce(message) {
@@ -336,6 +337,71 @@
     if (e.key === 'Escape' && imageModal && !imageModal.hidden) {
       closeImageModal();
     }
+  });
+
+  // Custom resize grip: native textarea resize handles are absent on iOS and
+  // unreliable with touch on Android Firefox.
+  const TEXTAREA_MIN_HEIGHT = 112;
+  let activeTextareaResize = null;
+
+  function setTextareaHeight(textarea, height) {
+    const maxHeight = Math.max(160, Math.round(window.innerHeight * 0.8));
+    const nextHeight = Math.min(Math.max(Math.round(height), TEXTAREA_MIN_HEIGHT), maxHeight);
+    textarea.style.height = `${nextHeight}px`;
+  }
+
+  function stopTextareaResize() {
+    if (!activeTextareaResize) return;
+    activeTextareaResize.handle.classList.remove('is-dragging');
+    activeTextareaResize = null;
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest && e.target.closest('.student-textarea-resize');
+    if (!handle || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const wrap = handle.closest('.student-textarea-wrap');
+    const textarea = wrap ? wrap.querySelector('.student-textarea') : null;
+    if (!textarea) return;
+    e.preventDefault();
+    activeTextareaResize = {
+      handle,
+      textarea,
+      pointerId: e.pointerId,
+      startY: e.clientY,
+      startHeight: textarea.getBoundingClientRect().height
+    };
+    handle.classList.add('is-dragging');
+    if (handle.setPointerCapture) {
+      try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!activeTextareaResize || e.pointerId !== activeTextareaResize.pointerId) return;
+    e.preventDefault();
+    setTextareaHeight(
+      activeTextareaResize.textarea,
+      activeTextareaResize.startHeight + e.clientY - activeTextareaResize.startY
+    );
+  });
+
+  document.addEventListener('pointerup', (e) => {
+    if (activeTextareaResize && e.pointerId === activeTextareaResize.pointerId) stopTextareaResize();
+  });
+  document.addEventListener('pointercancel', (e) => {
+    if (activeTextareaResize && e.pointerId === activeTextareaResize.pointerId) stopTextareaResize();
+  });
+  window.addEventListener('blur', stopTextareaResize);
+
+  document.addEventListener('keydown', (e) => {
+    const handle = e.target.closest && e.target.closest('.student-textarea-resize');
+    if (!handle || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    const wrap = handle.closest('.student-textarea-wrap');
+    const textarea = wrap ? wrap.querySelector('.student-textarea') : null;
+    if (!textarea) return;
+    e.preventDefault();
+    const step = e.key === 'ArrowUp' ? 24 : -24;
+    setTextareaHeight(textarea, textarea.getBoundingClientRect().height + step);
   });
 
   // --- Router / Navigation ---
@@ -1350,7 +1416,10 @@
 
         <div class="student-input-container">
           <label class="form-label" for="mistake-input-${q.id}">Your correction (identify the mistake and write what is correct)</label>
-          <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Describe the mistake and write the correct version">${escapeHtml(ansState.studentText || '')}</textarea>
+          <div class="student-textarea-wrap">
+            <textarea id="mistake-input-${q.id}" class="student-textarea" placeholder="Describe the mistake and write the correct version">${escapeHtml(ansState.studentText || '')}</textarea>
+            <button type="button" class="student-textarea-resize" aria-label="Resize answer box">${ICON_RESIZE}</button>
+          </div>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
@@ -1368,7 +1437,10 @@
 
         <div class="student-input-container">
           <label class="form-label" for="written-input-${q.id}">Your written answer</label>
-          <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your explanation before checking the model answer">${escapeHtml(ansState.studentText || '')}</textarea>
+          <div class="student-textarea-wrap">
+            <textarea id="written-input-${q.id}" class="student-textarea" placeholder="Write your explanation before checking the model answer">${escapeHtml(ansState.studentText || '')}</textarea>
+            <button type="button" class="student-textarea-resize" aria-label="Resize answer box">${ICON_RESIZE}</button>
+          </div>
         </div>
 
         ${mode === 'practice' && !ansState.revealed ? `
