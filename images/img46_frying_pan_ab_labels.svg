@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="steelSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="28%" stop-color="#e2e8f0"/>
+      <stop offset="55%" stop-color="#94a3b8"/>
+      <stop offset="82%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <radialGradient id="panInside" cx="45%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="60%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </radialGradient>
+    <linearGradient id="handleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="640" y="66" text-anchor="middle" font-size="28" font-weight="700" fill="#1e293b">Parts of a Frying Pan — Inspect Labels A and B</text>
+
+  <g filter="url(#shadow)">
+    <!-- Metal collar connecting pan body to handle -->
+    <path d="M686,368 L774,344 L782,374 L692,402 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+    <circle cx="716" cy="376" r="5" fill="#475569"/>
+    <circle cx="744" cy="368" r="5" fill="#475569"/>
+
+    <!-- Thick black molded plastic handle (Part B) -->
+    <path d="M766,342 L1088,256 C1122,248 1138,292 1104,306 L776,380 Z" fill="url(#handleGrad)" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="792" y1="352" x2="1072" y2="277" stroke="#64748b" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+    <!-- Hanging hole -->
+    <ellipse cx="1082" cy="285" rx="18" ry="10" fill="#f1f5f9" stroke="#0f172a" stroke-width="2" transform="rotate(-15 1082 285)"/>
+
+    <!-- Stainless-steel frying pan body (Part A) -->
+    <path d="M168,360 L216,494 C228,530 330,552 448,552 C566,552 668,530 680,494 L728,360 Z" fill="url(#steelSide)" stroke="#475569" stroke-width="3"/>
+    <ellipse cx="448" cy="360" rx="280" ry="74" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+    <ellipse cx="448" cy="366" rx="260" ry="62" fill="url(#panInside)" stroke="#94a3b8" stroke-width="2"/>
+    <ellipse cx="448" cy="382" rx="198" ry="38" fill="#cbd5e1" opacity="0.55"/>
+  </g>
+
+  <!-- Callout A -> Stainless-steel body -->
+  <line x1="286" y1="224" x2="365" y2="432" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="365" cy="432" r="7" fill="#dc2626"/>
+  <circle cx="268" cy="188" r="46" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+  <text x="268" y="204" text-anchor="middle" font-size="44" font-weight="700" fill="#ffffff">A</text>
+  <text x="268" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">Stainless-steel body</text>
+
+  <!-- Callout B -> Black plastic handle -->
+  <line x1="948" y1="452" x2="948" y2="338" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="948" cy="338" r="7" fill="#2563eb"/>
+  <circle cx="948" cy="498" r="46" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+  <text x="948" y="514" text-anchor="middle" font-size="44" font-weight="700" fill="#ffffff">B</text>
+  <text x="948" y="574" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">Black plastic handle</text>
+
+  <text x="640" y="656" text-anchor="middle" font-size="20" fill="#475569">Compare with the student's label key in Question 90</text>
+</svg>

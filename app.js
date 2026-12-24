@@ -19,7 +19,8 @@
   const SEC_31_TITLE = 'Atoms, Elements, and Molecules';
   const SEC_32_TITLE = 'The Periodic Table';
   const SEC_33_TITLE = 'Compounds';
-  const SECTION_IDS = ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1', '3.2', '3.3'];
+  const SEC_41_TITLE = 'Thermal Energy';
+  const SECTION_IDS = ['1.2', '1.3', '2.1', '2.2', '2.3', '3.1', '3.2', '3.3', '4.1'];
 
   // --- App State ---
   const state = {
@@ -596,6 +597,28 @@
                 </button>
               </div>
             </div>
+
+            <!-- Section 4.1 -->
+            <div class="section-choice-card section-card-41" id="card-sec-41" tabindex="0" role="button">
+              <div>
+                <div class="section-card-header">
+                  <span class="specimen-tag sec-41">Section 4.1</span>
+                  <span class="specimen-tag">100 questions</span>
+                </div>
+                <h3 class="section-card-title">${SEC_41_TITLE}</h3>
+                <p class="section-card-desc">
+                  Thermal Energy vs. Temperature, Measuring Temperature, Conductors &amp; Insulators, Conduction, Convection, Radiation, and Heat Flow Directions.
+                </p>
+              </div>
+              <div>
+                <div class="section-stats-list">
+                  <span>40 MCQ</span> · <span>20 True/False</span> · <span>20 Find Mistake</span> · <span>20 Written</span>
+                </div>
+                <button type="button" class="btn-action btn-card-action">
+                  Practice Section 4.1
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -686,6 +709,7 @@
     bindCardActivation(document.getElementById('card-sec-31'), () => openPracticeSetup('3.1'));
     bindCardActivation(document.getElementById('card-sec-32'), () => openPracticeSetup('3.2'));
     bindCardActivation(document.getElementById('card-sec-33'), () => openPracticeSetup('3.3'));
+    bindCardActivation(document.getElementById('card-sec-41'), () => openPracticeSetup('4.1'));
     bindCardActivation(document.getElementById('card-mode-practice'), () => setView('practice-setup'));
     bindCardActivation(document.getElementById('card-mode-mock'), () => setView('mock-setup'));
     bindCardActivation(document.getElementById('card-mode-mistakes'), () => setView('mistakes'));
@@ -715,7 +739,7 @@
   function renderPracticeSetupView() {
     const preselect = pendingPracticeSections;
     pendingPracticeSections = null;
-    let selSections = preselect || [...SECTION_IDS]; // all 7 initially selected
+    let selSections = preselect || [...SECTION_IDS]; // all sections initially selected
     let selCount = preselect ? 'all' : 20; // 20 | 40 | 60 | 100 | 'all'
     let selType = 'all';
     let selLevel = 'all';
@@ -770,6 +794,9 @@
             </button>
             <button type="button" class="pill-option active" data-sec="3.3">
               <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 3.3 Compounds (100)
+            </button>
+            <button type="button" class="pill-option active" data-sec="4.1">
+              <span class="pill-check" aria-hidden="true">${ICON_CHECK}</span> 4.1 Thermal Energy (100)
             </button>
           </div>
           <div id="practice-sec-error" class="form-error" style="display:none;">
@@ -1252,7 +1279,7 @@
             return `
               <button type="button" class="mcq-option-btn ${stateClass}" data-key="${opt.key}" ${q.multi ? `aria-pressed="${isSelected}"` : ''}>
                 <span class="mcq-key-pill">${opt.key}</span>
-                <span class="mcq-text-content">${renderMarkdown(opt.text)}</span>
+                <span class="mcq-text-content">${opt.html || renderMarkdown(opt.text)}</span>
                 ${statusBadge}
               </button>
             `;
@@ -1394,9 +1421,9 @@
             ${ICON_CHECK}
             <span>${q.multi ? `Correct Answers: Options ${q.answer}` : `Correct Answer: Option ${q.answer}`}</span>
           </div>
-          <p class="solution-explanation-text">
+          <div class="solution-explanation-text">
             <strong>Explanation:</strong> ${renderMarkdown(q.explanation)}
-          </p>
+          </div>
         </div>
       `;
     } else if (q.type === 'True/False') {
@@ -1411,9 +1438,9 @@
               <strong>Corrected Statement:</strong> ${renderMarkdown(q.correction || q.explanation)}
             </div>
           ` : ''}
-          <p class="solution-explanation-text">
+          <div class="solution-explanation-text">
             <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
-          </p>
+          </div>
         </div>
       `;
     } else if (q.type === 'Find the Mistake') {
@@ -1428,9 +1455,9 @@
           <div class="solution-line is-correct">
             <strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}
           </div>
-          <p class="solution-explanation-text">
+          <div class="solution-explanation-text">
             <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
-          </p>
+          </div>
           ${renderSelfCheckButtons(q, ansState)}
         </div>
       `;
@@ -1443,9 +1470,9 @@
           <div class="model-answer-text">
             ${renderMarkdown(q.model_answer)}
           </div>
-          <p class="solution-explanation-text">
+          <div class="solution-explanation-text">
             <strong>Scientific explanation:</strong> ${renderMarkdown(q.explanation)}
-          </p>
+          </div>
           ${renderSelfCheckButtons(q, ansState)}
         </div>
       `;
@@ -1718,6 +1745,7 @@
             <button type="button" class="pill-option" data-val="3.1">3.1 Atoms &amp; molecules</button>
             <button type="button" class="pill-option" data-val="3.2">3.2 Periodic table</button>
             <button type="button" class="pill-option" data-val="3.3">3.3 Compounds</button>
+            <button type="button" class="pill-option" data-val="4.1">4.1 Thermal Energy</button>
           </div>
         </div>
 
@@ -2156,7 +2184,8 @@
       '2.3': { correct: 0, total: 0 },
       '3.1': { correct: 0, total: 0 },
       '3.2': { correct: 0, total: 0 },
-      '3.3': { correct: 0, total: 0 }
+      '3.3': { correct: 0, total: 0 },
+      '4.1': { correct: 0, total: 0 }
     };
     const outcomes = [];
 
@@ -2329,7 +2358,8 @@
               { id: '2.3', title: SEC_23_TITLE },
               { id: '3.1', title: SEC_31_TITLE },
               { id: '3.2', title: SEC_32_TITLE },
-              { id: '3.3', title: SEC_33_TITLE }
+              { id: '3.3', title: SEC_33_TITLE },
+              { id: '4.1', title: SEC_41_TITLE }
             ]
               .filter(sec => secBreakdown[sec.id].total > 0)
               .map(sec => `
@@ -2358,21 +2388,21 @@
             if (q.type === 'Find the Mistake') {
               contextHtml = `
                 ${q.table_html || ''}
-                ${q.student_answer ? `<p class="selfcheck-line"><strong>Student's work:</strong> ${renderMarkdown(q.student_answer)}</p>` : ''}
-                ${q.question ? `<p class="selfcheck-line">${renderMarkdown(q.question)}</p>` : ''}
+                ${q.student_answer ? `<div class="selfcheck-line"><strong>Student's work:</strong> ${renderMarkdown(q.student_answer)}</div>` : ''}
+                ${q.question ? `<div class="selfcheck-line">${renderMarkdown(q.question)}</div>` : ''}
               `;
             } else {
               contextHtml = `
                 ${q.table_html || ''}
-                <p class="selfcheck-line">${renderMarkdown(q.prompt)}</p>
+                <div class="selfcheck-line">${renderMarkdown(q.prompt)}</div>
               `;
             }
             const keyHtml = q.type === 'Find the Mistake'
               ? `
-                <p class="selfcheck-line"><strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}</p>
-                <p class="selfcheck-line"><strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}</p>
+                <div class="selfcheck-line"><strong>The Mistake:</strong> ${renderMarkdown(q.mistake)}</div>
+                <div class="selfcheck-line"><strong>Correct Answer:</strong> ${renderMarkdown(q.correct_answer)}</div>
               `
-              : `<p class="selfcheck-line"><strong>Model answer:</strong> ${renderMarkdown(q.model_answer)}</p>`;
+              : `<div class="selfcheck-line"><strong>Model answer:</strong> ${renderMarkdown(q.model_answer)}</div>`;
             return `
               <div class="solution-reveal-plate mock-selfcheck-item" data-qid="${q.id}">
                 <div class="selfcheck-tags">
@@ -2389,7 +2419,7 @@
                     : '<span class="selfcheck-empty">No answer written</span>'}
                 </div>
                 ${keyHtml}
-                <p class="solution-explanation-text"><strong>Explanation:</strong> ${renderMarkdown(q.explanation)}</p>
+                <div class="solution-explanation-text"><strong>Explanation:</strong> ${renderMarkdown(q.explanation)}</div>
                 ${renderSelfCheckButtons(q, { status: grade })}
               </div>
             `;
@@ -2495,6 +2525,9 @@
           </button>
           <button type="button" class="pill-option ${filter === '3.3' ? 'active' : ''}" data-filter="3.3">
             Section 3.3 (${mistakeIds.filter(id => id.startsWith('s33')).length})
+          </button>
+          <button type="button" class="pill-option ${filter === '4.1' ? 'active' : ''}" data-filter="4.1">
+            Section 4.1 (${mistakeIds.filter(id => id.startsWith('s41')).length})
           </button>
         </div>
 

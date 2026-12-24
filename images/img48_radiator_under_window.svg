@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="winterSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="65%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c28e5c"/>
+      <stop offset="100%" stop-color="#9a6b3f"/>
+    </linearGradient>
+    <linearGradient id="radFin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="45%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Room wall & hardwood floor -->
+  <rect width="1280" height="585" fill="url(#wall)"/>
+  <rect y="585" width="1280" height="135" fill="url(#floor)"/>
+  <rect y="556" width="1280" height="30" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <g stroke="#7c502c" stroke-opacity="0.32" stroke-width="2">
+    <line x1="0" y1="628" x2="1280" y2="628"/>
+    <line x1="0" y1="674" x2="1280" y2="674"/>
+    <line x1="210" y1="585" x2="210" y2="628"/><line x1="560" y1="585" x2="560" y2="628"/>
+    <line x1="940" y1="585" x2="940" y2="628"/><line x1="390" y1="628" x2="390" y2="674"/>
+    <line x1="800" y1="628" x2="800" y2="674"/>
+  </g>
+
+  <!-- Winter window above radiator -->
+  <g filter="url(#shadow)">
+    <rect x="278" y="42" width="724" height="302" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="4"/>
+    <rect x="302" y="64" width="328" height="256" fill="url(#winterSky)"/>
+    <rect x="650" y="64" width="328" height="256" fill="url(#winterSky)"/>
+    <!-- Snowy hills & pine silhouettes -->
+    <path d="M302,268 Q450,210 630,264 L630,320 L302,320 Z" fill="#ffffff"/>
+    <path d="M650,270 Q800,218 978,266 L978,320 L650,320 Z" fill="#f8fafc"/>
+    <g fill="#475569" opacity="0.62">
+      <polygon points="390,262 414,172 438,262"/>
+      <polygon points="432,268 452,196 472,268"/>
+      <polygon points="810,266 838,162 866,266"/>
+      <polygon points="856,272 880,192 904,272"/>
+    </g>
+    <!-- Subtle snow dots & frost corners -->
+    <g fill="#ffffff" opacity="0.9">
+      <circle cx="350" cy="112" r="4"/><circle cx="520" cy="144" r="3.5"/><circle cx="585" cy="98" r="4"/>
+      <circle cx="710" cy="128" r="4"/><circle cx="775" cy="186" r="3"/><circle cx="930" cy="110" r="4.5"/>
+    </g>
+    <!-- Windowsill -->
+    <rect x="254" y="336" width="772" height="22" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  </g>
+
+  <!-- Subtle warm shimmer waves near radiator -->
+  <g fill="none" stroke="#f97316" stroke-opacity="0.38" stroke-width="3.5" stroke-linecap="round">
+    <path d="M405,392 C395,376 415,368 405,356"/>
+    <path d="M510,392 C500,376 520,368 510,356"/>
+    <path d="M640,392 C630,376 650,368 640,356"/>
+    <path d="M770,392 C760,376 780,368 770,356"/>
+    <path d="M875,392 C865,376 885,368 875,356"/>
+  </g>
+
+  <!-- White ribbed metal radiator mounted low on wall -->
+  <g filter="url(#shadow)">
+    <!-- Mounting pipes -->
+    <rect x="336" y="514" width="22" height="72" fill="#94a3b8"/>
+    <rect x="922" y="514" width="22" height="72" fill="#94a3b8"/>
+    <!-- Radiator header & footer bars -->
+    <rect x="348" y="408" width="584" height="20" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="348" y="520" width="584" height="20" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+    <!-- 12 vertical radiator fins -->
+    <g stroke="#94a3b8" stroke-width="1.5">
+      <rect x="356" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="404" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="452" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="500" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="548" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="596" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="644" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="692" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="740" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="788" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="836" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+      <rect x="884" y="396" width="38" height="154" rx="12" fill="url(#radFin)"/>
+    </g>
+    <!-- Radiator header & footer bars (no unblurred flat orange strip) -->
+  </g>
+
+  <!-- Minimal clean caption strip -->
+  <rect x="372" y="618" width="536" height="56" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="640" y="653" text-anchor="middle" font-size="21" font-weight="700" fill="#1e293b">Wall Radiator Below a Cold Winter Window</text>
+</svg>

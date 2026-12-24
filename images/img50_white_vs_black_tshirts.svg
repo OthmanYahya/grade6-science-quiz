@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="58%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="55%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </radialGradient>
+    <linearGradient id="whiteShirt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="38%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="blackShirt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="38%" stop-color="#334155"/>
+      <stop offset="72%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+
+  <!-- Clear sunny sky & backyard lawn -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <path d="M0,564 Q320,544 640,564 T1280,554 L1280,720 L0,720 Z" fill="url(#grass)"/>
+
+  <!-- Bright midday Sun with soft rays -->
+  <circle cx="640" cy="78" r="95" fill="#fef08a" opacity="0.28"/>
+  <circle cx="640" cy="78" r="54" fill="url(#sun)"/>
+  <g stroke="#fef08a" stroke-width="4" stroke-linecap="round" opacity="0.55">
+    <line x1="600" y1="138" x2="430" y2="230"/>
+    <line x1="615" y1="146" x2="500" y2="245"/>
+    <line x1="665" y1="146" x2="780" y2="245"/>
+    <line x1="680" y1="138" x2="850" y2="230"/>
+  </g>
+
+  <!-- Clothesline poles & rope -->
+  <rect x="64" y="182" width="24" height="445" rx="6" fill="#78350f"/>
+  <rect x="1192" y="182" width="24" height="445" rx="6" fill="#78350f"/>
+  <path d="M88,205 Q640,226 1192,205" fill="none" stroke="#334155" stroke-width="5"/>
+
+  <!-- White T-shirt (Left) -->
+  <g filter="url(#shadow)">
+    <path d="M275,218 L345,218 Q390,256 435,218 L505,218 L568,308 L512,350 L476,300 L476,526 L304,526 L304,300 L268,350 L212,308 Z"
+          fill="url(#whiteShirt)" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Collar & subtle fabric folds -->
+    <path d="M345,218 Q390,264 435,218" fill="none" stroke="#94a3b8" stroke-width="4"/>
+    <path d="M344,335 Q352,425 338,510" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M432,330 Q424,420 440,510" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+    <!-- Wooden clothespins -->
+    <rect x="302" y="196" width="14" height="36" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="464" y="196" width="14" height="36" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+  </g>
+
+  <!-- Black T-shirt (Right) -->
+  <g filter="url(#shadow)">
+    <path d="M775,218 L845,218 Q890,256 935,218 L1005,218 L1068,308 L1012,350 L976,300 L976,526 L804,526 L804,300 L768,350 L712,308 Z"
+          fill="url(#blackShirt)" stroke="#020617" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M845,218 Q890,264 935,218" fill="none" stroke="#475569" stroke-width="4"/>
+    <path d="M844,335 Q852,425 838,510" fill="none" stroke="#475569" stroke-opacity="0.55" stroke-width="3"/>
+    <path d="M932,330 Q924,420 940,510" fill="none" stroke="#020617" stroke-opacity="0.65" stroke-width="3"/>
+    <!-- Wooden clothespins -->
+    <rect x="802" y="196" width="14" height="36" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="964" y="196" width="14" height="36" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+  </g>
+
+  <!-- Clean labels -->
+  <rect x="275" y="572" width="230" height="50" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <text x="390" y="605" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">White T-Shirt</text>
+
+  <rect x="775" y="572" width="230" height="50" rx="12" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5"/>
+  <text x="890" y="605" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">Black T-Shirt</text>
+
+  <text x="640" y="672" text-anchor="middle" font-size="20" font-weight="600" fill="#f8fafc">Identical cotton shirts hanging side by side in bright midday sunlight</text>
+</svg>

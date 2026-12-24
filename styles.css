@@ -103,6 +103,10 @@
   --sec-33-accent: #5E6B2D;       /* Archival Olive Moss */
   --sec-33-bg: #F1F4E7;
   --sec-33-border: #5E6B2D;
+
+  --sec-41-accent: #8C2F39;       /* Archival Brick Crimson */
+  --sec-41-bg: #F7EAEA;
+  --sec-41-border: #8C2F39;
   
   /* Assessment Feedback (Color + Icon/Label required) */
   --feedback-correct-ink: #14492E;
@@ -439,6 +443,12 @@ code {
   border-color: var(--sec-33-accent);
   color: var(--sec-33-accent);
   background: var(--sec-33-bg);
+}
+
+.specimen-tag.sec-41 {
+  border-color: var(--sec-41-accent);
+  color: var(--sec-41-accent);
+  background: var(--sec-41-bg);
 }
 
 .specimen-tag.level-hard {
@@ -1453,6 +1463,10 @@ code {
   border-top: 6px solid var(--sec-33-accent);
 }
 
+.section-card-41 {
+  border-top: 6px solid var(--sec-41-accent);
+}
+
 .section-card-header {
   display: flex;
   align-items: center;
@@ -2154,6 +2168,100 @@ code {
 .selfcheck-line {
   margin: 8px 0;
   line-height: 1.5;
+}
+
+/* Rich block content inside prompts, hints, answers, and feedback (Section 4.1) */
+.question-prompt-text p,
+.taped-note-content p,
+.solution-explanation-text p,
+.model-answer-text p,
+.solution-line p,
+.solution-correction-highlight p,
+.selfcheck-line p,
+.student-attempt-text p,
+.mistake-item-prompt p {
+  margin: 0 0 10px;
+}
+
+.question-prompt-text p:last-child,
+.taped-note-content p:last-child,
+.solution-explanation-text p:last-child,
+.model-answer-text p:last-child,
+.solution-line p:last-child,
+.solution-correction-highlight p:last-child,
+.selfcheck-line p:last-child,
+.student-attempt-text p:last-child,
+.mistake-item-prompt p:last-child {
+  margin-bottom: 0;
+}
+
+.question-prompt-text ul,
+.question-prompt-text ol,
+.taped-note-content ul,
+.taped-note-content ol,
+.solution-explanation-text ul,
+.solution-explanation-text ol,
+.model-answer-text ul,
+.model-answer-text ol,
+.solution-line ul,
+.solution-line ol,
+.solution-correction-highlight ul,
+.solution-correction-highlight ol,
+.selfcheck-line ul,
+.selfcheck-line ol,
+.student-attempt-text ul,
+.student-attempt-text ol,
+.mistake-item-prompt ul,
+.mistake-item-prompt ol {
+  margin: 8px 0 10px;
+  padding-left: 1.45em;
+}
+
+.question-prompt-text li,
+.taped-note-content li,
+.solution-explanation-text li,
+.model-answer-text li,
+.solution-line li,
+.solution-correction-highlight li,
+.selfcheck-line li,
+.student-attempt-text li,
+.mistake-item-prompt li {
+  margin: 4px 0;
+}
+
+.question-prompt-text li > ul,
+.question-prompt-text li > ol,
+.taped-note-content li > ul,
+.taped-note-content li > ol,
+.solution-explanation-text li > ul,
+.solution-explanation-text li > ol,
+.model-answer-text li > ul,
+.model-answer-text li > ol,
+.solution-line li > ul,
+.solution-line li > ol,
+.solution-correction-highlight li > ul,
+.solution-correction-highlight li > ol,
+.selfcheck-line li > ul,
+.selfcheck-line li > ol,
+.student-attempt-text li > ul,
+.student-attempt-text li > ol,
+.mistake-item-prompt li > ul,
+.mistake-item-prompt li > ol {
+  margin: 4px 0 2px;
+  padding-left: 1.25em;
+}
+
+.question-prompt-text code,
+.taped-note-content code,
+.solution-explanation-text code,
+.model-answer-text code,
+.solution-line code,
+.solution-correction-highlight code,
+.selfcheck-line code,
+.student-attempt-text code,
+.mistake-item-prompt code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* --- Mobile quiet links: lift small destructive/reset links to a 40px+ touch

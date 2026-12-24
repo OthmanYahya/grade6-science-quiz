@@ -4,6 +4,7 @@ Master Parser script for Grade 6 Science Field Notebook:
 - Chapter 1: Sections 1.2 (Classifying Organisms) & 1.3 (Heredity and Inheritance)
 - Chapter 2: Sections 2.1-2.3
 - Chapter 3: Sections 3.1-3.3
+- Chapter 4: Section 4.1
 Converts markdown files into questions.json and questions-data.js with full validation.
 """
 
@@ -20,6 +21,7 @@ CH2_3_MD = "Grade_6_Science_2.3_Excretory_System_100_Exam_Practice_Questions.md"
 CH3_1_MD = "Grade_6_Science_3.1_Atoms_Elements_Molecules_100_Exam_Practice_Questions.md"
 CH3_2_MD = "Grade_6_Science_Chapter_3_Section_3.2_100_Questions.md"
 CH3_3_MD = "Grade_6_Science_Chapter_3_Section_3.3_100_Questions.md"
+CH4_1_MD = "Grade_6_Science_Chapter_4_Section_4.1_Thermal_Energy_100_Questions.md"
 OUTPUT_JSON = "questions.json"
 OUTPUT_JS = "questions-data.js"
 IMAGES_DIR = "images"
@@ -1212,6 +1214,381 @@ def parse_s33():
     return parsed
 
 
+def _html_escape(text):
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _s41_inline_md_html(text):
+    """Inline markdown -> HTML (protects code spans and escapes raw HTML)."""
+    if not text:
+        return ""
+    code_spans = []
+
+    def stash_code(match):
+        code_spans.append("<code>" + _html_escape(match.group(1)) + "</code>")
+        return "\x00CODE" + str(len(code_spans) - 1) + "\x00"
+
+    out = re.sub(r"`([^`]+)`", stash_code, text)
+    out = _html_escape(out)
+    out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", out, flags=re.S)
+    out = re.sub(r"\*(.+?)\*", r"<em>\1</em>", out, flags=re.S)
+    out = re.sub(r"\x00CODE(\d+)\x00", lambda m: code_spans[int(m.group(1))], out)
+    return out
+
+
+def _s41_is_table_line(line):
+    s = line.strip()
+    return len(s) >= 2 and s.startswith("|") and s.endswith("|")
+
+
+def _s41_table_html(md_table):
+    lines = [l.strip() for l in md_table.strip().split("\n") if l.strip()]
+    if len(lines) < 2:
+        return None
+    rows = [[c.strip() for c in l.strip("|").split("|")] for l in lines]
+    headers = rows[0]
+    html = ['<div class="table-wrap"><table class="specimen-table"><thead><tr>']
+    for h in headers:
+        html.append(f"<th>{_s41_inline_md_html(h)}</th>")
+    html.append("</tr></thead><tbody>")
+    for r in rows[1:]:
+        if all(re.fullmatch(r":?-{2,}:?", c.replace(" ", "")) for c in r if c != ""):
+            continue
+        html.append("<tr>")
+        for c in r:
+            html.append(f"<td>{_s41_inline_md_html(c)}</td>")
+        html.append("</tr>")
+    html.append("</tbody></table></div>")
+    return "".join(html)
+
+
+def _s41_render_list_items(items):
+    out = []
+    stack = []
+
+    def open_list(item):
+        tag = "ol" if item["ordered"] else "ul"
+        start = ""
+        if item["ordered"] and item["num"] and item["num"] != 1:
+            start = f' start="{item["num"]}"'
+        out.append(f"<{tag}{start}>")
+        stack.append({"indent": item["indent"], "tag": tag})
+
+    for it in items:
+        if not stack:
+            open_list(it)
+            out.append("<li>" + _s41_inline_md_html(it["text"]))
+            continue
+        top = stack[-1]
+        if it["indent"] > top["indent"]:
+            open_list(it)
+            out.append("<li>" + _s41_inline_md_html(it["text"]))
+            continue
+        while stack and it["indent"] < stack[-1]["indent"]:
+            st = stack.pop()
+            out.append(f"</li></{st['tag']}>")
+        if stack and it["indent"] == stack[-1]["indent"]:
+            out.append("</li>")
+            out.append("<li>" + _s41_inline_md_html(it["text"]))
+        else:
+            open_list(it)
+            out.append("<li>" + _s41_inline_md_html(it["text"]))
+    while stack:
+        st = stack.pop()
+        out.append(f"</li></{st['tag']}>")
+    return "".join(out)
+
+
+def _s41_md_to_html(text):
+    """Block markdown (paragraphs, lists, tables, blockquotes) -> HTML."""
+    if not text or not text.strip():
+        return ""
+    lines = text.replace("\r\n", "\n").split("\n")
+    blocks = []
+    i = 0
+    n = len(lines)
+
+    def is_list_line(line):
+        return re.match(r"^(\s*)([-*]|\d+\.)\s+(.*)$", line)
+
+    while i < n:
+        line = lines[i]
+        if not line.strip():
+            i += 1
+            continue
+        stripped = line.strip()
+        if re.fullmatch(r"-{3,}|\*{3,}|_{3,}", stripped):
+            i += 1
+            continue
+        if _s41_is_table_line(line):
+            j = i
+            while j < n and _s41_is_table_line(lines[j]):
+                j += 1
+            table_html = _s41_table_html("\n".join(l.strip() for l in lines[i:j]))
+            if table_html:
+                blocks.append(("html", table_html))
+            i = j
+            continue
+        if stripped.startswith(">"):
+            j = i
+            qlines = []
+            while j < n and lines[j].strip().startswith(">"):
+                qlines.append(re.sub(r"^\s*>\s?", "", lines[j].strip()))
+                j += 1
+            qtext = " ".join(q.strip() for q in qlines if q.strip())
+            blocks.append(("html", "<blockquote><p>" + _s41_inline_md_html(qtext) + "</p></blockquote>"))
+            i = j
+            continue
+        if is_list_line(line):
+            j = i
+            items = []
+            while j < n:
+                lm = is_list_line(lines[j])
+                if not lm:
+                    break
+                indent = len(lm.group(1).replace("\t", "    "))
+                marker = lm.group(2)
+                ordered = bool(re.match(r"\d+\.", marker))
+                items.append({
+                    "indent": indent,
+                    "ordered": ordered,
+                    "num": int(marker[:-1]) if ordered else None,
+                    "text": lm.group(3).strip(),
+                })
+                j += 1
+            blocks.append(("html", _s41_render_list_items(items)))
+            i = j
+            continue
+        para = [stripped]
+        j = i + 1
+        while j < n:
+            nxt = lines[j]
+            ns = nxt.strip()
+            if (not ns or _s41_is_table_line(nxt) or ns.startswith(">")
+                    or is_list_line(nxt) or re.fullmatch(r"-{3,}|\*{3,}|_{3,}", ns)):
+                break
+            para.append(ns)
+            j += 1
+        blocks.append(("p", _s41_inline_md_html(" ".join(para))))
+        i = j
+
+    if len(blocks) == 1 and blocks[0][0] == "p":
+        return blocks[0][1]
+    return "\n".join(("<p>" + v + "</p>") if k == "p" else v for k, v in blocks)
+
+
+def _s41_strip_outer_stars(text):
+    s = text.strip()
+    if len(s) >= 2 and s.startswith("*") and s.endswith("*"):
+        s = s[1:-1].strip()
+    return s
+
+
+def _s41_split_feedback(answer_text):
+    m = re.search(r"(?m)^-\s*\*\*If You Got It Right", answer_text)
+    if not m:
+        return answer_text.strip(), ""
+    return answer_text[:m.start()].strip(), answer_text[m.start():].strip()
+
+
+def parse_s41():
+    if not os.path.exists(CH4_1_MD):
+        print(f"Error: {CH4_1_MD} not found!", file=sys.stderr)
+        sys.exit(1)
+
+    with open(CH4_1_MD, "r", encoding="utf-8") as f:
+        text = f.read()
+
+    text = text.split("## Quick Answer Key Summary", 1)[0]
+    raw_blocks = [b.strip() for b in re.split(r"(?m)^###\s+(?=Question \d+)", text)
+                  if re.match(r"^Question \d+", b.strip())]
+    if len(raw_blocks) != 100:
+        print(f"Warning: expected 100 blocks for Section 4.1, got {len(raw_blocks)}", file=sys.stderr)
+
+    parsed = []
+    for block in raw_blocks:
+        header = block.split("\n", 1)[0].strip()
+        hm = re.match(r"^Question (\d+)\s+\*\(([^)]*)\)\*", header)
+        if not hm:
+            print(f"Warning: skipped unreadable Section 4.1 block: {header}", file=sys.stderr)
+            continue
+        qnum = int(hm.group(1))
+        title = hm.group(2).strip()
+
+        body = block[len(header):].strip()
+        pre_raw = body.split("<details>", 1)[0].strip()
+        details = re.findall(r"<details>\s*<summary>(.*?)</summary>(.*?)</details>", body, re.S)
+        if len(details) < 2:
+            print(f"Warning: missing details for Section 4.1 Q{qnum}", file=sys.stderr)
+            continue
+        hint_raw = details[0][1].strip()
+        ans_raw = details[1][1].strip()
+
+        # Image
+        image_obj = None
+        img_m = re.search(r"!\[(.*?)\]\((.*?)\)", pre_raw)
+        if img_m:
+            alt, src = img_m.group(1).strip(), img_m.group(2).strip()
+            filename = os.path.basename(src)
+            image_obj = {"src": f"images/{filename}", "alt": alt}
+            if not os.path.exists(os.path.join(IMAGES_DIR, filename)):
+                print(f"Warning: missing image for Section 4.1 Q{qnum}: {filename}", file=sys.stderr)
+            pre_raw = pre_raw.replace(img_m.group(0), "", 1).strip()
+
+        # Prompt table(s)
+        pre_lines = pre_raw.splitlines()
+        table_markdown = None
+        table_html = None
+        kept_lines = []
+        idx = 0
+        while idx < len(pre_lines):
+            if _s41_is_table_line(pre_lines[idx]):
+                j = idx
+                while j < len(pre_lines) and _s41_is_table_line(pre_lines[j]):
+                    j += 1
+                tlines = pre_lines[idx:j]
+                if len(tlines) >= 2 and re.fullmatch(r"[\s|:\-]+", tlines[1].strip()):
+                    if table_markdown is None:
+                        table_markdown = "\n".join(l.strip() for l in tlines)
+                        table_html = _s41_table_html(table_markdown)
+                    idx = j
+                    continue
+            kept_lines.append(pre_lines[idx])
+            idx += 1
+        pre_clean = "\n".join(kept_lines).strip()
+
+        ans_main, feedback_raw = _s41_split_feedback(ans_raw)
+        hint_html = _s41_md_to_html(hint_raw)
+        explanation_html = _s41_md_to_html(feedback_raw)
+
+        level = "Hard" if image_obj else "Medium"
+        item = {
+            "number": qnum,
+            "section": "4.1",
+            "section_title": "Thermal Energy",
+            "lp": "LP1",
+            "level": level,
+            "hint": hint_html,
+            "explanation": explanation_html,
+            "image": image_obj,
+            "table_markdown": table_markdown,
+            "table_html": table_html,
+        }
+
+        if 1 <= qnum <= 40:
+            options = []
+            prompt_lines = []
+            for line in pre_clean.splitlines():
+                om = re.match(r"^-\s*\*\*([A-F])\)\*\*\s+(.*)$", line)
+                if om:
+                    opt_text = om.group(2).strip()
+                    options.append({
+                        "key": om.group(1),
+                        "text": opt_text,
+                        "html": _s41_inline_md_html(opt_text),
+                    })
+                else:
+                    prompt_lines.append(line)
+            prompt_html = _s41_md_to_html("\n".join(prompt_lines))
+            am = re.search(r"\*\*Correct Answers?:\*\*\s*(.*)", ans_main)
+            if not am:
+                print(f"Warning: missing answer for Section 4.1 Q{qnum}", file=sys.stderr)
+                answer_keys = ["A"]
+            else:
+                answer_keys = re.findall(r"\b([A-F])\b", am.group(1))
+            valid_keys = [o["key"] for o in options]
+            if len(options) not in (4, 5, 6):
+                print(f"Warning: expected 4-6 options for Section 4.1 Q{qnum}, got {len(options)}", file=sys.stderr)
+            if any(k not in valid_keys for k in answer_keys):
+                print(f"Warning: answer {answer_keys} not among options for Section 4.1 Q{qnum}", file=sys.stderr)
+            item.update({
+                "type": "MCQ",
+                "prompt": prompt_html,
+                "options": options,
+                "answer": ", ".join(answer_keys),
+                "answerKeys": answer_keys,
+                "multi": len(answer_keys) > 1,
+            })
+
+        elif 41 <= qnum <= 60:
+            model_main = ans_main
+            sm = re.match(r"^\*\*Sample Model Answer:\*\*\s*", model_main)
+            if sm:
+                model_main = model_main[sm.end():].strip()
+            item.update({
+                "type": "Written",
+                "prompt": _s41_md_to_html(pre_clean),
+                "model_answer": _s41_md_to_html(model_main),
+            })
+
+        elif 61 <= qnum <= 80:
+            stmt_m = re.search(r"\*\*Statement:\*\*\s*(.*?)\s*\*\*True or False\?\*\*", pre_clean, re.S)
+            stmt_raw = stmt_m.group(1).strip() if stmt_m else pre_clean
+            stmt_raw = _s41_strip_outer_stars(stmt_raw)
+            if len(stmt_raw) >= 2 and stmt_raw.startswith('"') and stmt_raw.endswith('"'):
+                stmt_raw = stmt_raw[1:-1].strip()
+            ans_m = re.search(r"\*\*Correct Answer:\*\*\s*\*\*(TRUE|FALSE)\*\*", ans_main)
+            is_true = bool(ans_m and ans_m.group(1).upper() == "TRUE")
+            correction = None
+            if not is_true:
+                cm = re.search(r"\*\*Corrected Statement:\*\*\s*(.*)", ans_main, re.S)
+                corr_raw = cm.group(1).strip() if cm else ""
+                corr_raw = _s41_strip_outer_stars(corr_raw)
+                correction = _s41_md_to_html(corr_raw)
+            item.update({
+                "type": "True/False",
+                "statement": _s41_inline_md_html(stmt_raw),
+                "is_true": is_true,
+                "raw_answer": "TRUE" if is_true else f"FALSE \u2014 {correction}",
+                "correction": correction,
+            })
+
+        else:
+            quote_lines = [l for l in pre_clean.splitlines() if l.lstrip().startswith(">")]
+            student_raw = "\n".join(re.sub(r"^\s*>\s?", "", l.strip()) for l in quote_lines).strip()
+            student_raw = _s41_strip_outer_stars(student_raw)
+            if len(student_raw) >= 2 and student_raw.startswith('"') and student_raw.endswith('"'):
+                student_raw = student_raw[1:-1].strip()
+            question_raw = "\n".join(l for l in pre_clean.splitlines() if not l.lstrip().startswith(">")).strip()
+            if not question_raw:
+                question_raw = "Identify the mistake and rewrite the statement so it is scientifically correct."
+
+            mm = re.match(r"^\*\*(The [^*\n]+?):\*\*\s*", ans_main)
+            if mm:
+                rest = ans_main[mm.end():]
+            else:
+                rest = ans_main
+            corr_m = re.search(r"\*\*(Corrected [^*\n]+?):\*\*\s*", rest)
+            if corr_m:
+                mistake_raw = rest[:corr_m.start()].strip()
+                correct_raw = rest[corr_m.end():].strip()
+            else:
+                mistake_raw = rest
+                correct_raw = ""
+            correct_raw = _s41_strip_outer_stars(correct_raw)
+            item.update({
+                "type": "Find the Mistake",
+                "student_answer": _s41_inline_md_html(student_raw) if student_raw else "",
+                "student_table_flag": False,
+                "question": _s41_md_to_html(question_raw),
+                "mistake": _s41_md_to_html(mistake_raw),
+                "correct_answer": _s41_md_to_html(correct_raw),
+            })
+
+        item["orig_number"] = item["number"]
+        parsed.append(item)
+
+    # Shuffle to interleave question types while keeping original order in orig_number.
+    import random
+    rng = random.Random(741)
+    rng.shuffle(parsed)
+    for idx, q in enumerate(parsed):
+        q["number"] = idx + 1
+        q["id"] = f"s41_q{idx + 1}"
+
+    return parsed
+
+
 def main():
     q_ch1 = parse_ch1()
     q_s21 = parse_s21()
@@ -1220,7 +1597,8 @@ def main():
     q_s31 = parse_s31()
     q_s32 = parse_s32()
     q_s33 = parse_s33()
-    all_questions = q_ch1 + q_s21 + q_s22 + q_s23 + q_s31 + q_s32 + q_s33
+    q_s41 = parse_s41()
+    all_questions = q_ch1 + q_s21 + q_s22 + q_s23 + q_s31 + q_s32 + q_s33 + q_s41
 
     for q in all_questions:
         img = q.get("image")
@@ -1241,6 +1619,7 @@ def main():
     print(f"  - Section 3.1 (Atoms, Elements & Molecules): {len([q for q in all_questions if q['section'] == '3.1'])}")
     print(f"  - Section 3.2 (The Periodic Table): {len([q for q in all_questions if q['section'] == '3.2'])}")
     print(f"  - Section 3.3 (Compounds): {len([q for q in all_questions if q['section'] == '3.3'])}")
+    print(f"  - Section 4.1 (Thermal Energy): {len([q for q in all_questions if q['section'] == '4.1'])}")
 
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
         json.dump(all_questions, f, indent=2, ensure_ascii=False)

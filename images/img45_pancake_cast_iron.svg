@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <radialGradient id="iron" cx="46%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="70%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="pancake" cx="45%" cy="40%" r="62%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="85%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#f1f5f9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect y="530" width="1280" height="190" fill="#cbd5e1"/>
+  <rect x="260" y="544" width="760" height="20" rx="10" fill="#475569"/>
+
+  <text x="640" y="66" text-anchor="middle" font-size="28" font-weight="700" fill="#1e293b">Pancake Cooking Directly on a Hot Cast-Iron Griddle</text>
+
+  <!-- Subtle burner glow under griddle -->
+  <ellipse cx="620" cy="534" rx="340" ry="34" fill="url(#flameGlow)"/>
+  <g fill="#f97316" opacity="0.92">
+    <path d="M404,544 Q418,504 432,544 Z"/>
+    <path d="M456,544 Q470,498 484,544 Z"/>
+    <path d="M508,544 Q522,496 536,544 Z"/>
+    <path d="M560,544 Q574,494 588,544 Z"/>
+    <path d="M612,544 Q626,494 640,544 Z"/>
+    <path d="M664,544 Q678,496 692,544 Z"/>
+    <path d="M716,544 Q730,498 744,544 Z"/>
+    <path d="M768,544 Q782,504 796,544 Z"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <!-- Griddle handle (right) -->
+    <path d="M972,418 L1158,392 C1176,390 1184,418 1166,426 L968,458 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <ellipse cx="1142" cy="409" rx="14" ry="7" fill="#e2e8f0" transform="rotate(-8 1142 409)"/>
+
+    <!-- Griddle outer rim & base -->
+    <ellipse cx="620" cy="442" rx="390" ry="80" fill="#0f172a"/>
+    <path d="M230,398 L230,446 C230,492 405,522 620,522 C835,522 1010,492 1010,446 L1010,398 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <ellipse cx="620" cy="398" rx="390" ry="82" fill="url(#iron)" stroke="#475569" stroke-width="5"/>
+    <ellipse cx="620" cy="402" rx="355" ry="66" fill="#0f172a" opacity="0.45"/>
+
+    <!-- Golden sizzling pancake directly touching griddle -->
+    <path d="M398,394 L398,414 C398,444 497,462 620,462 C743,462 842,444 842,414 L842,394 Z" fill="#b45309"/>
+    <ellipse cx="620" cy="394" rx="222" ry="48" fill="url(#pancake)" stroke="#d97706" stroke-width="3"/>
+    <!-- Toasted batter bubbles -->
+    <g fill="#fef3c7" stroke="#d97706" stroke-width="1.4" opacity="0.85">
+      <circle cx="515" cy="386" r="6"/><circle cx="560" cy="404" r="4.5"/><circle cx="615" cy="378" r="5"/>
+      <circle cx="668" cy="406" r="6.5"/><circle cx="715" cy="386" r="5"/><circle cx="595" cy="412" r="4"/>
+      <circle cx="472" cy="402" r="4"/><circle cx="748" cy="401" r="4.5"/>
+    </g>
+    <!-- Small melting butter pat on top -->
+    <polygon points="586,368 646,360 662,374 602,382" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+    <polygon points="586,368 602,382 602,395 586,381" fill="#fde047" stroke="#eab308" stroke-width="1.5"/>
+    <polygon points="602,382 662,374 662,387 602,395" fill="#facc15" stroke="#eab308" stroke-width="1.5"/>
+  </g>
+
+  <!-- Gentle steam curls -->
+  <path d="M490,340 C465,286 520,254 494,198" fill="none" stroke="url(#steam)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M620,322 C652,262 590,224 624,160" fill="none" stroke="url(#steam)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M748,342 C724,290 774,258 750,206" fill="none" stroke="url(#steam)" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Clean labels pointing to contact zone -->
+  <line x1="290" y1="262" x2="435" y2="386" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="435" cy="386" r="5" fill="#dc2626"/>
+  <rect x="92" y="220" width="230" height="54" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="207" y="254" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Pancake batter</text>
+
+  <line x1="948" y1="274" x2="862" y2="416" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
+  <line x1="948" y1="274" x2="862" y2="416" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="862" cy="416" r="6" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="910" y="220" width="286" height="54" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="1053" y="254" text-anchor="middle" font-size="20" font-weight="700" fill="#1e293b">Hot cast-iron griddle</text>
+
+  <rect x="355" y="598" width="570" height="58" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="640" y="635" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">Student claims this transfer is "radiation"</text>
+</svg>

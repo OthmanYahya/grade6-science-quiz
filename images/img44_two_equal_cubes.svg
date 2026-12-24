@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="76%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="steelFrontA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="35%" stop-color="#cbd5e1"/>
+      <stop offset="70%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="steelTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="steelSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="cork" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b48350"/>
+      <stop offset="100%" stop-color="#8c6239"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect y="510" width="1280" height="210" fill="#cbd5e1" opacity="0.55"/>
+
+  <text x="640" y="68" text-anchor="middle" font-size="28" font-weight="700" fill="#1e293b">Two Touching Steel Cubes on an Insulating Cork Mat</text>
+  <text x="640" y="102" text-anchor="middle" font-size="18" fill="#475569">Room temperature is also 40°C</text>
+
+  <!-- Cork insulating mat -->
+  <g filter="url(#shadow)">
+    <polygon points="210,490 1005,490 1090,418 295,418" fill="url(#cork)" stroke="#6f4e30" stroke-width="2"/>
+    <polygon points="210,490 1005,490 1005,522 210,522" fill="#7c5634" stroke="#5a3c22" stroke-width="2"/>
+    <polygon points="1005,490 1090,418 1090,450 1005,522" fill="#5e4024" stroke="#462e19" stroke-width="2"/>
+    <!-- Cork texture flecks -->
+    <g fill="#6f4e30" opacity="0.55">
+      <circle cx="290" cy="465" r="4"/><circle cx="340" cy="445" r="3"/><circle cx="420" cy="472" r="3.5"/>
+      <circle cx="520" cy="458" r="3"/><circle cx="640" cy="476" r="4"/><circle cx="760" cy="460" r="3.5"/>
+      <circle cx="880" cy="474" r="4"/><circle cx="965" cy="452" r="3"/><circle cx="990" cy="476" r="3.5"/>
+    </g>
+    <g fill="#d4a373" opacity="0.55">
+      <circle cx="260" cy="478" r="3"/><circle cx="395" cy="456" r="2.5"/><circle cx="695" cy="468" r="3"/>
+      <circle cx="830" cy="446" r="2.5"/><circle cx="930" cy="466" r="3"/>
+    </g>
+
+    <!-- Cube A (Left) -->
+    <g>
+      <polygon points="355,212 639,212 639,466 355,466" fill="url(#steelFrontA)" stroke="#64748b" stroke-width="2.5"/>
+      <polygon points="355,212 430,152 714,152 639,212" fill="url(#steelTop)" stroke="#64748b" stroke-width="2.5"/>
+      <!-- Subtle brushed steel streaks -->
+      <line x1="370" y1="255" x2="625" y2="255" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+      <line x1="370" y1="305" x2="625" y2="305" stroke="#475569" stroke-opacity="0.16" stroke-width="2"/>
+      <line x1="370" y1="410" x2="625" y2="410" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+      <text x="497" y="328" text-anchor="middle" font-size="38" font-weight="700" fill="#0f172a">Cube A</text>
+      <text x="497" y="382" text-anchor="middle" font-size="34" font-weight="700" fill="#b45309">40°C</text>
+    </g>
+
+    <!-- Cube B (Right, touching tightly along x=641) -->
+    <g>
+      <polygon points="641,212 925,212 925,466 641,466" fill="url(#steelFrontA)" stroke="#64748b" stroke-width="2.5"/>
+      <polygon points="641,212 716,152 1000,152 925,212" fill="url(#steelTop)" stroke="#64748b" stroke-width="2.5"/>
+      <polygon points="925,212 1000,152 1000,406 925,466" fill="url(#steelSide)" stroke="#475569" stroke-width="2.5"/>
+      <line x1="656" y1="255" x2="910" y2="255" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+      <line x1="656" y1="305" x2="910" y2="305" stroke="#475569" stroke-opacity="0.16" stroke-width="2"/>
+      <line x1="656" y1="410" x2="910" y2="410" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+      <text x="783" y="328" text-anchor="middle" font-size="38" font-weight="700" fill="#0f172a">Cube B</text>
+      <text x="783" y="382" text-anchor="middle" font-size="34" font-weight="700" fill="#b45309">40°C</text>
+    </g>
+
+    <!-- Tight contact highlight seam -->
+    <line x1="640" y1="212" x2="640" y2="466" stroke="#334155" stroke-width="4"/>
+  </g>
+
+  <!-- Callout badges -->
+  <line x1="640" y1="478" x2="640" y2="554" stroke="#334155" stroke-width="2.5" stroke-dasharray="6,5"/>
+  <rect x="470" y="556" width="340" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="640" y="586" text-anchor="middle" font-size="20" font-weight="700" fill="#92400e">Direct face-to-face contact</text>
+
+  <text x="640" y="654" text-anchor="middle" font-size="20" font-weight="600" fill="#475569">Insulating cork mat underneath</text>
+</svg>
